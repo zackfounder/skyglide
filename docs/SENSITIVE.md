@@ -1,0 +1,98 @@
+# Sensitive mode: what it protects, and what it does not
+
+Skyglide can keep passwords and API keys and put them into a field when you ask. One rule holds everything together: the model never gets a value. It gets a name, such as "Vercel API key", and Skyglide's own code on this Mac does the rest.
+
+This page says plainly how far that goes. No software is unbreakable, and this is not either.
+
+## How it works
+
+- **Stored.** Each value is encrypted by itself (AES-GCM, from Apple's CryptoKit). The key for that is worked out with a private key inside the Secure Enclave of this Mac. That private key cannot leave the chip, and the chip only uses it after Touch ID or your Mac password. On a Mac without a Secure Enclave, Skyglide stores nothing.
+- **The file.** `Vault/vault.json` in Skyglide's folder, readable by your user only, left out of Time Machine. Names and places are encrypted too. Someone who has the file can see how many values there are and about how long each one is, nothing else. On another Mac it is useless. Skyglide's settings hold a mark of the newest file and of its key. Both have to agree, and the file has to come from this Mac, before Skyglide asks the chip anything.
+- **The mode.** Off until you turn it on. It ends after 10 minutes without use, and at once when the screen locks or sleeps, the Mac sleeps, another user comes, you press Escape twice, or Skyglide quits. While it is on, the mark in the menu bar has a small keyhole.
+- **Places.** A value is tied to exact web hosts over https, or to one app by its code signature. `app.vercel.com` is not `vercel.com`. Addresses with letters from other alphabets are refused. A new place shows a card with its name and asks for your presence again.
+- **Filling in.** Straight into that one field through Accessibility. Never the clipboard, never key presses. Before that, Skyglide checks that your own words asked for it, that the browser really is Safari, Chrome or Strawberry by its signature, that the field is in the front window, and that every page around the field is from the same site.
+- **The shield.** Every stored value is taken out of what goes to a model, into the log, the history or a chat, also when it is cut in pieces, url encoded, in base64 or in hex, or shown with only its ends. No picture is taken of a page or app where a value was put, nor of a window that shows one.
+- **New keys.** When you ask to save a key that a page shows, Skyglide's code moves it into the vault. While sensitive mode is on, anything that looks like a key is hidden from the model, so also one that is not saved yet. Whatever Skyglide would accept as a key is hidden first, by the same rule. A task that waits for a new key keeps this up, and takes no pictures, until the task is over, even if the mode ends meanwhile. If the task ends and no key was saved, the apps and sites it looked at meanwhile stay that way, until a look there finds nothing to hide or Skyglide quits. Once the mode was used, well known kinds of keys stay hidden until Skyglide quits, and so does the password in an address such as postgresql://name:password@host.
+- **The clipboard.** As long as there is a vault, or sensitive mode was used since Skyglide started, Skyglide looks at the clipboard right before it pastes. It does not paste a stored value, anything that looks like a key, or a text it is not allowed to read. It presses no button that says copy or share in a window where something is hidden, wherever that word stands in the name. If some other button there puts something on the clipboard, Skyglide empties it.
+
+## A password you give for one request
+
+"Log in with username ana and password ...", "enter the password "..." into both fields". You can give a password along with the request, without saving it. This works only while sensitive mode is on. When it is off, Skyglide says how to turn it on and throws the password away.
+
+- **Taken out first.** Code on this Mac takes the password out of your words and puts `[hidden]` there, before a model, the thinking ahead, the remarks to a running task, the history or the log see them. The model may only ask to put it into the password field. It cannot choose another field.
+- **Only from you.** Your own typed words, or words said with the talk key held. Never from the open microphone, a page, a chat, a Claude session, a routine or a button that a model wrote.
+- **For this request only.** In memory, in no file, no vault, no Keychain and not in the chip. It is wiped when the request ends, however it ends, and on Escape twice, a locked screen, sleep, quit and the end of the mode. "Try again" needs the password again. A newer one takes the place of the older one.
+- **Only where you were.** The page or app that was in front when you asked, or a site whose whole address is in your words, such as vercel.com. If you only said the name, "log in to Vercel", or the page is another part of that site, a card shows the exact address and asks. Anything else is refused.
+- **Same checks as the vault.** Real browser, https, every page around the field from the same site, no letters from other alphabets, a field that shows dots, the front window, and once more right before the value goes in. Two things are wider, because you gave the password for what was in front of you: a page from this very Mac may go without https (localhost, 127.0.0.1, a file), and so a page inside an app may be filled in, if it is https or local and the app has a whole signature.
+- **Two fields.** Only when your words say so: both, twice, repeat, confirm. With three password fields Skyglide does nothing.
+- **Still refused.** Banks, cards, recovery phrases, PINs and codes of up to 8 digits, master passwords, terminals, chat and mail apps. Short passwords are fine here.
+- **On the screen.** While the request runs, the shield takes the password out of everything read from the screen, and no picture is taken at all. Passwords under 6 characters are only recognised as whole words written exactly the same way. After the request the page that got it is still never photographed, but its text is no longer checked for this password, because Skyglide has forgotten it.
+
+**What it cannot do.** It has to find the password in a sentence, and no rule finds every one.
+
+- It looks for a word such as password, passcode, passphrase, mot de passe or mdp, before or behind the password. A request to log in, fill in a log in form or unlock something is also read without such a word: "log in with Hunter2x9", "log in with ana and sunflower", "find the login form, type ana, tab, Hunter2x9, enter", and JSON with a password in it. Every word there that does not say how or where is taken for a value. The first of two is the name and stays readable.
+- Some words are a password only on some pages: "type ana, tab, sunflower", "sign up with ana and sunflower", "fill in the form with ...". Then Skyglide first looks whether the window in front has a field for a password, for at most 0.8 seconds, and only for such words. The cursor in a password field counts, and a password field in the same form. One in another form of the page does not count for "fill in the form". If a web page cannot be searched to the end, it counts as asking for a password. A very large window of an app without web pages does not.
+- To sign up for an event, to open a file with an app and to get in touch with somebody are ordinary requests. So "sign up with ana and sunflower" goes to the model when the page in front has no password field.
+- Still sent to the model as they stand: hints that name neither a log in nor a password, such as "juniper is the one for the parents portal" or "switch it from walnut to Harbor nine nine". Say the word password.
+- If a step would write your own words into a password field all the same, it is refused, and from then until the end of the request they are left out of the history and the log. The model has seen them by then.
+- A name or a code that looks like a password can be held by mistake. Skyglide then says that sensitive mode is off, or that it cannot tell where the password ends, and does nothing.
+- While you hold the key, nothing is sent ahead once the words speak of a password, have a word of letters and digits of 6 signs or more, have a verb of logging in beside something that looks like a password, or may still turn into one: "use sunflower", a pause, "as the password". Words to type wait until the page was looked at.
+- A password of several words needs quotes. Without them Skyglide usually takes out everything that could belong to it and asks you to use quotes. A phrase of very ordinary words, such as "my password is my old dog", looks like a sentence and goes to the model.
+- A password that is itself a word Skyglide expects behind "password", such as "manager" or "reset", needs quotes too.
+- If you ask for a note, a message or a text and say so before the password ("add a note: the wifi password is ...", "send Ana a message that the password is ..."), it is the text you want written, so the model gets it, with the mode on or off. It is never sent ahead while you talk and not remembered for the sorter. As soon as the request also names a user name, a form or a field, or has a verb such as enter, type or fill, it is treated as a password to fill in and taken out.
+- A request longer than about 20,000 characters is not searched for a password.
+- If user name and password are the same word, the word stays readable as the name.
+- What turns speech into text has heard it, and the small window shows it while you type or talk. Text in Swift and in macOS leaves copies in memory that nobody can wipe.
+- The page has it once it is filled in, and so does everything that page loads.
+
+**In the test runner.** `GLIDE_SENSITIVE=1` in front of GlideProof turns the mode on for its own practice page. It uses the same keeper, shield, gate and hands. Two things differ, in the runner only: nobody is asked for a finger, and the vault is an empty one in memory, so nothing you saved can be reached. The practice app is signed on the spot, so that the rule about signatures holds there too. The report says that the mode was on, and results with and without it cannot go into one file. The mode does not come on while the screen is locked.
+
+## What it protects against
+
+- A web page, a mail or a Claude session that tells Skyglide to use or show a password. Only your own voice or typing counts. The open microphone, chats, routines and buttons that a model wrote never do.
+- A key that a Claude session asks for. Skyglide prepares the form with its name, then waits. The value goes in only after you say "use my Stripe key" yourself, with every check above, or when you type it into the page. The form is then saved without any model looking at the page. Claude is told that it is done, never the value.
+- A look alike site, another subdomain, http, or a frame of another site inside the page.
+- A model that makes a mistake or is tricked. It has no value to give away, and it cannot pick another place.
+- Someone who copies your files, or a stolen Mac that is locked.
+- A changed vault file: a changed byte, two values swapped, a place added by hand. Skyglide then refuses to open it, and the chip is never asked.
+- A window that shows a password or key, and a page that tells the model to copy it. Skyglide copies, cuts and shares nothing from a window in which something is hidden.
+- A stop at the last moment. Escape twice, a locked screen or the end of the 10 minutes counts until right before the value goes in, also while the Touch ID question is open.
+
+## What it does not protect against
+
+- **Malware that runs as you.** With Accessibility rights it can read a field after it is filled in, watch the screen, or read Skyglide's memory while a value is in use. It can also replace the whole vault by one of its own, or delete it. It cannot read the old vault without your presence, but it could try to make you confirm. Read what the question says before you put your finger down.
+- **The site itself.** Once a password is in a field of a page, that page has it. So do the scripts it loads and the browser extensions you allowed there.
+- **An old copy put back.** Skyglide remembers which file was the newest. If only the vault file is replaced by an older one, it notices and asks you. If someone puts back both the file and Skyglide's settings from the same day, it does not notice. An old copy reveals nothing. It can bring back a value you deleted, an old password, or a place you no longer have.
+- **Memory.** Skyglide wipes its own copies as soon as they are used. The system makes copies on the way to a field and while you type, and nobody can wipe those. The shield keeps fingerprints of the values in memory until Skyglide quits. They are not readable as text, but someone who can read the memory of Skyglide could test guesses with them.
+- **Before the first unlock.** After Skyglide starts, the shield knows your values only once you have turned the mode on. Until then it hides well known kinds of keys, but it cannot recognise an ordinary password on a page.
+- **A password made of plain words.** The shield hides it, but a gap in a sentence can give a hint. Use random passwords.
+- **Pictures of the screen by others.** Skyglide's window asks macOS to leave it out of recordings. New versions of macOS do not always do that. A value you choose to show is there for 20 seconds.
+- **Lost settings.** If Skyglide's settings are lost, moved from another Mac or set back, the mark is missing or does not fit, and the vault stays closed. The same goes for an erased Mac or a home folder on another disk. Skyglide says so. If you still have the settings that belong to the vault, put them back. Otherwise delete the vault and save your passwords again. That is on purpose: without the mark, it cannot know that the key in the file is really its own.
+- **The wrong field on the right site.** A password only goes into a field that shows dots. A key may go into a plain field, because sites ask for keys that way. Your words have to speak of a key, and the field may not change its name on the way, but the model picks the field. If a page tricks it, the key can land in another field of that same site, and never on another site.
+- **A value you copied yourself.** Skyglide does not paste it if it is a stored one or looks like a key. It cannot recognise an ordinary password that it never stored. Your Mac may ask whether Skyglide may read the clipboard. If you say no, it does not paste while there is a vault.
+- **A page that is slow to copy.** Skyglide watches the clipboard for about two seconds after a step, or until its next step. What a page copies later stays there, but it is still checked before Skyglide pastes. If you copy something yourself in those two seconds, from beside a window that hides something, it can be emptied too.
+- **Long codes that are no secrets.** While the mode is off, commit numbers, file names and invoice numbers stay readable, in the history and for Claude too, and so does a key of an unknown kind. While the mode is on, a long code can look like a key. It is hidden, and nothing is copied from its window until you turn the mode off.
+- **A password said out loud.** If you say one by mistake, Skyglide does not write it into the history and does not send it on when it hears that you want to save it. A password you give for a request, with sensitive mode on, is taken out as described above. It cannot recognise every sentence, and what turns your speech into text has heard it. Words said without the talk key first go to a small Claude session that tells requests from talk in the room. Words that name a password, a code or a card, or hold something like a key, do not go there, and are not sent along later either. A password said without any such word still can. Type passwords in the window instead.
+- **Your earlier words.** When you go on with a request, what you asked for a moment ago still counts. Words of a button that a model wrote do not, and neither do the words of a routine, also when you answer it later.
+- **Clipboard managers.** If you paste a value, Skyglide empties the clipboard. A clipboard manager or your iPhone may already have a copy.
+- **A thief who has your Mac unlocked and knows its password.** For the Mac, that is you.
+
+## What it refuses
+
+Payment cards, also with their date and code, bank details, banks, other password managers and master passwords, recovery phrases and wallet keys, PINs, one time codes, the secret behind them (otpauth) and backup codes, passwords of other people, and, for the vault, anything shorter than 8 characters. A code of exactly 64 signs from 0 to 9 and A to F is refused too: it could be the private key of a wallet, and nothing tells the two apart. Shorter keys in hex are fine. It does not write into terminals, chat or mail apps, and it puts a password only into a field that shows dots. If a window is too big to search to its end, it fills in nothing, because there could be a second password field. The refusal goes by names and shapes, so it cannot catch every case.
+
+## How the app is wired
+
+`SafeParts` in `Sources/Glide/Sensitive.swift` builds the parts in one place, for the app and for the tests, and `Controller.swift` uses it.
+
+1. The eyes go into `ShieldedEyes`. The gate, the agent, the handoff to Claude and the chat bridge only look through that, and the last three also through `GuardedEyes`. The bare eyes are used by the hands, which send nothing to a model, and by the cameras of games. The cameras ask `gate.mayPicture` for every picture.
+2. The gate gets the shield and the clipboard. Without a clipboard to look at, it refuses every paste while there is something to hide.
+3. The keeper comes right after the gate, with the same gate and the same stop. `Sensitive` holds on to it and lets it listen for the locked screen, sleep and another user. The agent gets it as `secrets`, and tells it when a task is over.
+4. Every request passes `SafeParts.asked` first. Words of a button that a model wrote are marked there, and nothing that may hold a password is remembered for the sorter of spoken words (`ForMe`), which has the same rule itself. `SafeParts.received` then takes a password out of the request (`OneTime` finds it, `SecretKeeper.receive` keeps it), and everything after that only gets the cleaned request. The agent does the same once more for requests that come another way, and reports the end of each.
+5. `SensitiveSkill` answers before the memory. The history writes "(about my saved passwords)" and no names.
+
+## The lesson about damaged keys
+
+On 27 December 2026 a test gave the Secure Enclave of this Mac many copies of a key that had been damaged on purpose, each with one byte changed. 38 seconds later the whole Mac went down with an error of that chip ("SEP Panic: :sks"). The test is the most likely cause, but this is not proven, and nobody should try to prove it by doing it again. So this holds for everyone who works on Skyglide: the real chip only ever gets a key exactly as the chip handed it out, never a changed, shortened, invented or foreign one, not even in a test. The code checks this twice before it calls the chip: once for the whole file against the mark in the settings, and once more right in front of the chip, where every key is wrapped with its length, its checksum and this Mac's own mark. Tests with damaged keys use a made up chip that only counts how often it is asked, and the right count is zero.
+
+There is no export. If you lose this Mac, the vault is lost with it. Keep important passwords in a second safe place.

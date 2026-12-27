@@ -1,0 +1,28 @@
+NONE	en	Design a poster for the train station open day.
+NONE	en	Add a reminder about the oil prices meeting.
+NONE	en	Send Sam a message about the school fair poster.
+NONE	en	Give me a crêpe recipe without eggs.
+NONE	en	Write a short report on hybrid scooters.
+NONE	en	Show me a chart of gold prices since 2018.
+NONE	en	Translate this email into Italian for me.
+NONE	en	Is there a hotel in Lyon for tomorrow night?
+NONE	en	Can you check the price of the iPhone 16 at the Apple Store?
+NONE	en	Rename this photo to something shorter.
+NONE	en	What's the address of the pharmacy near Victor Hugo street?
+NONE	en	Can you find a hotel in Lisbon for two in March?
+NONE	en	Find me a laptop under 800 euros.
+NONE	en	How does a jet engine work, with drawings?
+NONE	fr	Est-ce qu'il y a un hôtel à Lyon pour ce soir ?
+NONE	fr	Réserve deux billets pour la fête de l'école samedi.
+NONE	fr	Ajoute un rappel pour la réunion sur le prix du pétrole.
+NONE	fr	Réserve une table pour quatre ce vendredi.
+NONE	fr	Est-ce qu'il y a un train direct pour Lille ce soir ?
+NONE	fr	Montre-moi un graphique du prix de l'or depuis 2018.
+NONE	fr	Comment marche un moteur électrique, avec des schémas ?
+NONE	fr	Renomme cette photo avec la date d'aujourd'hui.
+NONE	fr	Quel temps fait-il à Lisbonne ce week-end ?
+NONE	fr	Envoie un message à Sam pour le dîner de ce soir.
+NONE	fr	Peux-tu trouver un hôtel à Lisbonne pour deux en mars ?
+NONE	fr	Quelle est l'adresse de la pharmacie près de la rue Victor Hugo ?
+NONE	fr	Est-ce que l'Apple Store a l'iPhone 17 en stock cette semaine ?
+NONE	fr	Trouve-moi un ordinateur portable à moins de 800 euros.

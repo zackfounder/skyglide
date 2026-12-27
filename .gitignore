@@ -1,0 +1,9 @@
+.build/
+testdata/
+.DS_Store
+.worktrees/
+Spikes/.build/
+dist/
+__pycache__/
+results/scoreboard.html
+.gstack/

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleName</key><string>Skyglide</string>
+<key>CFBundleDisplayName</key><string>Skyglide</string>
+<key>CFBundleIdentifier</key><string>local.glide.mac</string>
+<key>CFBundleExecutable</key><string>Glide</string>
+<key>CFBundleIconFile</key><string>AppIcon</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleShortVersionString</key><string>9.2</string>
+<key>CFBundleVersion</key><string>5</string>
+<key>LSMinimumSystemVersion</key><string>14.0</string>
+<key>LSUIElement</key><true/>
+<key>NSMicrophoneUsageDescription</key><string>Skyglide listens while you hold the talk key. If you switch on Hey Skyglide, the microphone stays on to hear the name, and that sound stays on this Mac.</string>
+<key>NSDownloadsFolderUsageDescription</key><string>Skyglide looks in Downloads when you ask what takes up space there.</string>
+<key>NSCalendarsFullAccessUsageDescription</key><string>Skyglide answers questions about your day and adds the entries you ask for.</string>
+<key>NSAppleEventsUsageDescription</key><string>Skyglide asks Mail how many messages are unread. It never reads them.</string>
+<key>NSSpeechRecognitionUsageDescription</key><string>Your Mac turns what you say into text for Skyglide.</string>
+</dict></plist>

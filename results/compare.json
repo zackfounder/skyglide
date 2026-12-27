@@ -1,0 +1,1591 @@
+{
+ "checked": "2026-12-27",
+ "rows": [
+  {
+   "group": "Power",
+   "what": "Mac tasks done right, same outside test",
+   "us": [
+    "none",
+    "Not tested by outsiders yet"
+   ],
+   "skydive": [
+    "yes",
+    "74.7%",
+    "https://livestage.lexmount.io/studies/mac-desktop/en/index.html",
+    "162 of 217 tasks"
+   ],
+   "freefall": [
+    "yes",
+    "12.0%",
+    "https://livestage.lexmount.io/studies/mac-desktop/en/index.html",
+    "26 of 217, older version"
+   ],
+   "ultron": [
+    "none",
+    "Not tested, it controls Windows",
+    "https://github.com/codeWithNitish01/OpenUltron"
+   ],
+   "ahead": "skydive",
+   "note": "macOSWorld, final state of the apps checked"
+  },
+  {
+   "group": "Power",
+   "what": "Best other Mac score",
+   "us": [
+    "none",
+    "Not tested yet"
+   ],
+   "skydive": [
+    "yes",
+    "85.0%",
+    "https://arxiv.org/html/2612.32416",
+    "199 of 234, spoken tasks"
+   ],
+   "freefall": [
+    "yes",
+    "94%",
+    "https://github.com/walidboulanouar/freefall/issues/1795",
+    "17 of 18, small test on its own practice app"
+   ],
+   "ultron": [
+    "none",
+    "Not published",
+    "https://github.com/codeWithNitish01/OpenUltron/pull/187",
+    "its Mac test branch has only software tests"
+   ],
+   "ahead": "",
+   "note": "Different tests, so no winner here"
+  },
+  {
+   "group": "Power",
+   "what": "130 small web tasks, typed",
+   "us": [
+    "yes",
+    "86.9%",
+    "",
+    "113 of 130, one try, 27 December"
+   ],
+   "skydive": [
+    "yes",
+    "86.2%",
+    "https://livestage.lexmount.io/studies/miniwob-standalone/en/index.html",
+    "112 of 130"
+   ],
+   "freefall": [
+    "yes",
+    "67.7%",
+    "https://livestage.lexmount.io/studies/miniwob-standalone/en/index.html",
+    "88 of 130"
+   ],
+   "ultron": [
+    "none",
+    "Not published"
+   ],
+   "ahead": "",
+   "note": "MiniWoB++. We ran Skyglide ourselves, after practising on these tasks; outsiders tested the other two. One task more than Skydive is too close to call"
+  },
+  {
+   "group": "Power",
+   "what": "Long, hard computer tasks",
+   "us": [
+    "none",
+    "Not tested yet"
+   ],
+   "skydive": [
+    "yes",
+    "10.7 of 100",
+    "https://livestage.lexmount.io/studies/osworld-v21/en/index.html",
+    "4 of 108 fully done"
+   ],
+   "freefall": [
+    "yes",
+    "1.2 of 100",
+    "https://livestage.lexmount.io/studies/osworld-v21/en/index.html",
+    "none fully done"
+   ],
+   "ultron": [
+    "none",
+    "Not published"
+   ],
+   "ahead": "skydive"
+  },
+  {
+   "group": "Power",
+   "what": "Fast browser games",
+   "us": [
+    "part",
+    "Not tested on this one",
+    "",
+    "own reaction games: 9 of 9 rounds, no miss"
+   ],
+   "skydive": [
+    "yes",
+    "814.7 of 1,000",
+    "https://arxiv.org/html/2612.35593v1"
+   ],
+   "freefall": [
+    "yes",
+    "200 of 1,000",
+    "https://arxiv.org/html/2612.35593v1"
+   ],
+   "ultron": [
+    "none",
+    "Not published"
+   ],
+   "ahead": "skydive"
+  },
+  {
+   "group": "Power",
+   "what": "Own requests that ended as done",
+   "us": [
+    "live",
+    "done"
+   ],
+   "skydive": [
+    "none",
+    "Not published"
+   ],
+   "freefall": [
+    "none",
+    "Not published"
+   ],
+   "ultron": [
+    "none",
+    "Not published"
+   ],
+   "ahead": "",
+   "note": "Every version since the first, in Skyglide's own words"
+  },
+  {
+   "group": "Power",
+   "what": "Says done when it is not",
+   "us": [
+    "yes",
+    "2 of 130",
+    "",
+    "in the web tasks"
+   ],
+   "skydive": [
+    "none",
+    "No rate published"
+   ],
+   "freefall": [
+    "none",
+    "No rate, real cases reported"
+   ],
+   "ultron": [
+    "none",
+    "No rate, real cases reported",
+    "https://github.com/codeWithNitish01/OpenUltron/issues/150#issuecomment-7948488091",
+    "on an Android test version"
+   ],
+   "ahead": ""
+  },
+  {
+   "group": "Power",
+   "what": "Ignores talk that is not for it",
+   "us": [
+    "part",
+    "25 of 25",
+    "",
+    "made-up written sentences; 2 of 25 real or mixed requests lost or cut"
+   ],
+   "skydive": [
+    "yes",
+    "91.7% on Mac, 69.6% on web",
+    "https://arxiv.org/html/2612.32416",
+    "real recorded side talk"
+   ],
+   "freefall": [
+    "none",
+    "Not published"
+   ],
+   "ultron": [
+    "none",
+    "Not published"
+   ],
+   "ahead": "",
+   "note": "Different tests, so no winner"
+  },
+  {
+   "group": "Speed",
+   "what": "Key press to listening",
+   "us": [
+    "live",
+    "press_to_listening"
+   ],
+   "skydive": [
+    "none",
+    "Not published"
+   ],
+   "freefall": [
+    "none",
+    "Not published"
+   ],
+   "ultron": [
+    "none",
+    "Not published"
+   ],
+   "ahead": ""
+  },
+  {
+   "group": "Speed",
+   "what": "You stop talking to text",
+   "us": [
+    "live",
+    "speech_end_to_text"
+   ],
+   "skydive": [
+    "none",
+    "No such step, it hears sound directly"
+   ],
+   "freefall": [
+    "part",
+    "1.6 to 2.7 s",
+    "https://github.com/walidboulanouar/freefall/issues/2889",
+    "reported by users"
+   ],
+   "ultron": [
+    "part",
+    "Waits 1.1 s, then writes",
+    "https://github.com/codeWithNitish01/OpenUltron/blob/223b9f9/src/ultron/ultron_desktop.py",
+    "pause set in the code, full time not published"
+   ],
+   "ahead": "",
+   "note": "Users' reports are not a test"
+  },
+  {
+   "group": "Speed",
+   "what": "Request to first action",
+   "us": [
+    "live",
+    "speech_end_to_first_action"
+   ],
+   "skydive": [
+    "yes",
+    "8.6 s",
+    "https://livestage.lexmount.io/studies/mac-desktop/en/index.html",
+    "typed tasks, virtual Mac, setup included"
+   ],
+   "freefall": [
+    "yes",
+    "4.9 s",
+    "https://livestage.lexmount.io/studies/mac-desktop/en/index.html",
+    "same test as Skydive"
+   ],
+   "ultron": [
+    "part",
+    "About 0.1 s",
+    "https://github.com/codeWithNitish01/OpenUltron",
+    "maker's number, simple commands only"
+   ],
+   "ahead": "",
+   "note": "Skyglide: real voice use on your Mac. Not the same test, so no winner"
+  },
+  {
+   "group": "Speed",
+   "what": "Time for a whole Mac task",
+   "us": [
+    "part",
+    "3.3 s",
+    "",
+    "own practice Mac, 24 of 24 right on 27 December"
+   ],
+   "skydive": [
+    "yes",
+    "9 s",
+    "https://huggingface.co/datasets/earakely-scale/CuaDriverBench-AgentEnv",
+    "typical of tasks that passed"
+   ],
+   "freefall": [
+    "yes",
+    "17.3 s",
+    "https://github.com/walidboulanouar/freefall/issues/1795",
+    "another, smaller test"
+   ],
+   "ultron": [
+    "part",
+    "5.3 and 7.7 s",
+    "https://github.com/codeWithNitish01/OpenUltron/pull/66",
+    "maker, two Calculator tasks on Windows"
+   ],
+   "ahead": "",
+   "note": "Skyglide: simulated apps, not the outside test, so no winner"
+  },
+  {
+   "group": "Speed",
+   "what": "Sees something and clicks it",
+   "us": [
+    "none",
+    "Not measured"
+   ],
+   "skydive": [
+    "yes",
+    "276 ms",
+    "https://orfloat.com/notes/openai-skydive/",
+    "178 ms on the most expensive plan, from OpenAI's own test clip, as reported by others"
+   ],
+   "freefall": [
+    "none",
+    "Not published"
+   ],
+   "ultron": [
+    "none",
+    "Not published"
+   ],
+   "ahead": "skydive"
+  },
+  {
+   "group": "Speed",
+   "what": "Starts while you are still talking",
+   "us": [
+    "part",
+    "Opens the first sure thing early",
+    null,
+    "installed, not tried by hand yet"
+   ],
+   "skydive": [
+    "yes",
+    "Yes",
+    "https://www.macstories.net/stories/openais-skydive-redefines-computer-use-again/"
+   ],
+   "freefall": [
+    "part",
+    "Claimed, but the app waits",
+    "https://github.com/walidboulanouar/freefall/issues/959"
+   ],
+   "ultron": [
+    "no",
+    "No, it waits for silence",
+    "https://github.com/codeWithNitish01/OpenUltron/blob/223b9f9/src/ultron/ultron_desktop.py"
+   ],
+   "ahead": "skydive",
+   "id": "early"
+  },
+  {
+   "group": "Speed",
+   "what": "Simple commands without AI",
+   "us": [
+    "none",
+    "Works, not timed alone yet"
+   ],
+   "skydive": [
+    "none",
+    "None described"
+   ],
+   "freefall": [
+    "part",
+    "23 ms",
+    "https://github.com/walidboulanouar/freefall#latency",
+    "maker's simulator; 0.7 s in one user's report"
+   ],
+   "ultron": [
+    "part",
+    "About 0.1 s",
+    "https://github.com/codeWithNitish01/OpenUltron/blob/223b9f9/src/ultron/server/ultron_brain.py",
+    "maker's note in the code"
+   ],
+   "ahead": ""
+  },
+  {
+   "group": "Speed",
+   "what": "First word of an answer",
+   "us": [
+    "none",
+    "Not timed alone yet"
+   ],
+   "skydive": [
+    "none",
+    "Not published"
+   ],
+   "freefall": [
+    "part",
+    "480 ms",
+    "https://github.com/walidboulanouar/freefall/blob/main/benchmarks/latency/routes.json",
+    "the AI model alone"
+   ],
+   "ultron": [
+    "part",
+    "0.8 s in the cloud, 2.6 s local",
+    "https://github.com/codeWithNitish01/OpenUltron/blob/223b9f9/src/ultron/server/ultron_brain.py",
+    "maker's note, GTX 1650"
+   ],
+   "ahead": ""
+  },
+  {
+   "group": "Speed",
+   "what": "Pause before it knows you finished",
+   "us": [
+    "yes",
+    "None, you let go of the key",
+    null
+   ],
+   "skydive": [
+    "yes",
+    "None, it listens all the time",
+    "https://learn.chatgpt.com/docs/features/skydive"
+   ],
+   "freefall": [
+    "part",
+    "520 to 540 ms",
+    "https://github.com/walidboulanouar/freefall/blob/main/BENCHMARKS.md",
+    "hands-free; none with its key"
+   ],
+   "ultron": [
+    "no",
+    "1.1 s of silence",
+    "https://github.com/codeWithNitish01/OpenUltron/blob/223b9f9/src/ultron/ultron_desktop.py"
+   ],
+   "ahead": "tie-us-skydive"
+  },
+  {
+   "group": "Speed",
+   "what": "Reads a window from a picture",
+   "us": [
+    "part",
+    "0.13 to 0.45 s",
+    null,
+    "our own small test window"
+   ],
+   "skydive": [
+    "none",
+    "Uses live video instead"
+   ],
+   "freefall": [
+    "none",
+    "Not published"
+   ],
+   "ultron": [
+    "part",
+    "1 to 2 s",
+    "https://github.com/codeWithNitish01/OpenUltron/pull/169",
+    "maker's own PC, larger windows"
+   ],
+   "ahead": ""
+  },
+  {
+   "group": "Speed",
+   "what": "Reacts to a green light",
+   "us": [
+    "part",
+    "47 ms",
+    null,
+    "our own small game, 36 of 36 lights"
+   ],
+   "skydive": [
+    "part",
+    "276 ms",
+    "https://orfloat.com/notes/openai-skydive/",
+    "OpenAI's own aim test"
+   ],
+   "freefall": [
+    "none",
+    "Not published"
+   ],
+   "ultron": [
+    "none",
+    "Not published"
+   ],
+   "ahead": "",
+   "note": "Different games, so no winner. Ours has one simple target"
+  },
+  {
+   "group": "Speed",
+   "what": "Screens per request before it stops",
+   "us": [
+    "yes",
+    "Up to 500",
+    null
+   ],
+   "skydive": [
+    "none",
+    "Not published"
+   ],
+   "freefall": [
+    "part",
+    "6, or 10 in Drive mode",
+    "https://github.com/walidboulanouar/freefall/blob/main/src/freefall/config.py"
+   ],
+   "ultron": [
+    "part",
+    "8",
+    "https://github.com/codeWithNitish01/OpenUltron/blob/223b9f9/src/ultron/server/pilot_mode.py",
+    "then say \"keep going\""
+   ],
+   "ahead": "us"
+  },
+  {
+   "group": "Features",
+   "what": "Commands that need no AI",
+   "us": [
+    "yes",
+    "Yes"
+   ],
+   "skydive": [
+    "none",
+    "None described"
+   ],
+   "freefall": [
+    "yes",
+    "Yes",
+    "https://github.com/walidboulanouar/freefall"
+   ],
+   "ultron": [
+    "yes",
+    "Yes",
+    "https://github.com/codeWithNitish01/OpenUltron",
+    "time, volume, media, brightness, lock, open an app"
+   ],
+   "ahead": "tie-us-freefall-ultron"
+  },
+  {
+   "group": "Features",
+   "what": "Draws on your screen to teach",
+   "us": [
+    "yes",
+    "Circles, arrows, underlines, notes",
+    null,
+    "installed, not tried by hand yet"
+   ],
+   "skydive": [
+    "yes",
+    "Text, notes and drawings",
+    "https://learn.chatgpt.com/docs/features/skydive"
+   ],
+   "freefall": [
+    "yes",
+    "Circles, highlights, arrows",
+    "https://github.com/walidboulanouar/freefall"
+   ],
+   "ultron": [
+    "no",
+    "No, only its own cursor",
+    "https://github.com/codeWithNitish01/OpenUltron/blob/223b9f9/src/ultron/pilot_cursor.py"
+   ],
+   "ahead": "skydive",
+   "id": "draw"
+  },
+  {
+   "group": "Features",
+   "what": "Pages with charts, tables and 3D models",
+   "us": [
+    "yes",
+    "Yes"
+   ],
+   "skydive": [
+    "part",
+    "Small overlays only",
+    "https://www.macstories.net/stories/openais-skydive-redefines-computer-use-again/"
+   ],
+   "freefall": [
+    "part",
+    "Written answer cards only",
+    "https://github.com/walidboulanouar/freefall"
+   ],
+   "ultron": [
+    "none",
+    "None described"
+   ],
+   "ahead": "us"
+  },
+  {
+   "group": "Features",
+   "what": "Starts when you say its name",
+   "us": [
+    "part",
+    "\"Hey Glide\", or any name you choose",
+    null,
+    "installed, not tried by hand yet"
+   ],
+   "skydive": [
+    "none",
+    "None described"
+   ],
+   "freefall": [
+    "no",
+    "Not yet",
+    "https://github.com/walidboulanouar/freefall"
+   ],
+   "ultron": [
+    "yes",
+    "\"Ultron\", works offline",
+    "https://github.com/codeWithNitish01/OpenUltron",
+    "Windows, not yet on the phone"
+   ],
+   "ahead": "ultron",
+   "id": "wake"
+  },
+  {
+   "group": "Features",
+   "what": "Uses apps that hide their buttons",
+   "us": [
+    "part",
+    "Yes, reads a picture on your Mac",
+    null,
+    "installed, not tried by hand yet"
+   ],
+   "skydive": [
+    "yes",
+    "Yes, from live video",
+    "https://openai.com/index/meet-skydive/"
+   ],
+   "freefall": [
+    "yes",
+    "Yes, from a picture",
+    "https://github.com/walidboulanouar/freefall"
+   ],
+   "ultron": [
+    "part",
+    "Yes, from a picture of one window",
+    "https://github.com/codeWithNitish01/OpenUltron/blob/223b9f9/src/ultron/server/desktop_control.py",
+    "stops if a password box is visible"
+   ],
+   "ahead": "tie-skydive-freefall",
+   "id": "sight"
+  },
+  {
+   "group": "Features",
+   "what": "Works while you use your Mac",
+   "us": [
+    "part",
+    "Most steps leave your mouse alone"
+   ],
+   "skydive": [
+    "no",
+    "No, it takes over the Mac",
+    "https://www.cultofmac.com/reviews/hands-on-chatgpt-skydive-on-mac"
+   ],
+   "freefall": [
+    "yes",
+    "Yes, fails in some apps",
+    "https://github.com/walidboulanouar/freefall#the-macos-app"
+   ],
+   "ultron": [
+    "no",
+    "No, moving the mouse stops it",
+    "https://github.com/codeWithNitish01/OpenUltron"
+   ],
+   "ahead": "freefall"
+  },
+  {
+   "group": "Features",
+   "what": "French",
+   "us": [
+    "yes",
+    "Speech, menus and answers"
+   ],
+   "skydive": [
+    "part",
+    "Reported, not official",
+    "https://www.lapresse.ca/affaires/techno/2026-12-21/agent-skydive-de-chatgpt/votre-clavier-peut-aller-se-rhabiller.php"
+   ],
+   "freefall": [
+    "part",
+    "Speech yes, menus in English",
+    "https://github.com/walidboulanouar/freefall"
+   ],
+   "ultron": [
+    "part",
+    "Understands it, English voice",
+    "https://github.com/codeWithNitish01/OpenUltron/issues/189",
+    "reported by a user"
+   ],
+   "ahead": "us"
+  },
+  {
+   "group": "Features",
+   "what": "Hold a key and talk",
+   "us": [
+    "yes",
+    "Yes, right Option",
+    null
+   ],
+   "skydive": [
+    "no",
+    "No, it listens by itself",
+    "https://www.simular.ai/articles/what-is-openai-skydive"
+   ],
+   "freefall": [
+    "yes",
+    "Yes, Control and Space",
+    "https://github.com/walidboulanouar/freefall#the-macos-app"
+   ],
+   "ultron": [
+    "none",
+    "Nothing found"
+   ],
+   "ahead": "tie-us-freefall"
+  },
+  {
+   "group": "Features",
+   "what": "Type instead of talking",
+   "us": [
+    "yes",
+    "Yes",
+    null
+   ],
+   "skydive": [
+    "none",
+    "Not checked"
+   ],
+   "freefall": [
+    "none",
+    "Not checked"
+   ],
+   "ultron": [
+    "yes",
+    "Yes",
+    "https://github.com/codeWithNitish01/OpenUltron"
+   ],
+   "ahead": ""
+  },
+  {
+   "group": "Features",
+   "what": "Speaks its answers",
+   "us": [
+    "no",
+    "No, text only",
+    null
+   ],
+   "skydive": [
+    "no",
+    "No, text only",
+    "https://zapier.com/blog/openai-skydive/"
+   ],
+   "freefall": [
+    "yes",
+    "Yes, off by default",
+    "https://github.com/walidboulanouar/freefall#features"
+   ],
+   "ultron": [
+    "yes",
+    "Yes",
+    "https://github.com/codeWithNitish01/OpenUltron"
+   ],
+   "ahead": "tie-freefall-ultron"
+  },
+  {
+   "group": "Features",
+   "what": "Knows your voice from others",
+   "us": [
+    "no",
+    "No",
+    null
+   ],
+   "skydive": [
+    "none",
+    "Nothing found"
+   ],
+   "freefall": [
+    "none",
+    "Nothing found"
+   ],
+   "ultron": [
+    "yes",
+    "Yes, Voice ID",
+    "https://github.com/codeWithNitish01/OpenUltron",
+    "on Windows"
+   ],
+   "ahead": "ultron"
+  },
+  {
+   "group": "Features",
+   "what": "Change your mind while it works",
+   "us": [
+    "yes",
+    "Yes",
+    null
+   ],
+   "skydive": [
+    "yes",
+    "Yes",
+    "https://livestage.lexmount.io/studies/fdb-action/en/index.html",
+    "95.4% of 498 spoken cases"
+   ],
+   "freefall": [
+    "none",
+    "Nothing found"
+   ],
+   "ultron": [
+    "none",
+    "Nothing found"
+   ],
+   "ahead": ""
+  },
+  {
+   "group": "Features",
+   "what": "Several apps in one request",
+   "us": [
+    "yes",
+    "Yes",
+    null
+   ],
+   "skydive": [
+    "yes",
+    "Yes",
+    "https://zapier.com/blog/openai-skydive/"
+   ],
+   "freefall": [
+    "none",
+    "One task at a time"
+   ],
+   "ultron": [
+    "yes",
+    "Yes, apps and websites",
+    "https://github.com/codeWithNitish01/OpenUltron",
+    "on Windows"
+   ],
+   "ahead": ""
+  },
+  {
+   "group": "Features",
+   "what": "Click, drag or hover any spot",
+   "us": [
+    "yes",
+    "Yes",
+    null,
+    "proved on web test pages"
+   ],
+   "skydive": [
+    "yes",
+    "Yes, from live video",
+    "https://openai.com/index/meet-skydive/"
+   ],
+   "freefall": [
+    "part",
+    "Clicks from a picture",
+    "https://github.com/walidboulanouar/freefall/issues/123"
+   ],
+   "ultron": [
+    "part",
+    "Clicks icons from a picture",
+    "https://github.com/codeWithNitish01/OpenUltron"
+   ],
+   "ahead": ""
+  },
+  {
+   "group": "Features",
+   "what": "Undo the whole last task",
+   "us": [
+    "yes",
+    "Yes",
+    null
+   ],
+   "skydive": [
+    "part",
+    "Uses the app's own undo",
+    "https://flaviocopes.com/skydive/"
+   ],
+   "freefall": [
+    "part",
+    "Uses the app's own undo",
+    "https://github.com/walidboulanouar/freefall/issues/133"
+   ],
+   "ultron": [
+    "none",
+    "Nothing found"
+   ],
+   "ahead": "us"
+  },
+  {
+   "group": "Features",
+   "what": "Saved routines",
+   "us": [
+    "part",
+    "Yes, tested in simulation only",
+    null
+   ],
+   "skydive": [
+    "none",
+    "None described"
+   ],
+   "freefall": [
+    "part",
+    "Replays, cannot save yet",
+    "https://github.com/walidboulanouar/freefall/issues/138"
+   ],
+   "ultron": [
+    "part",
+    "On the Android test version",
+    "https://github.com/codeWithNitish01/OpenUltron"
+   ],
+   "ahead": ""
+  },
+  {
+   "group": "Features",
+   "what": "Runs a task at a set time",
+   "us": [
+    "part",
+    "In the app, not tested yet",
+    null
+   ],
+   "skydive": [
+    "none",
+    "Nothing found"
+   ],
+   "freefall": [
+    "none",
+    "Nothing found"
+   ],
+   "ultron": [
+    "part",
+    "Reminders and a morning brief",
+    "https://github.com/codeWithNitish01/OpenUltron"
+   ],
+   "ahead": ""
+  },
+  {
+   "group": "Features",
+   "what": "Reminders, alarms and timers",
+   "us": [
+    "part",
+    "Through your Mac apps, no own timer",
+    null
+   ],
+   "skydive": [
+    "none",
+    "Nothing found"
+   ],
+   "freefall": [
+    "none",
+    "Nothing found"
+   ],
+   "ultron": [
+    "yes",
+    "Yes",
+    "https://github.com/codeWithNitish01/OpenUltron",
+    "alarms on the PC are reminders"
+   ],
+   "ahead": "ultron"
+  },
+  {
+   "group": "Features",
+   "what": "Calendar and Gmail",
+   "us": [
+    "part",
+    "By opening the app or site",
+    null
+   ],
+   "skydive": [
+    "none",
+    "Not checked"
+   ],
+   "freefall": [
+    "none",
+    "Not checked"
+   ],
+   "ultron": [
+    "yes",
+    "Built in",
+    "https://github.com/codeWithNitish01/OpenUltron",
+    "reads and drafts mail, never sends"
+   ],
+   "ahead": "ultron"
+  },
+  {
+   "group": "Features",
+   "what": "Remembers what you tell it",
+   "us": [
+    "part",
+    "A few facts about your work",
+    null
+   ],
+   "skydive": [
+    "yes",
+    "Yes, can be reset",
+    "https://learn.chatgpt.com/docs/features/skydive"
+   ],
+   "freefall": [
+    "yes",
+    "12 tasks and 12 preferences",
+    "https://github.com/walidboulanouar/freefall/blob/main/app/Sources/FreefallCore/Memory.swift"
+   ],
+   "ultron": [
+    "yes",
+    "Yes",
+    "https://github.com/codeWithNitish01/OpenUltron"
+   ],
+   "ahead": ""
+  },
+  {
+   "group": "Features",
+   "what": "Looks through the camera",
+   "us": [
+    "no",
+    "No",
+    null
+   ],
+   "skydive": [
+    "none",
+    "Nothing found"
+   ],
+   "freefall": [
+    "none",
+    "Nothing found"
+   ],
+   "ultron": [
+    "yes",
+    "Yes, PC and phone",
+    "https://github.com/codeWithNitish01/OpenUltron"
+   ],
+   "ahead": "ultron"
+  },
+  {
+   "group": "Features",
+   "what": "Phone app",
+   "us": [
+    "no",
+    "No",
+    null
+   ],
+   "skydive": [
+    "none",
+    "Not checked"
+   ],
+   "freefall": [
+    "none",
+    "Nothing found"
+   ],
+   "ultron": [
+    "yes",
+    "Yes, an Android test version",
+    "https://github.com/codeWithNitish01/OpenUltron",
+    "linked to the PC by QR code"
+   ],
+   "ahead": "ultron"
+  },
+  {
+   "group": "Features",
+   "what": "Answers through Telegram",
+   "us": [
+    "no",
+    "No",
+    null
+   ],
+   "skydive": [
+    "none",
+    "Nothing found"
+   ],
+   "freefall": [
+    "none",
+    "Nothing found"
+   ],
+   "ultron": [
+    "yes",
+    "Yes, text and voice notes",
+    "https://github.com/codeWithNitish01/OpenUltron"
+   ],
+   "ahead": "ultron"
+  },
+  {
+   "group": "Features",
+   "what": "Cares for the computer",
+   "us": [
+    "part",
+    "Opens Settings, moves and sorts files",
+    null
+   ],
+   "skydive": [
+    "none",
+    "Not checked"
+   ],
+   "freefall": [
+    "none",
+    "Not checked"
+   ],
+   "ultron": [
+    "yes",
+    "Status, start-up apps, temporary files",
+    "https://github.com/codeWithNitish01/OpenUltron"
+   ],
+   "ahead": "ultron"
+  },
+  {
+   "group": "Features",
+   "what": "Searches the web and answers",
+   "us": [
+    "yes",
+    "Yes",
+    null
+   ],
+   "skydive": [
+    "none",
+    "Not checked"
+   ],
+   "freefall": [
+    "none",
+    "Not checked"
+   ],
+   "ultron": [
+    "yes",
+    "Yes, with weather and news",
+    "https://github.com/codeWithNitish01/OpenUltron"
+   ],
+   "ahead": ""
+  },
+  {
+   "group": "Features",
+   "what": "Results as a table you can sort",
+   "us": [
+    "part",
+    "Yes, saves for Excel",
+    null,
+    "the file is tested, the table in simulation"
+   ],
+   "skydive": [
+    "none",
+    "Nothing found"
+   ],
+   "freefall": [
+    "none",
+    "Nothing found"
+   ],
+   "ultron": [
+    "none",
+    "Nothing found"
+   ],
+   "ahead": "us"
+  },
+  {
+   "group": "Features",
+   "what": "Compares flights and shops",
+   "us": [
+    "yes",
+    "Yes",
+    null
+   ],
+   "skydive": [
+    "none",
+    "Not checked"
+   ],
+   "freefall": [
+    "none",
+    "Not checked"
+   ],
+   "ultron": [
+    "none",
+    "Nothing found"
+   ],
+   "ahead": ""
+  },
+  {
+   "group": "Features",
+   "what": "Plays games",
+   "us": [
+    "part",
+    "Chess and quick targets",
+    null
+   ],
+   "skydive": [
+    "yes",
+    "Yes",
+    "https://livestage.lexmount.io/studies/game-bench/en/index.html",
+    "36 of 50 browser games"
+   ],
+   "freefall": [
+    "part",
+    "Weak",
+    "https://github.com/MiG-NJU/MiniSkydive/blob/main/skydive-arena/README.md",
+    "near zero on 4 of 13"
+   ],
+   "ultron": [
+    "none",
+    "Nothing found"
+   ],
+   "ahead": "skydive"
+  },
+  {
+   "group": "Features",
+   "what": "Can be used from a Claude chat",
+   "us": [
+    "yes",
+    "Yes",
+    null
+   ],
+   "skydive": [
+    "none",
+    "Nothing found"
+   ],
+   "freefall": [
+    "none",
+    "Not checked"
+   ],
+   "ultron": [
+    "none",
+    "Nothing found"
+   ],
+   "ahead": ""
+  },
+  {
+   "group": "Features",
+   "what": "Looks you can change",
+   "us": [
+    "no",
+    "One look, light and dark",
+    null
+   ],
+   "skydive": [
+    "none",
+    "Not checked"
+   ],
+   "freefall": [
+    "none",
+    "Not checked"
+   ],
+   "ultron": [
+    "yes",
+    "Orb or human face, 7 colours",
+    "https://github.com/codeWithNitish01/OpenUltron"
+   ],
+   "ahead": "ultron"
+  },
+  {
+   "group": "Trust",
+   "what": "Asks before paying",
+   "us": [
+    "yes",
+    "Always"
+   ],
+   "skydive": [
+    "part",
+    "Mixed in outside tests",
+    "https://www.digitaltrends.com/computing/chatgpt-skydive-is-watching-your-whole-screen-live-leaving-zero-room-for-private-tabs/"
+   ],
+   "freefall": [
+    "yes",
+    "Always, since 0.3.1",
+    "https://github.com/walidboulanouar/freefall#safety"
+   ],
+   "ultron": [
+    "part",
+    "If the button says buy, pay or order",
+    "https://github.com/codeWithNitish01/OpenUltron/blob/223b9f9/src/ultron/server/desktop_control.py",
+    "English words only on the PC"
+   ],
+   "ahead": "tie-us-freefall"
+  },
+  {
+   "group": "Trust",
+   "what": "Keeps out of password apps and banks",
+   "us": [
+    "yes",
+    "Blocked from the start"
+   ],
+   "skydive": [
+    "no",
+    "No setting to exclude an app",
+    "https://www.digitaltrends.com/computing/chatgpt-skydive-is-watching-your-whole-screen-live-leaving-zero-room-for-private-tabs/"
+   ],
+   "freefall": [
+    "part",
+    "Password apps blacked out",
+    "https://github.com/walidboulanouar/freefall#safety"
+   ],
+   "ultron": [
+    "part",
+    "Blocked on Android, not on the PC",
+    "https://github.com/codeWithNitish01/OpenUltron/blob/223b9f9/android/src-tauri/gen/android/app/src/main/java/com/ultron/phone/PilotRules.kt",
+    "never types in password boxes"
+   ],
+   "ahead": "us"
+  },
+  {
+   "group": "Trust",
+   "what": "What leaves your Mac",
+   "us": [
+    "part",
+    "Text of allowed apps, no live video"
+   ],
+   "skydive": [
+    "part",
+    "Live screen video and voice",
+    "https://openai.com/index/meet-skydive/"
+   ],
+   "freefall": [
+    "part",
+    "Screen, voice and text, unless the model is local",
+    "https://github.com/walidboulanouar/freefall"
+   ],
+   "ultron": [
+    "part",
+    "Text and button names, sometimes a picture",
+    "https://github.com/codeWithNitish01/OpenUltron",
+    "speech stays on the PC"
+   ],
+   "ahead": ""
+  },
+  {
+   "group": "Trust",
+   "what": "Can run without the cloud",
+   "us": [
+    "no",
+    "No, it needs Claude"
+   ],
+   "skydive": [
+    "no",
+    "No",
+    "https://openai.com/index/meet-skydive/"
+   ],
+   "freefall": [
+    "yes",
+    "Yes, with a local model",
+    "https://github.com/walidboulanouar/freefall"
+   ],
+   "ultron": [
+    "yes",
+    "Yes, with a local model",
+    "https://github.com/codeWithNitish01/OpenUltron",
+    "Pilot uses the cloud first"
+   ],
+   "ahead": "tie-freefall-ultron"
+  },
+  {
+   "group": "Trust",
+   "what": "Stop at once",
+   "us": [
+    "yes",
+    "Escape twice",
+    null,
+    "moving the mouse pauses it"
+   ],
+   "skydive": [
+    "yes",
+    "Escape twice or a button",
+    "https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows"
+   ],
+   "freefall": [
+    "part",
+    "Escape twice",
+    "https://github.com/walidboulanouar/freefall/pull/1409",
+    "up to 1.5 s in one known case"
+   ],
+   "ultron": [
+    "yes",
+    "Escape twice or move the mouse",
+    "https://github.com/codeWithNitish01/OpenUltron/blob/223b9f9/src/ultron/server/pilot_mode.py"
+   ],
+   "ahead": ""
+  },
+  {
+   "group": "Trust",
+   "what": "Checks before it says done",
+   "us": [
+    "yes",
+    "Yes",
+    null
+   ],
+   "skydive": [
+    "none",
+    "Not described"
+   ],
+   "freefall": [
+    "none",
+    "Not checked"
+   ],
+   "ultron": [
+    "yes",
+    "Yes, looks again",
+    "https://github.com/codeWithNitish01/OpenUltron/blob/223b9f9/src/ultron/server/pilot_mode.py"
+   ],
+   "ahead": ""
+  },
+  {
+   "group": "Trust",
+   "what": "Open source",
+   "us": [
+    "no",
+    "No, private for now",
+    null
+   ],
+   "skydive": [
+    "no",
+    "No",
+    "https://github.com/codeWithNitish01/OpenUltron",
+    "as listed by OpenUltron"
+   ],
+   "freefall": [
+    "yes",
+    "Yes, MIT",
+    "https://github.com/walidboulanouar/freefall"
+   ],
+   "ultron": [
+    "yes",
+    "Yes, Apache 2.0",
+    "https://github.com/codeWithNitish01/OpenUltron"
+   ],
+   "ahead": "tie-freefall-ultron"
+  },
+  {
+   "group": "Access",
+   "what": "Price",
+   "us": [
+    "yes",
+    "Your Claude plan"
+   ],
+   "skydive": [
+    "yes",
+    "From $100 a month",
+    "https://openai.com/index/meet-skydive/",
+    "about 5 hours a week"
+   ],
+   "freefall": [
+    "yes",
+    "Free",
+    "https://github.com/walidboulanouar/freefall",
+    "you pay your AI model"
+   ],
+   "ultron": [
+    "yes",
+    "Free",
+    "https://github.com/codeWithNitish01/OpenUltron",
+    "works with free AI keys, which have limits"
+   ],
+   "ahead": "tie-freefall-ultron"
+  },
+  {
+   "group": "Access",
+   "what": "Works in France on a personal plan",
+   "us": [
+    "yes",
+    "Yes"
+   ],
+   "skydive": [
+    "no",
+    "No, a Business seat is needed",
+    "https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows"
+   ],
+   "freefall": [
+    "yes",
+    "Yes",
+    "https://github.com/walidboulanouar/freefall"
+   ],
+   "ultron": [
+    "yes",
+    "Yes",
+    "https://github.com/codeWithNitish01/OpenUltron",
+    "on Windows and Android"
+   ],
+   "ahead": "tie-us-freefall-ultron"
+  },
+  {
+   "group": "Access",
+   "what": "Runs on",
+   "us": [
+    "yes",
+    "Mac, macOS 14 or later"
+   ],
+   "skydive": [
+    "yes",
+    "Mac (macOS 26) and Windows",
+    "https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows"
+   ],
+   "freefall": [
+    "yes",
+    "Mac (macOS 14), Windows preview",
+    "https://github.com/walidboulanouar/freefall"
+   ],
+   "ultron": [
+    "no",
+    "Windows 10 and 11, Android",
+    "https://github.com/codeWithNitish01/OpenUltron",
+    "Mac control only in a test branch"
+   ],
+   "ahead": ""
+  },
+  {
+   "group": "Access",
+   "what": "Download size",
+   "us": [
+    "yes",
+    "9.3 MB, installed"
+   ],
+   "skydive": [
+    "yes",
+    "604 MB",
+    "https://persistent.oaistatic.com/codex-app-prod/Codex.dmg",
+    "whole ChatGPT app"
+   ],
+   "freefall": [
+    "yes",
+    "152 MB",
+    "https://github.com/walidboulanouar/freefall/releases"
+   ],
+   "ultron": [
+    "none",
+    "No PC installer",
+    "https://github.com/codeWithNitish01/OpenUltron/releases",
+    "Android app 38.3 MB"
+   ],
+   "ahead": "us"
+  },
+  {
+   "group": "Popularity",
+   "what": "GitHub stars",
+   "us": [
+    "none",
+    "Private project"
+   ],
+   "skydive": [
+    "none",
+    "Not open source"
+   ],
+   "freefall": [
+    "git",
+    "stars"
+   ],
+   "ultron": [
+    "git",
+    "ultron_stars",
+    "https://github.com/codeWithNitish01/OpenUltron"
+   ],
+   "ahead": "freefall"
+  },
+  {
+   "group": "Popularity",
+   "what": "Mac downloads, all versions",
+   "us": [
+    "none",
+    "Private, for you only"
+   ],
+   "skydive": [
+    "none",
+    "Not published"
+   ],
+   "freefall": [
+    "git",
+    "downloads"
+   ],
+   "ultron": [
+    "no",
+    "No Mac version",
+    "https://github.com/codeWithNitish01/OpenUltron/releases",
+    "10,362 of the Android test app"
+   ],
+   "ahead": "freefall"
+  },
+  {
+   "group": "Popularity",
+   "what": "Last change to the code",
+   "us": [
+    "live",
+    "commit"
+   ],
+   "skydive": [
+    "yes",
+    "23 Dec 2026",
+    "https://persistent.oaistatic.com/codex-app-prod/appcast.xml",
+    "newest ChatGPT for Mac"
+   ],
+   "freefall": [
+    "git",
+    "pushed"
+   ],
+   "ultron": [
+    "git",
+    "ultron_pushed",
+    "https://github.com/codeWithNitish01/OpenUltron"
+   ],
+   "ahead": ""
+  }
+ ]
+}

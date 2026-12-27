@@ -1,0 +1,25 @@
+It is Saturday 26 December 2026, 16:00. The user speaks English and French to an assistant on the Mac.
+
+PAGES the assistant made (newest first):
+P10 today 11:45, page: "How vaccines work" (asked: "explain how vaccines work with drawings")
+P9 today 10:30, page: "Recettes de crêpes" (asked: "donne-moi trois recettes de crêpes sur une page")
+P1 today 09:10, table: "Flights from Paris to Lisbon" (asked: "compare flights from Paris to Lisbon in March")
+P3 yesterday 18:30, page: "Comment marche un moteur à explosion" (asked: "explique-moi comment marche un moteur à explosion avec des schémas")
+P2 yesterday 15:00, report: "Electric scooters compared" (asked: "write a report comparing electric scooters")
+P6 Thursday 24 December, design: "Poster for the school fair" (asked: "design a poster for the school fair")
+P4 Tuesday 22 December, chart: "Oil prices since 2015" (asked: "make a chart of oil prices since 2015")
+P5 Monday 21 December, table: "Hôtels à Rome" (asked: "trouve des hôtels à Rome pour deux et fais un tableau")
+P8 Friday 18 December, table: "Laptops under 1000 euros" (asked: "compare laptops under 1000 euros")
+P7 Wednesday 16 December, page: "Le système solaire" (asked: "montre-moi le système solaire en 3D")
+
+TASKS of today (newest first):
+T10 15:20 "look up the price of the iPhone 17 at the Apple Store" -> done: "It costs 969 euros"
+T9 14:50 "traduis le texte de la lettre en anglais" -> done: "La lettre est traduite"
+T8 14:10 "message Sam that the meeting moved to Monday" -> done: "Message sent to Sam"
+T7 13:30 "renomme les photos de vacances par date" -> done: "42 photos renommées"
+T6 12:00 "find a train from Paris to Lyon on Friday evening" -> done: "TGV at 18:04 for 45 euros"
+T5 11:20 "trouve l'adresse du dentiste, le docteur Roux" -> done: "12 rue Victor Hugo, Lyon"
+T4 10:50 "write the budget report for the school fair in Pages" -> not finished: "Pages stopped answering"
+T3 10:15 "crée une note avec les courses de la semaine" -> done: "La note Courses est créée"
+T2 09:40 "write an email to Lea about the December invoices" -> done: "Draft written in Mail, not sent"
+T1 09:05 "check the weather in Paris this weekend" -> done: "9 degrees on Saturday, 11 on Sunday"

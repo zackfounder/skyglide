@@ -1,0 +1,35 @@
+<!doctype html><meta charset="utf-8"><title>Blocks</title>
+<!-- A small field of blocks of our own, to try held keys, turning the view, placing and breaking on the real screen.
+     field.html?mouse=locked (as most games: click first), drag (turn while the button is held), arrows. The line at the top counts what arrived. -->
+<style>body{margin:0;background:#eee;font:15px system-ui;overflow:hidden}canvas{display:block;width:100vw;height:calc(100vh - 28px);image-rendering:pixelated}#s{height:28px;line-height:28px;padding:0 12px}</style>
+<div id="s"></div><canvas id="c" width="300" height="180"></canvas>
+<script>
+'use strict';
+const mode = new URLSearchParams(location.search).get('mouse') || 'locked', c = document.getElementById('c'), g = c.getContext('2d'), W = c.width, H = c.height, img = g.createImageData(W, H), F = 0.5 / Math.tan(Math.PI / 4.4);
+let seed = 7; const rnd = () => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; }, id = (x, y, z) => x + ',' + y + ',' + z, blocks = new Map();
+for (let i = 0; i < 30; i++) { const x = Math.floor(rnd() * 20 - 10), z = Math.floor(3 + rnd() * 11); blocks.set(id(x, 0, z), [120 + rnd() * 90, 90 + rnd() * 50, 60 + rnd() * 50]); if (rnd() < 0.35) blocks.set(id(x, 1, z), [60, 120 + rnd() * 70, 60]); }
+const me = { x: 0.5, y: 1.62, z: 0.5, yaw: 0, pitch: -0.25, vy: 0 }, keys = new Set(), n = { placed: 0, broken: 0, walked: 0, turned: 0, jumps: 0 }; let digging = 0, left = false;
+const ray = (u, v) => { const y = v * Math.cos(me.pitch) + F * Math.sin(me.pitch), z = F * Math.cos(me.pitch) - v * Math.sin(me.pitch), l = Math.hypot(u, y, z); return [(u * Math.cos(me.yaw) + z * Math.sin(me.yaw)) / l, y / l, (z * Math.cos(me.yaw) - u * Math.sin(me.yaw)) / l]; };
+function cast(d, most) { let p = [Math.floor(me.x), Math.floor(me.y), Math.floor(me.z)], b = p, t = 0; const o = [me.x, me.y, me.z];
+  while (t < most) { if (p[1] < 0) return { hit: p, before: b, t, ground: true }; const k = blocks.get(id(...p)); if (k) return { hit: p, before: b, t, k }; if (p[1] > 7 && d[1] > 0) return null;
+    const a = d.map((q, i) => q > 0 ? (p[i] + 1 - o[i]) / q : q < 0 ? (p[i] - o[i]) / q : Infinity), i = a.indexOf(Math.min(...a)); b = p; p = p.slice(); p[i] += d[i] > 0 ? 1 : -1; t = a[i]; } return null; }
+const turn = (dx, dy) => { me.yaw += dx * 0.0025; me.pitch = Math.max(-1.5, Math.min(1.5, me.pitch - dy * 0.0025)); n.turned += Math.abs(dx) + Math.abs(dy); };
+addEventListener('keydown', e => { keys.add(e.code); if (e.code === 'Space') e.preventDefault(); if (e.code.startsWith('Arrow')) e.preventDefault(); });
+addEventListener('keyup', e => keys.delete(e.code)); addEventListener('blur', () => keys.clear()); addEventListener('contextmenu', e => e.preventDefault());
+c.addEventListener('mousedown', e => { if (mode === 'locked' && document.pointerLockElement !== c) { c.requestPointerLock(); return; }
+  if (e.button === 0) { left = true; digging = performance.now(); } else if (e.button === 2) { const r = cast(ray(0, 0), 8); if (r && r.before[1] >= 0) { blocks.set(id(...r.before), [200, 60, 50]); n.placed++; } } });
+addEventListener('mouseup', () => { left = false; digging = 0; });
+addEventListener('mousemove', e => { if (mode === 'locked' ? document.pointerLockElement === c : mode === 'drag' && left) { turn(e.movementX, e.movementY); if (mode === 'drag') digging = 0; } });
+let last = performance.now();
+function step(now) { const dt = Math.min(0.1, (now - last) / 1000); last = now; const k = a => keys.has(a) ? 1 : 0;
+  if (mode === 'arrows') { me.yaw += (k('ArrowRight') - k('ArrowLeft')) * dt * 1.6; me.pitch += (k('ArrowUp') - k('ArrowDown')) * dt * 1.6; }
+  const f = (k('KeyW') - k('KeyS')) * dt * 4, s = (k('KeyD') - k('KeyA')) * dt * 4, x = me.x, z = me.z; me.x += Math.sin(me.yaw) * f + Math.cos(me.yaw) * s; me.z += Math.cos(me.yaw) * f - Math.sin(me.yaw) * s; n.walked += Math.hypot(me.x - x, me.z - z);
+  if (k('Space') && me.y <= 1.621) { me.vy = 6.5; n.jumps++; } me.vy -= 20 * dt; me.y = Math.max(1.62, me.y + me.vy * dt); if (me.y === 1.62) me.vy = 0;
+  if (digging && now - digging > 900) { const r = cast(ray(0, 0), 8); if (r && !r.ground) { blocks.delete(id(...r.hit)); n.broken++; } digging = now; }
+  for (let j = 0, o = 0; j < H; j++) for (let i = 0; i < W; i++, o += 4) { const d = ray((i + 0.5) / W - 0.5, (0.5 - (j + 0.5) / H) * innerHeight / innerWidth), r = cast(d, 34); let q = [150, 190, 235];
+    if (r) { const a = Math.floor((me.x + d[0] * r.t) * 5), b = Math.floor((me.y + d[1] * r.t + 0.001) * 5), e = Math.floor((me.z + d[2] * r.t) * 5); let h = Math.imul(a, 374761393) + Math.imul(b, 668265263) + Math.imul(e, 2147483647) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); const m = (h >>> 16 & 31) - 16; q = (r.ground ? [96, 150, 80] : r.k).map(v => v + m); }
+    if (Math.abs(i - W / 2) < 1 && Math.abs(j - H / 2) < 4 || Math.abs(j - H / 2) < 1 && Math.abs(i - W / 2) < 4) q = [255, 255, 255];
+    img.data[o] = q[0]; img.data[o + 1] = q[1]; img.data[o + 2] = q[2]; img.data[o + 3] = 255; }
+  g.putImageData(img, 0, 0); document.getElementById('s').textContent = `Blocks (${mode}): WASD walks, space jumps, left button held breaks, right button places. Walked ${n.walked.toFixed(1)}, turned ${n.turned}, jumps ${n.jumps}, placed ${n.placed}, broken ${n.broken}${mode === 'locked' ? document.pointerLockElement === c ? ', mouse caught' : ', click to play' : ''}`; requestAnimationFrame(step); }
+requestAnimationFrame(step);
+</script>

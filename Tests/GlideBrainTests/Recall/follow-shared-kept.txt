@@ -1,0 +1,14 @@
+NONE	en	Is there a direct train to Lille this evening?
+NONE	en	What's the weather in Rome this weekend?
+NONE	en	Does the Apple Store have the iPhone 17 in stock this week?
+NONE	en	Book two tickets for the school fair on Saturday.
+NONE	en	What's the weather like in Lisbon this weekend?
+NONE	en	Find a train from Lyon to Paris for Monday morning.
+NONE	en	Compare flights from Paris to Rome in April.
+NONE	fr	Peux-tu vérifier le prix de l'iPhone 16 à l'Apple Store ?
+NONE	fr	Trouve un train de Lyon à Paris pour lundi matin.
+NONE	fr	Donne-moi une recette de crêpes sans œufs.
+NONE	fr	Rédige un email à Léa sur les factures de janvier.
+NONE	fr	Quel temps fera-t-il à Rome ce week-end ?
+NONE	fr	Écris un petit rapport sur les trottinettes électriques.
+NONE	fr	Dessine une affiche pour la fête du train à la gare.

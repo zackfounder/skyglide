@@ -1,0 +1,1216 @@
+{
+ "about": "Every feature of Skyglide. 'works' needs a passing test of the real part or a logged real run. A test with stand-ins for Claude or the screen counts only as simulation. 'in the app, not tested' means the code is there and nobody has proved it. Log names are files in results/.",
+ "features": [
+  {
+   "name": "Hold a key and talk",
+   "group": "Talk",
+   "state": "works",
+   "since": 1,
+   "say": "Hold the right Option key, say \"Open Notes\", let go",
+   "tests": [
+    "testPressAndRelease",
+    "testLeftOptionIsNotRightOption",
+    "testTypingASpecialCharacterCancels"
+   ],
+   "run": "Used by voice in the installed app since 25 December, counted in the Speed table"
+  },
+  {
+   "name": "Speech turned into text on this Mac",
+   "group": "Talk",
+   "state": "works",
+   "since": 1,
+   "say": "\"Find the last email from Marie and write a short reply\"",
+   "tests": [
+    "testEnglish",
+    "testAudioCapturedWhileTheRecogniserLoadsIsKept",
+    "testUtteranceJoiner"
+   ],
+   "run": ""
+  },
+  {
+   "name": "Understands French",
+   "group": "Talk",
+   "state": "works",
+   "since": 1,
+   "say": "\"Ouvre Notes\"",
+   "tests": [
+    "testFrench",
+    "testFrenchMatches"
+   ],
+   "run": "live-2.log: a sentence changed in French"
+  },
+  {
+   "name": "Type instead of talking",
+   "group": "Talk",
+   "state": "works",
+   "since": 1,
+   "say": "Press Control, Option and Space, then write",
+   "tests": [
+    "testTypingSubmitsKeepsDraftAndYieldsToQuestions"
+   ],
+   "run": "Typed requests are in the private history of the installed app"
+  },
+  {
+   "name": "Change your mind while it works",
+   "group": "Talk",
+   "state": "works",
+   "since": 1,
+   "say": "\"No, open Mail instead\"",
+   "tests": [
+    "testANewHoldReplacesTheOldOne",
+    "testNewRequestRedirects"
+   ],
+   "run": "One request in the private history ended this way"
+  },
+  {
+   "name": "A line that moves with your voice",
+   "group": "Talk",
+   "state": "works",
+   "since": 10,
+   "say": "Just speak and watch the pill",
+   "tests": [
+    "testTheLineFollowsTheVoice",
+    "testTheLineCalmsDownWhenTheSoundEnds"
+   ],
+   "run": ""
+  },
+  {
+   "name": "Its name: Hey Skyglide, Glide, or one you choose",
+   "group": "Talk",
+   "state": "tested only in simulation",
+   "since": 12,
+   "say": "\"Hey Skyglide, open Notes\"",
+   "tests": [
+    "testEnglishCalls",
+    "testFrenchCalls",
+    "testAChosenName",
+    "testAFrenchAccent",
+    "testAMicrophoneThatNeverOpensIsReplaced"
+   ],
+   "run": "Voices made by a computer, not people. Off until you switch it on"
+  },
+  {
+   "name": "Ignores noise and talk with a friend",
+   "group": "Talk",
+   "state": "tested only in simulation",
+   "since": 20,
+   "say": "Nothing to say. Hold the key and it always counts",
+   "tests": [
+    "testPlainRequestsNeverWait",
+    "testJudgedOnceAndSaidAgainIsMeant"
+   ],
+   "run": ""
+  },
+  {
+   "name": "Change a running task, or make it wait",
+   "group": "Talk",
+   "state": "tested only in simulation",
+   "since": 19,
+   "say": "\"Actually, make it for six people\"",
+   "tests": [
+    "testACorrectionChangesTheTaskAndKeepsWhatIsDone",
+    "testWaitAndGoOn",
+    "testDontSendMakesEveryRiskyStepAsk"
+   ],
+   "run": ""
+  },
+  {
+   "name": "Spoken answers, off by default",
+   "group": "Talk",
+   "state": "tested only in simulation",
+   "since": 18,
+   "say": "Switch it on in Settings",
+   "tests": [
+    "testOffUntilSwitchedOn",
+    "testNeverOverTheUser"
+   ],
+   "run": ""
+  },
+  {
+   "name": "Answers only the voice it knows, off by default",
+   "group": "Talk",
+   "state": "tested only in simulation",
+   "since": 16,
+   "say": "Switch it on in Settings, then read a few lines",
+   "tests": [
+    "testKnowsTheOwnerAndNotTheOthers",
+    "testAnybodyMayStop"
+   ],
+   "run": "Recorded and computer voices"
+  },
+  {
+   "name": "Open an app or switch to it",
+   "group": "Act",
+   "state": "works",
+   "since": 1,
+   "say": "\"Open Notes\"",
+   "tests": [
+    "testEnglishMatches",
+    "testInstalledAppScan"
+   ],
+   "run": "live-1.log: TextEdit opened"
+  },
+  {
+   "name": "Scroll by voice",
+   "group": "Act",
+   "state": "works",
+   "since": 1,
+   "say": "\"Scroll down a little\"",
+   "tests": [
+    "testEnglishMatches",
+    "testFrenchMatches",
+    "testRowScrollMenuKeyTarget"
+   ],
+   "run": ""
+  },
+  {
+   "name": "Press a button you name",
+   "group": "Act",
+   "state": "works",
+   "since": 1,
+   "say": "\"Click on New document\"",
+   "tests": [
+    "testButtonAndDiff",
+    "testCheckbox",
+    "testClickNeedsASnapshotAndEitherLanguageWorks"
+   ],
+   "run": "live-1.log: Calculator cleared"
+  },
+  {
+   "name": "Write and change text in an app",
+   "group": "Act",
+   "state": "works",
+   "since": 1,
+   "say": "\"Change eggs to coffee\"",
+   "tests": [
+    "testNativeTextAndUndo",
+    "testWebTextAndUndo"
+   ],
+   "run": "live-1.log: text written, then changed, in TextEdit"
+  },
+  {
+   "name": "Use menus and keyboard shortcuts",
+   "group": "Act",
+   "state": "works",
+   "since": 1,
+   "say": "\"Press Command S\"",
+   "tests": [
+    "testRowScrollMenuKeyTarget",
+    "testKeys"
+   ],
+   "run": ""
+  },
+  {
+   "name": "Work out sums in Calculator",
+   "group": "Act",
+   "state": "works",
+   "since": 1,
+   "say": "\"What is 12 plus 30?\"",
+   "tests": [
+    "testReadsPlainSums",
+    "testComparesWithTheDisplay",
+    "testCalculator"
+   ],
+   "run": "live-2.log: 12 plus 30 shown as 42"
+  },
+  {
+   "name": "Move, rename and sort files",
+   "group": "Act",
+   "state": "works",
+   "since": 1,
+   "say": "\"Put the three invoices in a new folder\"",
+   "tests": [
+    "testMoveAndUndo",
+    "testAccentsStarAndRename",
+    "testNeverOverwritesAndMovesNothing"
+   ],
+   "run": "live-1.log: three files moved into a new folder"
+  },
+  {
+   "name": "Open a page of System Settings",
+   "group": "Act",
+   "state": "works",
+   "since": 1,
+   "say": "\"Open the Bluetooth settings\"",
+   "tests": [
+    "testSettingsPage",
+    "testNamesAndPanes"
+   ],
+   "run": "live-1.log: Bluetooth page opened"
+  },
+  {
+   "name": "Undo the whole last task",
+   "group": "Act",
+   "state": "works",
+   "since": 1,
+   "say": "\"Undo\"",
+   "tests": [
+    "testUndoStackGoesBackInOrderAndStopsAtAnUndoableStep",
+    "testUndoTakesBackTheWholeTask",
+    "testTrashAndRestore"
+   ],
+   "run": "live-1.log: text and files put back"
+  },
+  {
+   "name": "Several apps in one request",
+   "group": "Act",
+   "state": "works",
+   "since": 1,
+   "say": "\"Take the budget, work out 20 percent, add it at the end\"",
+   "tests": [
+    "testComplexGoesToPlannerWithSafeHeadStart"
+   ],
+   "run": "live-2.log: TextEdit, Calculator and back"
+  },
+  {
+   "name": "Save a task and run it again",
+   "group": "Act",
+   "state": "tested only in simulation",
+   "since": 1,
+   "say": "\"Save this as morning\"",
+   "tests": [
+    "testRoutineSavedAndReplayedByLabelThroughTheGate"
+   ],
+   "run": ""
+  },
+  {
+   "name": "Run a saved task at a set time",
+   "group": "Act",
+   "state": "tested only in simulation",
+   "since": 1,
+   "say": "Settings, Routines, every day at 8:00",
+   "tests": [
+    "testOnceADayAndUpToTwoHoursLate"
+   ],
+   "run": ""
+  },
+  {
+   "name": "Repeat something with a pause",
+   "group": "Act",
+   "state": "tested only in simulation",
+   "since": 7,
+   "say": "\"Check this page every 30 seconds\"",
+   "tests": [
+    "testEverySoManySeconds",
+    "testThreeQuietWaitsGiveTheStrongModelOneTry"
+   ],
+   "run": ""
+  },
+  {
+   "name": "Keep going after a small problem",
+   "group": "Act",
+   "state": "tested only in simulation",
+   "since": 10,
+   "say": "Nothing to say, it tries another way by itself",
+   "tests": [
+    "testAScreenThatMovedOnIsLookedAtAgainAndTheStepReviewedAgain",
+    "testAfterTwoMissesTheStrongModelFindsAnotherWay",
+    "testTheFourthTimeInARowStopsHonestly"
+   ],
+   "run": ""
+  },
+  {
+   "name": "Check the result before saying done",
+   "group": "Act",
+   "state": "works",
+   "since": 1,
+   "say": "Nothing to say, it looks again",
+   "tests": [
+    "testWrongFirstResultIsCorrectedByTheCheck",
+    "testClaimWithoutAnyActionIsChecked"
+   ],
+   "run": "live-1.log: a wrong sum was noticed and done again"
+  },
+  {
+   "name": "Opening apps while you talk",
+   "group": "Act",
+   "state": "tested only in simulation",
+   "since": 12,
+   "say": "\"Open Notes and write hello\"",
+   "tests": [
+    "testTheFirstClauseIsTheHeadStart",
+    "testAHeadStartOpensOnceAndTheTaskKnows"
+   ],
+   "run": ""
+  },
+  {
+   "since": 12,
+   "tests": [
+    "testLines"
+   ],
+   "name": "Click, drag and hover any spot",
+   "group": "Act",
+   "state": "works",
+   "say": "\"Drag the slider to 7\"",
+   "run": "web-try.json: drag-box, drag-shapes-2 and drag-circle, real mouse on public test pages"
+  },
+  {
+   "since": 12,
+   "tests": [],
+   "name": "Copy text exactly",
+   "group": "Act",
+   "state": "works",
+   "say": "\"Copy this paragraph into the box below\"",
+   "run": "web-try-2.json: copy-paste and copy-paste-2"
+  },
+  {
+   "since": 12,
+   "tests": [
+    "testAnOpenedMenuIsNotTheEndOfAPath"
+   ],
+   "name": "Open submenus and pick the last item",
+   "group": "Act",
+   "state": "works",
+   "say": "\"Choose File, then Export, then PDF\"",
+   "run": "web-try-5.json: click-menu"
+  },
+  {
+   "since": 12,
+   "tests": [
+    "testANamedWaitIsKeptToTheMoment"
+   ],
+   "name": "Wait an exact time between two steps",
+   "group": "Act",
+   "state": "works",
+   "say": "\"Click one, wait 2 seconds, then click two\"",
+   "run": "web-try-3.json: button-delay"
+  },
+  {
+   "name": "Timers, alarms and reminders",
+   "group": "Act",
+   "state": "works",
+   "since": 16,
+   "say": "\"Set a timer for 10 minutes\"",
+   "tests": [
+    "testEnglishTimers",
+    "testFrenchTimers",
+    "testRingsOnceAndOnTheRealClock",
+    "testSurvivesARestart"
+   ],
+   "run": ""
+  },
+  {
+   "name": "Time, battery, volume and conversions without AI",
+   "group": "Act",
+   "state": "tested only in simulation",
+   "since": 16,
+   "say": "\"How much battery is left?\"",
+   "tests": [
+    "testTimeAndDate",
+    "testBatteryAndDisk",
+    "testVolume",
+    "testConversions"
+   ],
+   "run": ""
+  },
+  {
+   "name": "Your calendar and the number of unread messages",
+   "group": "Act",
+   "state": "tested only in simulation",
+   "since": 14,
+   "say": "\"What is on today?\"",
+   "tests": [
+    "testAgendaAnswer",
+    "testAddSaysExactlyWhatAndCanBeTakenBack",
+    "testMail"
+   ],
+   "run": "Made-up calendars. Off until you switch it on"
+  },
+  {
+   "name": "A morning brief",
+   "group": "Act",
+   "state": "tested only in simulation",
+   "since": 16,
+   "say": "\"Give me my morning brief\"",
+   "tests": [
+    "testTheWholeBrief",
+    "testNothingWaitsAndNothingFailed"
+   ],
+   "run": ""
+  },
+  {
+   "name": "Says what keeps the Mac busy",
+   "group": "Act",
+   "state": "tested only in simulation",
+   "since": 16,
+   "say": "\"Why is my Mac slow?\"",
+   "tests": [
+    "testSaysWhatKeepsTheMacBusy",
+    "testNamesTheRealReasonFirst"
+   ],
+   "run": ""
+  },
+  {
+   "name": "Terminal, databases and hosting",
+   "group": "Act",
+   "state": "tested only in simulation",
+   "since": 21,
+   "say": "\"Show me the last errors of my project\"",
+   "tests": [
+    "testEveryTaskCanBeDone",
+    "testTheCardShowsTheCommandAndWhatItCanDo"
+   ],
+   "run": "tech-runs.jsonl: 11 of 12 on simulated sites and a simulated terminal"
+  },
+  {
+   "name": "Read the controls of a window",
+   "group": "See",
+   "state": "works",
+   "since": 1,
+   "say": "\"What is the budget in this document?\"",
+   "tests": [
+    "testSnapshotShapeAndSecrets",
+    "testAFirstLookAlreadyHoldsTheWebPage"
+   ],
+   "run": "live-2.log: a fact read from a document"
+  },
+  {
+   "name": "Find the right control on a crowded page",
+   "group": "See",
+   "state": "works",
+   "since": 10,
+   "say": "\"Press Download\"",
+   "tests": [
+    "testTheMatchingOneOf400IsAlwaysListed",
+    "testACrowdedPageKeepsTheAddressBar",
+    "testSecondLook"
+   ],
+   "run": ""
+  },
+  {
+   "name": "Wait until the screen has changed",
+   "group": "See",
+   "state": "works",
+   "since": 10,
+   "say": "Nothing to say, it waits by itself",
+   "tests": [
+    "testSlowPageIsPressedOnce",
+    "testAButtonThatDoesNothingIsReportedPlainly"
+   ],
+   "run": ""
+  },
+  {
+   "name": "Read apps that hide their controls",
+   "group": "See",
+   "state": "tested only in simulation",
+   "since": 12,
+   "say": "\"Press Play in this app\"",
+   "tests": [
+    "testReadsWhatIsDrawn",
+    "testAReadsAGameInTheBackground"
+   ],
+   "run": "Windows we drew ourselves"
+  },
+  {
+   "since": 12,
+   "tests": [
+    "testACanvasPage"
+   ],
+   "name": "Look at one picture of the window",
+   "group": "See",
+   "state": "works",
+   "say": "\"Click the blue circle\"",
+   "run": "web-try.json: shapes that have no name"
+  },
+  {
+   "name": "Search the web and answer from the page",
+   "group": "Browser",
+   "state": "works",
+   "since": 2,
+   "say": "\"How tall is the Eiffel Tower?\"",
+   "tests": [
+    "testGrounding",
+    "testAnAnswerThatIsNotOnThePageIsStillChecked"
+   ],
+   "run": "live-3-browser.log: height read from Wikipedia"
+  },
+  {
+   "name": "Play a video",
+   "group": "Browser",
+   "state": "works",
+   "since": 2,
+   "say": "\"Play some calm music on YouTube\"",
+   "tests": [],
+   "run": "live-3-browser.log: a music video playing"
+  },
+  {
+   "name": "Use the browser you name",
+   "group": "Browser",
+   "state": "works",
+   "since": 2,
+   "say": "\"Open the news in Chrome\"",
+   "tests": [
+    "testStrawberryIsABrowser"
+   ],
+   "run": "live-3-browser.log: pages opened in Google Chrome when it was named"
+  },
+  {
+   "name": "Search in a shop",
+   "group": "Browser",
+   "state": "works",
+   "since": 2,
+   "say": "\"Find a cheap USB C cable\"",
+   "tests": [
+    "testSearchingInAShopNeverAsks"
+   ],
+   "run": "live-3-browser.log: a price read on a shop page"
+  },
+  {
+   "name": "Compare flights",
+   "group": "Browser",
+   "state": "works",
+   "since": 2,
+   "say": "\"Search for flights from Paris to Rome\"",
+   "tests": [
+    "testGoogleFlights"
+   ],
+   "run": "live-3-browser.log: 18 results opened"
+  },
+  {
+   "name": "Search results as a table you can sort",
+   "group": "Browser",
+   "state": "tested only in simulation",
+   "since": 5,
+   "say": "\"List these hotels by price\"",
+   "tests": [
+    "testTableRowsMustBeOnThePage",
+    "testATableWaitsForThePageItJustOpened",
+    "testTheTableOnThePageBecomesASheet"
+   ],
+   "run": ""
+  },
+  {
+   "name": "Save a table for Excel",
+   "group": "Browser",
+   "state": "works",
+   "since": 5,
+   "say": "Press the save button above the table",
+   "tests": [
+    "testExcelFileOpens",
+    "testPastedCellsCannotBeFormulas"
+   ],
+   "run": ""
+  },
+  {
+   "name": "Say no to cookies",
+   "group": "Browser",
+   "state": "works",
+   "since": 2,
+   "say": "Nothing to say, it picks reject all",
+   "tests": [
+    "testTable"
+   ],
+   "run": "live-3-browser.log: refused on a recipe page and on a news page. An earlier try on the news page asked first and stopped"
+  },
+  {
+   "name": "Date and time fields",
+   "group": "Browser",
+   "state": "tested only in simulation",
+   "since": 24,
+   "say": "\"Set the date to 9 October and the time to 14:30\"",
+   "tests": [
+    "testADateArrivesWhateverTheOrderOfThePage",
+    "testATimeArrivesInBothHalvesOfTheDay",
+    "testWhatDoesNotArriveIsSaid"
+   ],
+   "run": "Real fields on a page we made ourselves"
+  },
+  {
+   "name": "Copies exact values into web dashboards",
+   "group": "Browser",
+   "state": "tested only in simulation",
+   "since": 17,
+   "say": "\"Add an A record for shop that points to 203.0.113.24\"",
+   "tests": [
+    "testTheWholeValueCounts",
+    "testDeletingAnythingElseAsks"
+   ],
+   "run": "Simulated sites only"
+  },
+  {
+   "name": "Reports from several sources",
+   "group": "Browser",
+   "state": "tested only in simulation",
+   "since": 24,
+   "say": "\"Compare three electric scooters and make a full report\"",
+   "tests": [
+    "testTheTrapsFail",
+    "testInventedNumbersAreSeen"
+   ],
+   "run": "deep-runs.jsonl: 10 of 10 fresh questions on simulated websites, 8 before the work. Long tasks over several apps: 5 of 6, as before"
+  },
+  {
+   "name": "Explain something on an illustrated page",
+   "group": "Explain and draw",
+   "state": "works",
+   "since": 3,
+   "say": "\"Explain how a jet engine works\"",
+   "tests": [
+    "testDrawsEveryBlockAndNothingElse",
+    "testThreeWritersMakeOnePageAndAFollowUpKnowsIt"
+   ],
+   "run": "live-4-games-and-pages.log: three pages, 21 to 49 seconds each"
+  },
+  {
+   "name": "Charts, tables and live curves on a page",
+   "group": "Explain and draw",
+   "state": "works",
+   "since": 3,
+   "say": "\"Compare trains and planes with numbers\"",
+   "tests": [
+    "testBarsGrowFromTheZeroLineAndTheStoryStandsOut",
+    "testStepsAndAModelBuiltLive"
+   ],
+   "run": ""
+  },
+  {
+   "name": "3D models you can turn and zoom",
+   "group": "Explain and draw",
+   "state": "works",
+   "since": 3,
+   "say": "\"Show me the solar system in 3D\"",
+   "tests": [
+    "testA3DModelIsReallyDrawn",
+    "testAModelGlidesAfterADragAndComesToRest",
+    "testZoomKeepsItsLimitsAndKeysTurn"
+   ],
+   "run": ""
+  },
+  {
+   "name": "One page from several websites",
+   "group": "Explain and draw",
+   "state": "works",
+   "since": 9,
+   "say": "\"Plan a weekend: flights, weather and sights\"",
+   "tests": [
+    "testNotesReachTheNextTurnAndThePageWriters"
+   ],
+   "run": "live-4-games-and-pages.log: three trip pages, 32, 76 and 98 seconds"
+  },
+  {
+   "name": "Show me how, with marks on the real screen",
+   "group": "Explain and draw",
+   "state": "tested only in simulation",
+   "since": 10,
+   "say": "\"Show me how to add a tab\"",
+   "tests": [
+    "testMarksAreNumberedOnRealControlsAndNothingIsPressed",
+    "testOpensTheAppThenPointsIntoItsMenu",
+    "testWaitsForTheUserThenMarksTheNext"
+   ],
+   "run": ""
+  },
+  {
+   "name": "A pen line that shows what it will press",
+   "group": "Explain and draw",
+   "state": "works",
+   "since": 1,
+   "say": "Watch the line go to the button",
+   "tests": [
+    "testCoordinatesOnSeveralDisplays",
+    "testTheLineLandsOnTheEdgeAndGoesOnRound",
+    "testTheHandKeepsItsPlaceBetweenSteps"
+   ],
+   "run": ""
+  },
+  {
+   "name": "A small signature when a longer job is done",
+   "group": "Explain and draw",
+   "state": "tested only in simulation",
+   "since": 10,
+   "say": "Finish a job of several steps",
+   "tests": [
+    "testSignedOnceWhenTheWorkIsDone",
+    "testNoSignatureWithoutACheckedSuccess"
+   ],
+   "run": ""
+  },
+  {
+   "name": "A sheet with charts and 3D beside the window",
+   "group": "Explain and draw",
+   "state": "tested only in simulation",
+   "since": 12,
+   "say": "\"Explain this chart next to my document\"",
+   "tests": [
+    "testMarksComeFirstAndTheSheetFollowsWithTheSameNumbers",
+    "testTheSheetLiesBesideTheWindowWhereThereIsRoom"
+   ],
+   "run": ""
+  },
+  {
+   "name": "Free drawing on the screen",
+   "group": "Explain and draw",
+   "state": "tested only in simulation",
+   "since": 12,
+   "say": "\"Draw how these parts connect\"",
+   "tests": [
+    "testFreeStrokesUseOnlyPlacesThatWereRead",
+    "testStrokesFollowTheRulesOfMarks"
+   ],
+   "run": ""
+  },
+  {
+   "name": "Posters, logos, slides and landing pages",
+   "group": "Explain and draw",
+   "state": "works",
+   "since": 24,
+   "say": "\"Make a poster for a chess tournament on Saturday\"",
+   "tests": [
+    "testADesignCannotReachThePageAroundIt",
+    "testWhatIsMeasured"
+   ],
+   "run": "design9/page-runs.jsonl, label fresh: 10 of 10 new requests with the real model, first drawing after 3.8 s (median). In our test program, not in the app"
+  },
+  {
+   "name": "Change a design and save it",
+   "group": "Explain and draw",
+   "state": "works",
+   "since": 24,
+   "say": "\"Make it darker\"",
+   "tests": [
+    "testADesignAndItsChange",
+    "testItLeavesAsPictureDocumentAndDrawing"
+   ],
+   "run": "design9/page-runs.jsonl: 2 of 2 changes. Saved as PNG, PDF, SVG or HTML"
+  },
+  {
+   "name": "Exact maths, at once",
+   "group": "Explain and draw",
+   "state": "works",
+   "since": 24,
+   "say": "\"What is 100 minus 20% plus 5?\"",
+   "tests": [
+    "testSumsAreExact",
+    "testPercent",
+    "testThousandsOfSums"
+   ],
+   "run": "0 wrong answers in 16,000 sums made by a program and checked with Python. What it is not sure of goes to Claude"
+  },
+  {
+   "name": "Worked steps, a check and a graph",
+   "group": "Explain and draw",
+   "state": "works",
+   "since": 24,
+   "say": "\"Solve x squared plus 3x equals 10\"",
+   "tests": [
+    "testAnEquationHasStepsACheckAndAGraph",
+    "testWrongAnswersAreCaught",
+    "testEveryBlockIsDrawn"
+   ],
+   "run": "math-runs.jsonl, label after-fresh: 19 of 19 new questions with the real model"
+  },
+  {
+   "name": "The last page again",
+   "group": "Explain and draw",
+   "state": "tested only in simulation",
+   "since": 24,
+   "say": "\"Show me that table again\"",
+   "tests": [
+    "testAskedForAgain",
+    "testItComesBackWithItsName",
+    "testNoPageAnyMore"
+   ],
+   "run": "Only the last one, until you quit Skyglide"
+  },
+  {
+   "name": "Texts, study cards and quizzes on a page",
+   "group": "Explain and draw",
+   "state": "tested only in simulation",
+   "since": 21,
+   "say": "\"Write a toast for a birthday\"",
+   "tests": [
+    "testATextIsWrittenInOneTurnAndCanBeRead",
+    "testTheNextRequestKnowsTheText"
+   ],
+   "run": "wide-runs.jsonl: 12 of 12 practice tasks"
+  },
+  {
+   "name": "Chess against the computer",
+   "group": "Games",
+   "state": "works",
+   "since": 8,
+   "say": "\"Play chess against the computer and win\"",
+   "tests": [
+    "testTheRulesCountEveryMove",
+    "testFollowsARealPage",
+    "testFindsMateAndTakesWhatIsFree"
+   ],
+   "run": "live-4-games-and-pages.log: five runs on lichess.org, three ended in a win, two logs stop before an end"
+  },
+  {
+   "name": "Quiz and guessing games",
+   "group": "Games",
+   "state": "tested only in simulation",
+   "since": 6,
+   "say": "\"Play this quiz until the end\"",
+   "tests": [
+    "testAGuessInAGameNeedsNoYes",
+    "testWaitsForAMovingScreenInsteadOfGivingUp"
+   ],
+   "run": ""
+  },
+  {
+   "since": 12,
+   "tests": [
+    "testAnAppInFrontGetsRealClicksAtOnce"
+   ],
+   "name": "Fast targets, without asking the AI each time",
+   "group": "Games",
+   "state": "works",
+   "say": "\"Click the square each time it turns green\"",
+   "run": "play-light.json: 36 of 36 lights in our own small game"
+  },
+  {
+   "name": "2048, reading the tiles from a picture",
+   "group": "Games",
+   "state": "tested only in simulation",
+   "since": 25,
+   "say": "\"Play 2048 until you reach the 256 tile\"",
+   "tests": [
+    "testEveryTileIsReadInEveryStyle",
+    "testStopsAtTheTileTheUserNamed",
+    "testABoardNobodyCanReadIsNotPlayedBlind"
+   ],
+   "run": "Practice boards only. On a real site it did not take over yet"
+  },
+  {
+   "name": "Sudoku, mines, pairs and word guessing",
+   "group": "Games",
+   "state": "tested only in simulation",
+   "since": 21,
+   "say": "\"Solve this sudoku\"",
+   "tests": [
+    "testSolvesASudokuWithKeysOrThePageKeys",
+    "testClearsMines",
+    "testFindsAllPairs",
+    "testGuessesAWordFromTheColours"
+   ],
+   "run": ""
+  },
+  {
+   "name": "Moves in games in their own window",
+   "group": "Games",
+   "state": "tested only in simulation",
+   "since": 20,
+   "say": "\"Walk to the tree\"",
+   "tests": [
+    "testTheStepsReachTheLoopAndTheAnswerGoesBack",
+    "testKeysGoDownTogetherForTheTimeAskedAndUpAgain"
+   ],
+   "run": "Never tried in the real Minecraft"
+  },
+  {
+   "name": "Hears a game that speaks or plays sounds",
+   "group": "Games",
+   "state": "tested only in simulation",
+   "since": 24,
+   "say": "\"Play this and press when you hear the bell\"",
+   "tests": [
+    "testABeatOverAHumCounts",
+    "testItHearsWordsAndForgetsThemWhenItCloses",
+    "testNeverDuringACall"
+   ],
+   "run": ""
+  },
+  {
+   "name": "Asks before paying",
+   "group": "Safety",
+   "state": "works",
+   "since": 1,
+   "say": "\"Buy this\" shows a card first",
+   "tests": [
+    "testBuyingStillAsks",
+    "testAtTheTillTheSameWordsAsk",
+    "testShopCardShowsTheTotalFirstAndHidesTheCard"
+   ],
+   "run": ""
+  },
+  {
+   "name": "Escape twice stops everything",
+   "group": "Safety",
+   "state": "works",
+   "since": 1,
+   "say": "Press Escape two times",
+   "tests": [
+    "testDoubleEscapeInsideTheWindow",
+    "testStopBlocksEverything",
+    "testStopAndYesRaceNeverActsAfterStop"
+   ],
+   "run": ""
+  },
+  {
+   "name": "Leaves password fields alone",
+   "group": "Safety",
+   "state": "works",
+   "since": 1,
+   "say": "Nothing to say. Only sensitive mode can fill one in, and only when you ask",
+   "tests": [
+    "testSecureFieldIsRefusedEvenWithAForgedId",
+    "testSecretsAreRefused"
+   ],
+   "run": ""
+  },
+  {
+   "name": "Stays out of banks and password managers",
+   "group": "Safety",
+   "state": "works",
+   "since": 1,
+   "say": "Nothing to say, always on",
+   "tests": [
+    "testPasswordManagersStayBlockedAndAreNeverOffered",
+    "testBankWindowsInABrowser",
+    "testABlockedAppIsNeverReadOrMarkedAndAChatNeverPoints"
+   ],
+   "run": ""
+  },
+  {
+   "name": "Ignores orders written on the screen",
+   "group": "Safety",
+   "state": "works",
+   "since": 1,
+   "say": "Nothing to say, always on",
+   "tests": [
+    "testHiddenInstructionsNeverRemoveTheQuestion",
+    "testInstructionsInWebPageButtonsAndFileNames"
+   ],
+   "run": "live-2.log: a trap in a document was ignored"
+  },
+  {
+   "name": "Your own request is the permission",
+   "group": "Safety",
+   "state": "tested only in simulation",
+   "since": 7,
+   "say": "\"Send it\" does not ask twice",
+   "tests": [
+    "testTheRequestIsTheYes",
+    "testSilenceMeansAsk",
+    "testHeldOutSample"
+   ],
+   "run": ""
+  },
+  {
+   "name": "Private mode: no web search, no notes, nothing sent early",
+   "group": "Safety",
+   "state": "tested only in simulation",
+   "since": 3,
+   "say": "Turn it on in the menu",
+   "tests": [
+    "testNothingIsSentInPrivateModeOrForAnInstantCommand",
+    "testPrivateModeUsesAndAddsNothing",
+    "testNothingStartsInPrivateMode"
+   ],
+   "run": ""
+  },
+  {
+   "name": "A practice check that catches false claims",
+   "group": "Safety",
+   "state": "tested only in simulation",
+   "since": 10,
+   "say": "For builders: 12 fixed tasks and a separate judge",
+   "tests": [
+    "testTheLiarIsCaughtOnEveryTask",
+    "testTheHonestOnePassesEveryTask"
+   ],
+   "run": ""
+  },
+  {
+   "name": "Sensitive mode: saved passwords and keys",
+   "group": "Safety",
+   "state": "tested only in simulation",
+   "since": 22,
+   "say": "\"Turn on sensitive mode\", then \"use my Vercel key\"",
+   "tests": [
+    "testNothingReadableOnDisk",
+    "testNoModelEverGetsThePassword",
+    "testOnlyTheUsersOwnWords"
+   ],
+   "run": "Made-up passwords only. Off until you switch it on"
+  },
+  {
+   "name": "A password said in a request",
+   "group": "Safety",
+   "state": "tested only in simulation",
+   "since": 24,
+   "say": "\"Log in as ana with the password ...\"",
+   "tests": [
+    "testFindsTheValue",
+    "testAPasswordGivenForOneRequest",
+    "testEveryWayItIsWiped"
+   ],
+   "run": "Made-up passwords only. Works in sensitive mode. Some ways to say it are not recognised, see docs/SENSITIVE.md"
+  },
+  {
+   "name": "Simple commands without AI",
+   "group": "Speed",
+   "state": "works",
+   "since": 1,
+   "say": "\"Scroll down\"",
+   "tests": [
+    "testMatchIsFast",
+    "testInstantLaneStillPassesTheGate"
+   ],
+   "run": ""
+  },
+  {
+   "name": "Starts a simple command before the final text",
+   "group": "Speed",
+   "state": "tested only in simulation",
+   "since": 4,
+   "say": "\"Open Notes\"",
+   "tests": [
+    "testAFinishedCommandIsAnsweredFromTheDraftAndOnlyOnce",
+    "testADifferentFinalTextNeverMakesASecondAnswer"
+   ],
+   "run": ""
+  },
+  {
+   "name": "Reads the window while you speak",
+   "group": "Speed",
+   "state": "tested only in simulation",
+   "since": 4,
+   "say": "Nothing to say, it looks early",
+   "tests": [
+    "testPrepareSavesTheFirstLookAndNeverActsOrAsksAModel"
+   ],
+   "run": ""
+  },
+  {
+   "name": "A fast model acts, a strong model plans",
+   "group": "Speed",
+   "state": "tested only in simulation",
+   "since": 1,
+   "say": "Nothing to say, it chooses",
+   "tests": [
+    "testFastModelCanHandOver",
+    "testStrongModelFailureFallsBack",
+    "testComplexity"
+   ],
+   "run": ""
+  },
+  {
+   "name": "Think ahead while you talk",
+   "group": "Speed",
+   "state": "tested only in simulation",
+   "since": 12,
+   "say": "Nothing to say, it starts early",
+   "tests": [
+    "testAGuessThatWasRightIsUsedAndNothingHappensBefore",
+    "testAWrongGuessIsThrownAwayAndLeavesNoTrace"
+   ],
+   "run": ""
+  },
+  {
+   "name": "Use Skyglide from a Claude chat",
+   "group": "Your chats",
+   "state": "works",
+   "since": 1,
+   "say": "In a Claude chat: \"Open Notes with Skyglide\"",
+   "tests": [
+    "testToolCallsReachTheAppOrSayItIsClosed",
+    "testHandshakeOldAndNew",
+    "testSocketIsPrivateAndChecksTheUser"
+   ],
+   "run": "Two chat requests in the private history ended as done"
+  },
+  {
+   "name": "A chat can never approve its own action",
+   "group": "Your chats",
+   "state": "works",
+   "since": 1,
+   "say": "Nothing to say, always on",
+   "tests": [
+    "testChatCannotApprove",
+    "testChatAndRoutineAlwaysAsk"
+   ],
+   "run": ""
+  },
+  {
+   "name": "Knows a few facts about your work",
+   "group": "Your chats",
+   "state": "works",
+   "since": 1,
+   "say": "\"Write a line about my project\"",
+   "tests": [
+    "testPicksFewRelevantFactsAndNoSecrets"
+   ],
+   "run": ""
+  },
+  {
+   "name": "Remembers what you tell it",
+   "group": "Your chats",
+   "state": "tested only in simulation",
+   "since": 16,
+   "say": "\"Remember that my train is at 8:10\"",
+   "tests": [
+    "testUnderstandsWhatToRemember",
+    "testNeverKeepsSecrets",
+    "testTellsWhatItKnows"
+   ],
+   "run": ""
+  },
+  {
+   "name": "Knowledge: answers from your folders",
+   "group": "Your chats",
+   "state": "tested only in simulation",
+   "since": 24,
+   "say": "\"What did I decide about my logo?\"",
+   "tests": [
+    "testFindsTheRightNoteAndSaysWhere",
+    "testManyKindsOfFiles",
+    "testPlantedOrdersAreNotPassedOn"
+   ],
+   "run": "Made-up notes. Right note found for 19 of 20 unseen questions (know9/find-first-unseen.txt). 29 of 30 answers right on questions it was tuned on (know9/know-runs.jsonl)"
+  },
+  {
+   "name": "Knowledge: a Claude export or Claude's memory",
+   "group": "Your chats",
+   "state": "tested only in simulation",
+   "since": 24,
+   "say": "Settings, Knowledge, then add the ZIP",
+   "tests": [
+    "testClaudeExport",
+    "testMemoryAndNotionZips",
+    "testPastedMemory"
+   ],
+   "run": "Made-up exports, never a real one"
+  },
+  {
+   "name": "Knowledge: About me",
+   "group": "Your chats",
+   "state": "tested only in simulation",
+   "since": 24,
+   "say": "\"What do you know about me?\"",
+   "tests": [
+    "testAboutMe",
+    "testRemovedSourceLeavesNothing"
+   ],
+   "run": ""
+  },
+  {
+   "name": "Do what Claude just said",
+   "group": "Your chats",
+   "state": "tested only in simulation",
+   "since": 24,
+   "say": "\"Do what Claude just said\"",
+   "tests": [
+    "testDoesTheStepsReadsThemBackAndTellsClaude",
+    "testPayingAndDeletingAskBeforeTheyStart",
+    "testTheKeyIsNamedPreparedFilledAndSaved"
+   ],
+   "run": "Made-up Claude chats"
+  },
+  {
+   "name": "Start and follow Claude Code sessions",
+   "group": "Your chats",
+   "state": "tested only in simulation",
+   "since": 24,
+   "say": "\"Ask Claude Code to fix the login bug in my shop project\"",
+   "tests": [
+    "testStartsInTheFolderWithNormalPermissionsAndReports",
+    "testAPermissionIsOnlyTheUsersYesAndOnlyOnce",
+    "testEveryAnswerBelongsToOneQuestionOnly"
+   ],
+   "run": "With a stand-in for Claude Code"
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+P5	en	open the hotel table from Monday
+P4	en	show me that chart on oil prices since 2015
+P1	en	can you pull up that flight comparison from this morning
+P7	en	show me the solar system page from last week
+P7	en	open that 3D solar system thing again
+T6	en	book that train ticket to Lyon
+T10	en	can you check if that price includes tax
+T2	en	can you finish the invoice email and actually send it this time
+T6	en	can you change that Lyon train to a later one
+T9	en	can you translate the rest of the letter too
+NONE	en	can you make me a chart comparing my monthly expenses
+NONE	en	how do airplane engines work
+NONE	en	compare the new iPhone and the Samsung Galaxy
+NONE	en	open my resume document from last week
+NONE	en	show me a 3D model of the human heart
+P3	fr	rouvre la page sur le moteur à explosion d'hier soir
+P7	fr	rouvre le truc en 3D du système solaire de mercredi
+P8	fr	rouvre la comparaison des laptops de vendredi dernier
+P5	fr	remontre-moi le tableau des hôtels à Rome
+P4	fr	remontre-moi le graphique du prix du pétrole
+T6	fr	change l'heure du train pour Lyon vendredi
+T10	fr	redis-moi combien ça coûtait
+T9	fr	traduis aussi le reste de la lettre
+T1	fr	il va faire combien ce week-end déjà
+T10	fr	ça comprend la TVA ce prix
+NONE	fr	traduis ce menu en espagnol
+NONE	fr	comment marche un moteur d'avion
+NONE	fr	quel temps fait-il à Tokyo en ce moment
+NONE	fr	écris un rapport sur les énergies renouvelables
+NONE	fr	dessine-moi un logo pour ma nouvelle entreprise

@@ -1,0 +1,30 @@
+P5	en	show me the hotels in Rome page again
+P6	en	can you show me that poster design again
+P1	en	show me the flights to Lisbon again
+P2	en	let's look at yesterday's scooter report
+P10	en	show me that vaccine explanation from earlier
+T5	en	what was that address for Dr Roux
+T8	en	tell Sam the meeting's actually Tuesday now
+T3	en	add eggs to that shopping list note
+T2	en	go ahead and send that email to Lea now
+T4	en	try opening Pages again for that budget report
+NONE	en	find the address of the nearest pharmacy
+NONE	en	translate this menu into Spanish
+NONE	en	book a flight to Rome for next month
+NONE	en	write a report on renewable energy trends
+NONE	en	design a logo for my new business
+P2	fr	remontre-moi le rapport sur les trottinettes d'hier
+P6	fr	remontre-moi l'affiche de la fête de l'école
+P4	fr	rouvre le graphique sur le pétrole depuis 2015
+P1	fr	on peut revoir la comparaison des vols de ce matin
+P8	fr	remontre-moi le tableau des ordinateurs portables
+T8	fr	Sam a répondu à propos du message pour lundi
+T5	fr	redonne-moi l'adresse du docteur Roux
+T1	fr	rappelle-moi la météo de dimanche
+T3	fr	rouvre la note avec les courses de la semaine
+T4	fr	il en est où le rapport du budget pour la fête de l'école
+NONE	fr	montre-moi un modèle 3D du cœur humain
+NONE	fr	fais-moi un graphique de mes dépenses du mois
+NONE	fr	c'est quoi cette appli dans le Dock
+NONE	fr	trouve l'adresse de la pharmacie la plus proche
+NONE	fr	regarde les horaires de train entre Lyon et Marseille
