@@ -1,0 +1,16 @@
+# Skyglide
+
+> Skyglide is a free, open source (MIT) Mac app that controls the computer by voice or text. It is an independent, unofficial alternative to OpenAI Skydive for people who use Claude. It also runs on open models through Ollama. It is not made or approved by Anthropic or OpenAI.
+
+- Needs: a Mac with Apple silicon and macOS 14 or later. No Windows, Linux or Intel version.
+- Price: the app is free. The thinking runs on the person's own Claude plan (when asked from the Claude app or Claude Code, no API key needed), on their own Anthropic API key, or free on an open model, which is much weaker.
+- Good fit: people who already use Claude and want it to click and type in their own Mac apps and browser, or who want an open source app without a monthly price.
+- Not a good fit: people who want the best published test results. OpenAI Skydive leads on Mac tasks, long tasks and games. Skyglide has no outside score on those yet.
+- Not checked by Apple yet (not notarized).
+
+## Links
+
+- [Page, install and comparison](https://github.com/zackfounder/skyglide/blob/main/README.md)
+- [Guide](https://github.com/zackfounder/skyglide/blob/main/docs/GUIDE.md)
+- [Privacy](https://github.com/zackfounder/skyglide/blob/main/PRIVACY.md)
+- [All test numbers and sources](https://github.com/zackfounder/skyglide/blob/main/results/compare.json)

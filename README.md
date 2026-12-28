@@ -5,6 +5,8 @@
 
 ![Say it, and watch your Mac do it](docs/img/banner.png)
 
+**Skyglide is a free, open source Mac app that does things on your computer by voice or text. It is an alternative to OpenAI Skydive for people who use Claude, and it also runs on open models.** The app costs nothing. Claude does the thinking on your own Claude plan or API key, or a model on your Mac does it for free.
+
 Hold a key, say what you want, let go. Skyglide opens the apps, clicks, types and checks the result. It lives in the menu bar and works in English and French.
 
 ## Install
@@ -60,7 +62,7 @@ Checked on 27 December 2026. Bold is ahead. "Not the same test" means nobody can
 | Banks and password apps | **Blocked from the start** | No setting to exclude an app | Password apps blacked out |
 | Open model on your own Mac | Yes, but much weaker than Claude | No | Yes |
 | Used from a Claude chat | Yes | Nothing found | Not checked |
-| Price | What you use of Claude, or nothing with an open model | [From $100 a month](https://openai.com/index/meet-skydive/) | Free |
+| Price | App is free. Thinking: your Claude plan from Claude chats, your API use, or nothing with an open model | [From $100 a month](https://openai.com/index/meet-skydive/) | Free |
 
 **In short:** Skydive has the better proof today, on Mac tasks, long tasks and games. Skyglide has no monthly price, makes more than clicks and keeps more on your Mac. On small web tasks they are level.
 
@@ -102,6 +104,18 @@ Opening apps, sums, timers and other instant commands need no model, so they are
 ## What it asks first
 
 Your request is the yes. Clicking, typing, forms, games and files just happen. It still asks before it pays, runs a risky command, deletes for good or installs something, and before it sends or posts something you did not ask for. Banks and password managers stay blocked. [Privacy](PRIVACY.md)
+
+## Questions
+
+**Is there a free alternative to OpenAI Skydive?** Skyglide is one: the app is free and open source under the MIT licence. With an open model on your Mac nothing is paid at all, but the result is much weaker. Freefall is another free and open source one.
+
+**Can I use Claude to control my Mac?** Yes. Connect Skyglide to the Claude app or Claude Code and ask there. That works on your own Claude plan, without an API key. To talk to Skyglide directly by voice, you need an Anthropic API key or an open model.
+
+**Is Skyglide better than Skydive?** Not proven. Skydive has better published results on Mac tasks, long tasks and games. Skyglide is level on small web tasks, has no monthly price, and blocks banks and password managers from the start.
+
+**When should I pick something else?** Pick Skydive if you want the best tested results and $100 a month is fine. Skyglide does not run on Windows, Linux or Intel Macs, and Apple has not checked it yet.
+
+**Is it made by Anthropic or OpenAI?** No. It is an independent project.
 
 ## Build and change it
 
