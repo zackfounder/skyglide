@@ -11,7 +11,7 @@ Hold a key, say what you want, let go. Skyglide opens the apps, clicks, types an
 
 You need a Mac with Apple silicon, macOS 14 or later, and one of these to think with:
 
-- **Claude:** [Claude Code](https://code.claude.com/docs/en/setup) and your own [API key](https://platform.claude.com/keys/api-keys). Anthropic does not let other apps use a Claude subscription.
+- **Claude:** [Claude Code](https://code.claude.com/docs/en/setup) and your own [API key](https://platform.claude.com/keys/api-keys). Anthropic does not let other apps use a Claude subscription, but [your own Claude chats can use Skyglide](#use-it-from-claude) on your plan, without a key.
 - **An open model:** [Ollama](https://ollama.com/download) with a model you like. Free, and it stays on your Mac.
 
 Paste this in Terminal:
@@ -69,6 +69,12 @@ All numbers, sources and speeds are in [results](results/compare.json).
 ## Use it from Claude
 
 Claude can hand a task to Skyglide instead of giving you a list of steps.
+
+**No API key? Use your Claude plan.** On Skyglide's first page, press "Use it this way". Then ask in the Claude app or Claude Code: "use Skyglide to add milk to my shopping list in Notes". Claude does the thinking on your own plan, and Skyglide only looks, clicks and types. What to expect:
+
+- It is slower than talking to Skyglide, because Claude looks and decides between the steps, and it uses your plan's limit.
+- It asks you before unfamiliar buttons more often than when you talk to Skyglide yourself.
+- Asking Skyglide itself by voice or text still needs a key or an open model, apart from sums and timers.
 
 - **Claude for Mac:** download [Skyglide.mcpb](https://github.com/zackfounder/skyglide/releases/latest/download/Skyglide.mcpb) and open it.
 - **The skill:** download [skyglide-skill.zip](https://github.com/zackfounder/skyglide/releases/latest/download/skyglide-skill.zip) and upload it at [claude.ai/customize/skills](https://claude.ai/customize/skills). It tells Claude when and how to use Skyglide.

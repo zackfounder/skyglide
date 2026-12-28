@@ -17,6 +17,9 @@ import SwiftUI
     public var openModels: [String]?
     @ObservationIgnored public var onOpenModel: (String) -> Void = { _ in }
     @ObservationIgnored public var findModels: (() async -> [String]?)?
+    /// Only used from the person's own Claude chats, which do the thinking. Then nothing here needs a key either.
+    public var fromChats = false
+    @ObservationIgnored public var onFromChats: (Bool) -> Void = { _ in }
     /// Why the last typed key was not kept.
     public var keyNote: KeyNote?
     public enum KeyNote: Sendable, Equatable { case typed(KeyCheck), notStored }
@@ -32,15 +35,17 @@ import SwiftUI
     enum Step: CaseIterable { case mac, program, key, cost }
     func done(_ s: Step) -> Bool { switch s {
         case .mac: if case .fine = mac { true } else { false }
-        case .program: if case .works = program { true } else { !openModel.isEmpty }
-        case .key: hasKey || !openModel.isEmpty
-        case .cost: link == .works || !openModel.isEmpty
+        case .program: if case .works = program { true } else { needsNoKey }
+        case .key: hasKey || needsNoKey
+        case .cost: link == .works || needsNoKey
     } }
+    private var needsNoKey: Bool { !openModel.isEmpty || fromChats }
     /// The one row that gets the main button.
     var next: Step? { Step.allCases.first { !done($0) } }
 }
 
 enum WelcomeLink {
+    static let chats = URL(string: "https://github.com/zackfounder/skyglide#use-it-from-claude")!
     static let ollama = URL(string: "https://ollama.com/download")!
     static let program = URL(string: "https://code.claude.com/docs/en/setup")!, keys = URL(string: "https://platform.claude.com/keys/api-keys")!
     static let prices = URL(string: "https://platform.claude.com/docs/en/about-claude/pricing")!, limit = URL(string: "https://platform.claude.com/spending/spend-limits")!
@@ -48,10 +53,16 @@ enum WelcomeLink {
 
 /// Fixed sentences of the first page. Unlike the rest of the app, they have to name Claude and Anthropic.
 enum WelcomeCopy: CaseIterable {
-    case open, openWhy, openNone, openGet, openUse, title, intro, mac, macFine, macIntel, macOld, program, programChecking, programMissing, programBroken, programStranger, programFine, get, choose, again
+    case chats, chatsWhy, chatsUse, chatsStop, chatsHow, open, openWhy, openNone, openGet, openUse, title, intro, mac, macFine, macIntel, macOld, program, programChecking, programMissing, programBroken, programStranger, programFine, get, choose, again
     case key, keyWhy, keyKept, keyField, keyGet, keySave, keyForget, keyEmpty, keyWrong, keyToken, keyAdmin, keyNotStored
     case cost, costOwn, costWhat, costPrices, prices, limit, agree, retry, trying, works, go, waiting, spentWhy, account, accountWhy, change
     var pair: (en: String, fr: String) { switch self {
+        case .chats: ("Use it from Claude, without a key", "Depuis Claude, sans clé")
+        case .chatsWhy: ("Ask in the Claude app or Claude Code, on your own Claude plan. Claude thinks, Skyglide looks, clicks and types. Talking to Skyglide directly still needs a key or an open model, apart from sums and timers.",
+                         "Demandez dans l’app Claude ou Claude Code, avec votre propre abonnement. Claude réfléchit, Skyglide regarde, clique et écrit. Parler directement à Skyglide demande toujours une clé ou un modèle ouvert, sauf pour les calculs et les minuteurs.")
+        case .chatsUse: ("Use it this way", "L’utiliser ainsi")
+        case .chatsStop: ("Set up a key instead", "Plutôt utiliser une clé")
+        case .chatsHow: ("Get the extension", "Obtenir l’extension")
         case .open: ("Or an open model", "Ou un modèle ouvert")
         case .openWhy: ("Runs on this Mac with Ollama. It is free and nothing is sent to Claude, but it is slower and makes more mistakes.", "Fonctionne sur ce Mac avec Ollama. C’est gratuit et rien n’est envoyé à Claude, mais c’est plus lent et il se trompe plus souvent.")
         case .openNone: ("No open model was found. Install Ollama, get a model in it, then check again.", "Aucun modèle ouvert trouvé. Installez Ollama, ajoutez-y un modèle, puis vérifiez.")
@@ -124,8 +135,11 @@ struct WelcomeView: View {
             }
             quiet(WelcomeCopy.intro(l)).padding(.top, Space.half).padding(.bottom, Space.one)
             row(.mac, WelcomeCopy.mac(l), macLine(l)) {}
-            openRow(l)
-            if m.openModel.isEmpty { claudeRows(l) }
+            row(.mac, WelcomeCopy.chats(l), WelcomeCopy.chatsWhy(l), lit: m.fromChats) {
+                Button((m.fromChats ? WelcomeCopy.chatsStop : .chatsUse)(l)) { m.fromChats.toggle(); m.onFromChats(m.fromChats) }.buttonStyle(QuietButton())
+                Button(WelcomeCopy.chatsHow(l)) { NSWorkspace.shared.open(WelcomeLink.chats) }.buttonStyle(QuietButton())
+            }
+            if !m.fromChats { openRow(l); if m.openModel.isEmpty { claudeRows(l) } }
             HStack(spacing: Space.two) {
                 Button(WelcomeCopy.go(l)) { m.passed = true }.buttonStyle(QuietButton(main: m.next == nil)).disabled(m.next != nil)
                 if m.next != nil { quiet(WelcomeCopy.waiting(l)) }
@@ -181,13 +195,13 @@ struct WelcomeView: View {
     }
     private func keep() { let k = typed; typed = ""; m.onKey(k) }
     private func quiet(_ t: String) -> some View { Text(t).font(.body13).foregroundStyle(ink.muted).fixedSize(horizontal: false, vertical: true) }
-    private func row<B: View>(_ s: WelcomeModel.Step, _ title: String, _ why: String, note: String? = nil, good: Bool = false, @ViewBuilder _ buttons: () -> B) -> some View {
+    private func row<B: View>(_ s: WelcomeModel.Step, _ title: String, _ why: String, note: String? = nil, good: Bool = false, lit: Bool? = nil, @ViewBuilder _ buttons: () -> B) -> some View {
         VStack(alignment: .leading, spacing: 0) {
             HStack(alignment: .top, spacing: Space.two) {
-                StatusRing(status: m.done(s) ? .allowed : .notAsked)
+                StatusRing(status: lit ?? m.done(s) ? .allowed : .notAsked)
                 VStack(alignment: .leading, spacing: Space.one) {
                     VStack(alignment: .leading, spacing: 2) { Text(title).font(.strong13); quiet(why) }
-                        .accessibilityElement(children: .combine).accessibilityValue((m.done(s) ? Copy.done : .notYet)(settings.values.language))
+                        .accessibilityElement(children: .combine).accessibilityValue((lit ?? m.done(s) ? Copy.done : .notYet)(settings.values.language))
                     if let note { Text(note).font(good ? .body13 : .strong13).fixedSize(horizontal: false, vertical: true) }
                     Flow { buttons() }
                 }.frame(maxWidth: .infinity, alignment: .leading)

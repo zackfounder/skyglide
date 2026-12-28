@@ -84,7 +84,7 @@ Off until you switch them on in Settings. A voice of your Mac reads the answer. 
 
 ## Your Claude chats
 
-Skyglide can take tasks from Claude chats on this Mac, only if you connect them yourself. What they ask to read then goes to that chat.
+Skyglide can take tasks from Claude chats on this Mac, only if you connect them yourself. What they ask to read then goes to that chat. A chat can also choose each step itself: it then gets the text of the window it works in, after every step. It cannot see blocked apps, press anything in the Claude app or approve a step for you.
 
 ## Remove everything
 

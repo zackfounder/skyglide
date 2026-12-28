@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "skyglide",
   "display_name": "Skyglide",
-  "version": "9.2.0",
+  "version": "9.3.0",
   "description": "Lets Claude do things in your Mac apps, with your OK for the big ones.",
   "long_description": "Skyglide controls your Mac by voice or text. With this extension a Claude chat can hand it a task instead of giving you steps to do by hand. Skyglide must be installed and open.",
   "author": {
@@ -24,6 +24,14 @@
     {
       "name": "glide_do",
       "description": "Do something on the Mac"
+    },
+    {
+      "name": "glide_see",
+      "description": "See an app, to act in it"
+    },
+    {
+      "name": "glide_act",
+      "description": "Press and type yourself"
     },
     {
       "name": "glide_look",

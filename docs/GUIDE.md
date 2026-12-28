@@ -6,7 +6,7 @@ Skyglide does things on your Mac when you ask, by voice or by typing. It lives i
 
 - A Mac with Apple silicon (M1 or later) and macOS 14 or later
 - Claude Code, a free program from Anthropic: https://code.claude.com/docs/en/setup
-- An Anthropic API key from the Claude Console: https://platform.claude.com. You need credit there. A Claude subscription, such as Pro or Max, does not work in Skyglide. Anthropic's own terms apply to your account, including who may have one
+- An Anthropic API key from the Claude Console: https://platform.claude.com. You need credit there. A Claude subscription, such as Pro or Max, does not work in Skyglide itself. To use your plan, choose "Use it from Claude, without a key" on the first page and ask in your Claude chats instead. Anthropic's own terms apply to your account, including who may have one
 
 ## Install
 

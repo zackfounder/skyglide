@@ -6,7 +6,7 @@ Skyglide fait des choses sur votre Mac quand vous le demandez, à la voix ou par
 
 - Un Mac avec une puce Apple (M1 ou plus récente) et macOS 14 ou plus récent
 - Claude Code, un programme gratuit d'Anthropic : https://code.claude.com/docs/en/setup
-- Une clé API d'Anthropic, créée dans la Claude Console : https://platform.claude.com. Il y faut du crédit. Un abonnement Claude, comme Pro ou Max, ne marche pas dans Skyglide. Les conditions d'Anthropic s'appliquent à votre compte, y compris pour savoir qui peut en avoir un
+- Une clé API d'Anthropic, créée dans la Claude Console : https://platform.claude.com. Il y faut du crédit. Un abonnement Claude, comme Pro ou Max, ne marche pas dans Skyglide même. Pour utiliser votre abonnement, choisissez « Depuis Claude, sans clé » sur la première page et demandez dans vos conversations avec Claude. Les conditions d'Anthropic s'appliquent à votre compte, y compris pour savoir qui peut en avoir un
 
 ## Installer
 

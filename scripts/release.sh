@@ -54,7 +54,9 @@ EDITION=public ID="$ID" SHORT="$V" BUILD="$BUILD" COMMIT="$(git rev-parse --shor
 ME="$(id -un)"; FULL="$(id -F 2>/dev/null || true)"
 for w in "$HOME" "$ME" "$FULL" "${FULL%% *}" /private/tmp; do
   [[ ${#w} -ge 4 ]] || continue
-  if grep -rlaiF -- "$w" "$APP" >/dev/null; then echo "Stopped: something that names this Mac or its user is inside the app:"; grep -rlaiF -- "$w" "$APP" | sed "s|$STAGE/dmg/||"; exit 6; fi
+  # The project's own public address may hold the owner's handle. Only that exact address is let through.
+  bad="$(grep -rlaiF -- "$w" "$APP" | while read -r f; do LC_ALL=C grep -aoiE -- "$w(founder/skyglide)?" "$f" | LC_ALL=C grep -viqF 'founder/skyglide' && echo "$f"; done || true)"
+  if [[ -n "$bad" ]]; then echo "Stopped: something that names this Mac or its user is inside the app:"; print -r -- "$bad" | sed "s|$STAGE/dmg/||"; exit 6; fi
 done
 
 # 4. Sign from the inside out. Hardened runtime, with the microphone, the calendar and the question to Mail as exceptions.

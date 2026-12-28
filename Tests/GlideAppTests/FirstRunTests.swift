@@ -136,3 +136,15 @@ final class MemoryKeys: KeyStore, @unchecked Sendable {
         XCTAssertEqual(Self.open.folder, "Skyglide"); XCTAssertEqual(Edition(["SkyglideEdition": "public", "SkyglideFolder": "../x"]).folder, "Skyglide"); XCTAssertEqual(Edition(["SkyglideFolder": "Other"]).folder, "Other")
     }
 }
+
+/// The person's own Claude chats do the thinking: no key, and no model is started.
+@MainActor final class FromChatsTests: XCTestCase {
+    func testItPassesTheFirstPageAndStartsNothing() throws {
+        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("fc-\(UUID().uuidString)"); try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true); defer { try? FileManager.default.removeItem(at: dir) }
+        final class Empty: KeyStore, @unchecked Sendable { func read() -> String? { nil }; func save(_ k: String) throws {}; func remove() throws {} }
+        func make() -> FirstRun { let f = FirstRun(edition: FirstRunTests.open, folder: dir, store: Empty(), mac: .fine("M1"), places: { [] }, trusted: { _ in false }); f.open = { false }; return f }
+        let a = make(); XCTAssertFalse(a.onlyChats); XCTAssertFalse(a.welcome!.passed); a.welcome!.fromChats = true; a.welcome!.onFromChats(true)
+        XCTAssertTrue(a.onlyChats); XCTAssertFalse(a.mayStart); XCTAssertEqual(a.trouble, .noKey)
+        let b = make(); XCTAssertTrue(b.onlyChats, "kept"); XCTAssertTrue(b.welcome!.passed); XCTAssertFalse(b.mayStart); b.welcome!.onFromChats(false); XCTAssertFalse(make().onlyChats)
+    }
+}

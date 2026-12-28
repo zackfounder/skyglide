@@ -8,7 +8,7 @@ import GlideUI
 @MainActor final class FirstRun {
     /// Raise it when the notice about cost changes, and everybody is asked again.
     static let notice = 1
-    struct Saved: Codable, Equatable { var agreed = 0, program: String? }
+    struct Saved: Codable, Equatable { var agreed = 0, program: String?, chats: Bool? }
     let isPublic: Bool, welcome: WelcomeModel?
     private let file: URL, store: KeyStore, access: ClaudeAccess, places: @Sendable () -> [String], trusted: @Sendable (String) -> Bool
     private(set) var saved = Saved()
@@ -24,7 +24,8 @@ import GlideUI
         welcome = isPublic ? WelcomeModel(mac: mac) : nil
         guard let w = welcome else { return }
         if let d = try? Data(contentsOf: file), let s = try? JSONDecoder().decode(Saved.self, from: d) { saved = s }
-        key = self.store.read(); w.hasKey = key != nil; w.passed = agreed; push()
+        key = self.store.read(); w.hasKey = key != nil; w.fromChats = saved.chats == true; w.passed = agreed || w.fromChats; push()
+        w.onFromChats = { [weak self] on in guard let self else { return }; self.saved.chats = on ? true : nil; self.keep() }
         w.onCheck = { [weak self] in Task { await self?.check() } }
         w.onChoose = { [weak self] u in guard let self else { return }; self.saved.program = u.path; self.keep(); self.push(); Task { await self.check() } }
         w.onKey = { [weak self] k in Task { await self?.take(k) } }
@@ -36,6 +37,8 @@ import GlideUI
     private var agreed: Bool { key != nil && saved.agreed == Self.notice }
     /// Nothing that could cost money starts before this is true.
     var mayStart: Bool { !isPublic || agreed || open() }
+    /// The person's own Claude chats do the thinking. Skyglide itself then asks no model anything.
+    var onlyChats: Bool { isPublic && saved.chats == true }
     /// Why nothing runs yet.
     var trouble: ClaudeTrouble? { !isPublic || open() ? nil : key == nil ? .noKey : agreed ? nil : .notAgreed }
 

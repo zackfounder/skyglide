@@ -124,6 +124,7 @@ import ServiceManagement
         let asked = RoutineSkill(routines) { [weak pill] in await pill?.ask($0) ?? false }; routineWords = asked
         locals = SafeParts.locals(sensitive.skill, [kept, asked, timers.skill, SpeakingSkill(spoken), pagesAgain, quick, brief, daySkill, MacCare(), AbilitySkill { Powers(control: AXIsProcessTrusted(), pictures: CGPreflightScreenCaptureAccess()) }])      // the first that is certain answers: passwords, then the memory
         bridge = ChatBridge(agent: agent, eyes: seen, gate: gate, secret: { SafeParts.holdsSecret($0) })
+        bridge?.thinks = { [weak self] in await MainActor.run { self?.first.mayStart ?? false } }
         let quick = self.quick
         // A finished "open Notes" need not wait for the slower final text. It takes the same way through the gate, and only once.
         // With an "ask me first" rule anywhere, nothing starts early.
@@ -268,7 +269,7 @@ import ServiceManagement
         hotkey = HotKey { [weak self] in self?.type() }      // control option space
         listenForKeys()
         ticker = Timer.scheduledTimer(withTimeInterval: 2, repeats: true) { [weak self] _ in MainActor.assumeIsolated { self?.tick() } }
-        if !settings.values.setupDone || !setup.model.ready || !first.mayStart { setup.show() }
+        if !settings.values.setupDone || !setup.model.ready || !first.mayStart && !first.onlyChats { setup.show() }
     }
     private var trouble: ClaudeTrouble?
     private func connectClaude() {

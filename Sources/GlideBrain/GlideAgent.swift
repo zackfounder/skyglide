@@ -2358,6 +2358,82 @@ public final class GlideAgent: Agent, @unchecked Sendable {
 
     // MARK: Chats, called by ChatBridge
 
+    /// Steps a chat chose itself, from a view it was given. Stops at the first one that is refused, fails or is no longer certain.
+    func byHand(_ steps: [Action], on seen: Snapshot?, _ request: Request) async -> ByHand.Ending {
+        let job = Job(request); var end = ByHand.Ending(), blocked: ByHand.Ending?
+        lock.withLock {
+            if let t = userStoppedAt, Date().timeIntervalSince(t) < Self.quietAfterStop { blocked = .init(state: "refused", message: "The user has just stopped Skyglide. Wait until they ask for more."); return }
+            if current != nil { blocked = .init(state: "busy", message: "Skyglide is already working. Check glide_status, then try again."); return }
+            current = job; job.isUnkept = true
+        }
+        if let blocked { return blocked }
+        await clearMarks(); await putAway(); stop.reset()
+        job.asks = Prompts.ask(request.text); job.app = seen?.app
+        func halt(_ state: String, _ why: String) { end.state = state; end.message = why }
+        await WorkingFor.$origin.withValue(request.origin) {
+            var view = seen
+            for a in steps {
+                guard live(job), !stop.isStopped else { halt("stopped", "Stopped by the user."); break }
+                var act = a
+                if ByHand.opens(a) { job.snapshot = nil } else {
+                    guard let app = job.app, let old = view else { halt("error", "Say which app first: call glide_see."); break }
+                    if ByHand.isOffLimits(app) { halt("refused", "\(app.name) is where the user answers you, so no chat presses anything there."); break }
+                    // Always a fresh look: the chat may have thought for a minute.
+                    guard let now = try? await eyes.look(at: app) else { halt("error", "The window of \(app.name) could not be read."); break }
+                    job.snapshot = now
+                    if let id = a.element {
+                        guard let there = ByHand.same(id, of: old, in: now) else { halt("changed", "The screen changed, so it is not certain which item e\(id) is now. Choose again from the screen below."); view = now; break }
+                        act = ByHand.moved(a, to: there)
+                    }
+                }
+                let what = act.describe(job.snapshot, job.l)
+                await show(job, .acting(what, step: end.did.count + 1, of: steps.count))
+                let rect = await hands.target(of: act, in: job.snapshot); await MainActor.run { presenter.point(at: rect) }
+                job.reviewing = true
+                let verdict = await gate.review(act, app: ByHand.opens(act) ? nil : job.app, snapshot: job.snapshot, request: request)
+                job.reviewing = false
+                guard live(job), !stop.isStopped else { halt("stopped", "Stopped by the user."); break }
+                guard case .allowed(let ok) = verdict else {
+                    switch verdict {
+                    case .refused(let why): halt("refused", why)
+                    case .again(let why), .elsewhere(let why): halt("changed", why)
+                    case .dryRun(let s): halt("refused", "Practice mode is on, so nothing is really done. It would have been: \(s)")
+                    case .allowed: break
+                    }
+                    break
+                }
+                do {
+                    let r = try await hands.perform(ok)
+                    guard r.ok else { halt("error", r.summary.isEmpty ? "That did not work: \(what)" : r.summary); break }
+                    let line = r.summary.isEmpty ? what : r.summary
+                    job.did.append(.init(action: act, saved: .init(act, app: job.app, snapshot: job.snapshot), seen: job.snapshot, line: line, canUndo: r.canUndo)); end.did.append(line)
+                } catch GlideError.stopped { halt("stopped", "Stopped by the user."); break } catch { halt("error", Self.explain(error)); break }
+                if case .openApp(let n) = act { for _ in 0..<30 { if let x = await eyes.app(named: n) { job.app = x; break }; try? await Task.sleep(nanoseconds: 100_000_000) } }
+                if case .openURL = act { try? await Task.sleep(nanoseconds: 500_000_000); if let f = await eyes.frontApp() { job.app = f } }
+                view = await settled(job, slowly: ByHand.opens(act)) ?? view
+            }
+            end.now = view
+            if end.state != "done", let app = job.app, !gate.isBlocked(app), let s = try? await eyes.look(at: app) { end.now = s }
+        }
+        await hands.giveBack(); job.finish()
+        let last = end.did.last ?? end.message
+        await close(job, AgentOutcome(end.state == "done" ? .done : end.state == "stopped" ? .stopped : .refused, end.state == "done" ? last : end.message, steps: end.did))
+        return end
+    }
+    /// The window once it has stopped changing, or as it is after a short while.
+    private func settled(_ job: Job, slowly: Bool) async -> Snapshot? {
+        guard let app = job.app, !gate.isBlocked(app) else { return nil }
+        var last: Snapshot?, until = nowMs() + (slowly ? 6000 : 1500)
+        while live(job), nowMs() < until {
+            try? await Task.sleep(nanoseconds: 180_000_000)
+            guard let s = try? await eyes.look(at: app) else { continue }
+            let loading = PageState.of(s) == .loading; if loading, !slowly { until = max(until, nowMs() + 300) }
+            if !loading, let l = last, l.text == s.text, l.elements.count == s.elements.count, !slowly || s.elements.count > 2 { return s }
+            last = s
+        }
+        return last
+    }
+
     func status() -> String {
         lock.withLock {
             if let j = current {

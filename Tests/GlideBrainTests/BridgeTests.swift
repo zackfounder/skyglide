@@ -87,7 +87,7 @@ final class BridgeTests: XCTestCase {
         func res(_ i: Int) -> [String: Any] { r[i]["result"] as? [String: Any] ?? [:] }
         func code(_ i: Int) -> Int? { (r[i]["error"] as? [String: Any])?["code"] as? Int }
         XCTAssertEqual(res(0)["protocolVersion"] as? String, "2025-06-18"); XCTAssertNil(res(1)["resultType"])
-        XCTAssertEqual((res(1)["tools"] as? [[String: Any]])?.compactMap { $0["name"] as? String }, ["glide_do", "glide_look", "glide_status", "glide_stop", "glide_undo", "glide_routines", "glide_steps", "glide_answer"])
+        XCTAssertEqual((res(1)["tools"] as? [[String: Any]])?.compactMap { $0["name"] as? String }, ["glide_do", "glide_see", "glide_act", "glide_look", "glide_status", "glide_stop", "glide_undo", "glide_routines", "glide_steps", "glide_answer"])
         XCTAssertTrue((res(2)["supportedVersions"] as? [String] ?? []).contains("2026-07-28")); XCTAssertEqual(res(3)["resultType"] as? String, "complete")
         XCTAssertEqual(code(4), -32022); XCTAssertEqual(code(5), -32601); XCTAssertEqual(code(6), -32700); XCTAssertEqual(code(7), -32602)
     }
