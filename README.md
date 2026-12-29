@@ -1,7 +1,7 @@
 <p align="center"><img src="docs/img/logo.svg" width="88" alt="Skyglide logo"></p>
 <h1 align="center">Skyglide</h1>
 <p align="center"><b>Say it, and watch your Mac do it.</b><br>Claude’s unofficial alternative to OpenAI Skydive.<br><sub>An independent project, not made or approved by Anthropic or OpenAI.</sub></p>
-<p align="center"><a href="#install">Install</a> · <a href="#compared">Compared with Skydive</a> · <a href="#use-it-from-claude">Use it from Claude</a> · <a href="#open-models">Open models</a> · <a href="docs/GUIDE.md">Guide</a></p>
+<p align="center"><a href="https://zackfounder.github.io/skyglide/"><b>Website</b></a> · <a href="#install">Install</a> · <a href="#compared">Compared with Skydive</a> · <a href="#use-it-from-claude">Use it from Claude</a> · <a href="#open-models">Open models</a> · <a href="docs/GUIDE.md">Guide</a></p>
 
 ![Say it, and watch your Mac do it](docs/img/banner.png)
 
