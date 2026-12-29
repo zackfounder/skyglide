@@ -48,16 +48,16 @@ Press Escape twice to stop everything.
 
 ## Compared
 
-Checked on 27 December 2026. Bold is ahead. "Not the same test" means nobody can say who is ahead.
+Checked on 29 December 2026. The "Glide" on the LiveStage site is another app, made by Lexmount, not Skyglide. Bold is ahead. "Not the same test" means nobody can say who is ahead.
 
 | | Skyglide | OpenAI Skydive | Freefall (open source) |
 |---|---|---|---|
-| Mac tasks, outside test | Not tested yet | **[162 of 217](https://livestage.lexmount.io/studies/mac-desktop/en/index.html)** | 26 of 217 |
+| Mac tasks, outside test | Not tested yet | **[162 of 217](https://livestage.lexmount.io/studies/mac-desktop/en/index.html)** | 63 of 217 |
 | 130 small web tasks | 113, our own run after practice | [112](https://livestage.lexmount.io/studies/miniwob-standalone/en/index.html) | 88 |
-| Long, hard tasks | Not tested yet | **[10.7 of 100](https://livestage.lexmount.io/studies/osworld-v21/en/index.html)** | 1.2 of 100 |
+| Long, hard tasks | Not tested yet | **[10.7 of 100](https://livestage.lexmount.io/studies/osworld-v21/en/index.html)** | 0.6 of 100 |
 | Fast browser games | Not tested yet | **[815 of 1,000](https://arxiv.org/html/2612.35593v1)** | 200 of 1,000 |
 | Request to first action | 2.1 s by voice, daily use | 8.6 s, not the same test | 4.9 s, not the same test |
-| Leaves your mouse alone | Most steps | No, it takes over the Mac | Yes, fails in some apps |
+| Leaves your mouse alone | Most steps, and every step if you add "in the background" | No, it takes over the Mac | Yes, fails in some apps |
 | Pages with charts and 3D models | **Yes** | Small overlays | Answer cards |
 | Undo the whole last task | **Yes** | The app's own undo | The app's own undo |
 | Banks and password apps | **Blocked from the start** | No setting to exclude an app | Password apps blacked out |

@@ -32,6 +32,7 @@ In our test of 32 small tasks on 26 December 2026, one task cost $0.0071 on aver
 | Type | Press Control, Option and Space |
 | Talk without the key | Switch on "Listen for Hey Skyglide" in the menu, then say "Hey Skyglide" and the request |
 | Stop everything | Press Escape twice |
+| Keep working while Skyglide does a task | Start or end with "in the background". It leaves your screen and mouse alone. Steps that need the real mouse, such as dragging or drawing, cannot be done that way, and in an app you are typing in it waits for a pause |
 | Take back the last thing | Skyglide in the menu bar, then Undo |
 | Let it know your notes | Settings, Knowledge, then "Add a folder or file", or drop a folder there |
 | Save a routine | Do a task, then say "save this as morning" |

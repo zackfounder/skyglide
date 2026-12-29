@@ -34,9 +34,44 @@ public final class AXHands: Hands, @unchecked Sendable {
     }
     private func checkStop() throws { if stop.isStopped { throw GlideError.stopped } }
 
+    // MARK: Behind the user's back
+    static let needsScreen = "This step needs the mouse, so it cannot be done in the background. Ask again without “in the background”"
+    /// A background task and the user in one app at the same time: a key would land in what the user is typing. It waits for a pause of theirs, half a minute at most.
+    private func share(_ a: AuthorizedAction) throws {
+        switch a.action {
+        case .press, .setText, .appendText, .replaceText, .key, .menu, .scroll, .point, .drag: break
+        default: return
+        }
+        guard let app = a.app ?? a.snapshot?.app else { return }
+        func busy() -> Bool {
+            guard NSWorkspace.shared.frontmostApplication?.processIdentifier == app.pid else { return false }
+            return [CGEventType.keyDown, .leftMouseDown, .mouseMoved, .scrollWheel].contains { CGEventSource.secondsSinceLastEventType(.hidSystemState, eventType: $0) < 1.5 }
+        }
+        let end = Date().addingTimeInterval(30)
+        while busy() { try checkStop(); guard Date() < end else { throw GlideError.unsupported("You are working in \(app.name), and this task needs it too") }; usleep(100_000) }
+    }
+    /// Some apps come forward by themselves when they open. The one the user was in goes back in front.
+    private func stayBehind(_ was: NSRunningApplication?, _ pid: pid_t) {
+        guard let was, was.processIdentifier != pid else { return }
+        let home = was.processIdentifier
+        // Watched from the side, so the task does not wait for it.
+        Task.detached {
+            for _ in 0..<30 {
+                if NSWorkspace.shared.frontmostApplication?.processIdentifier == pid {
+                    // A click of the user on that app is their own wish.
+                    if CGEventSource.secondsSinceLastEventType(.hidSystemState, eventType: .leftMouseDown) > 0.5 { NSRunningApplication(processIdentifier: home)?.activate(); _ = AX.set(AX.app(home), kAXFrontmostAttribute, kCFBooleanTrue) }
+                    return
+                }
+                try? await Task.sleep(nanoseconds: 50_000_000)
+            }
+        }
+    }
+    private func moved(to pid: pid_t) { if let r = NSRunningApplication(processIdentifier: pid).flatMap(AXEyes.ref) { Backstage.shared.move(to: r) } }
+
     // MARK: Dispatch
     private func performNow(_ a: AuthorizedAction) throws -> ActionResult {
         try checkStop()
+        if Backstage.shared.isOn { try share(a) }
         switch a.action {
         case .press(let id): return try press(id, a)
         case .setText(let id, let s): return try write(id, a) { _ in s }
@@ -649,7 +684,10 @@ public final class AXHands: Hands, @unchecked Sendable {
 
     /// A tap, a drag or a hover at places that were checked a moment ago. The pointer goes back afterwards, after a hover only once `giveBack` is called.
     /// The user's own hand always wins: everything is let go where it was taken.
-    func point(_ t: Pointing, _ path: [CGPoint], _ a: AuthorizedAction) async throws -> ActionResult { try await onQueue { try self.pointNow(t, path, a) } }
+    func point(_ t: Pointing, _ path: [CGPoint], _ a: AuthorizedAction) async throws -> ActionResult {
+        if Backstage.shared.isOn { guard t.kind == .tap, path.count == 1 else { return fail(Self.needsScreen) }; return try await click(path[0], t.what, a) }
+        return try await onQueue { try self.pointNow(t, path, a) }
+    }
     private func pointNow(_ t: Pointing, _ path: [CGPoint], _ a: AuthorizedAction) throws -> ActionResult {
         let app = try app(a), name = t.what.isEmpty ? "that place" : "“\(t.what)”"
         guard let from = path.first, let to = path.last, path.allSatisfy({ $0.x.isFinite && $0.y.isFinite }) else { throw GlideError.unsupported("A place to click is missing") }
@@ -782,6 +820,7 @@ public final class AXHands: Hands, @unchecked Sendable {
     }
     /// Waits while the user is moving the mouse, at most so many seconds. False when they never stopped, or pressed Stop.
     func still(_ most: Double) async -> Bool {
+        if Backstage.shared.isOn { return !stop.isStopped }        // the mouse is not used
         func held() -> Bool { CGEventSource.buttonState(.hidSystemState, button: .left) }
         guard held() || CGEventSource.secondsSinceLastEventType(.hidSystemState, eventType: .mouseMoved) < 0.25 else { return !stop.isStopped }
         var last = Self.here(), quiet = 0.0; let end = Date().addingTimeInterval(most)
@@ -794,6 +833,7 @@ public final class AXHands: Hands, @unchecked Sendable {
     }
 
     private func toFront(_ app: AppRef) -> ActionResult? {
+        if Backstage.shared.isOn { return fail(Self.needsScreen) }
         if NSWorkspace.shared.frontmostApplication?.processIdentifier == app.pid { return nil }
         NSRunningApplication(processIdentifier: app.pid)?.activate()
         return wait(1, until: { NSWorkspace.shared.frontmostApplication?.processIdentifier == app.pid }) ? nil : fail("\(app.name) did not come to the front")
@@ -802,6 +842,7 @@ public final class AXHands: Hands, @unchecked Sendable {
     func bringForward(_ a: AuthorizedAction) async throws -> ActionResult? {
         try await onQueue {
             try self.checkStop()
+            if Backstage.shared.isOn { return nil }
             let app = try self.app(a); if NSWorkspace.shared.frontmostApplication?.processIdentifier == app.pid { return nil }
             if let failed = self.toFront(app) { return failed }
             usleep(150_000); return nil
@@ -809,6 +850,10 @@ public final class AXHands: Hands, @unchecked Sendable {
     }
     /// One click at a point, the way a piece is taken: only on that app, never while the mouse is in use, and the pointer goes back where it was.
     func click(_ p: CGPoint, _ name: String, _ a: AuthorizedAction) async throws -> ActionResult {
+        if Backstage.shared.isOn {
+            guard let pid = (a.app ?? a.snapshot?.app)?.pid, let w = WindowCamera.windows(of: pid, all: true).first(where: { $0.bounds.contains(p) })?.id else { return fail(Self.needsScreen) }
+            return try await clickBehind(p, window: w, a)
+        }
         let r = try await onQueue { () throws -> ActionResult in
             let option = self.option(a), adding = option.map { o in o.many && self.picked?.task == a.requestID && self.picked!.options.contains { !CFEqual($0, o.element) } } ?? false
             if adding, let o = option, AX.bool(o.element, kAXSelectedAttribute) == true { return ActionResult(ok: true, summary: "\(name) is already selected", canUndo: false) }
@@ -888,7 +933,8 @@ public final class AXHands: Hands, @unchecked Sendable {
     }
 
     private static func appIsClosed(_ name: String) -> Bool { AXEyes.running(name) == nil }
-    private func open(_ name: String, forward: Bool) throws -> ActionResult {
+    private func open(_ name: String, forward wanted: Bool) throws -> ActionResult {
+        let behind = Backstage.shared.isOn, forward = wanted && !behind, was = behind ? NSWorkspace.shared.frontmostApplication : nil
         guard let url = Self.appURL(name) else { throw GlideError.notFound(name) }
         if eyes.isBlocked(Bundle(url: url)?.bundleIdentifier ?? "") { throw GlideError.blockedApp(name) }
         let c = NSWorkspace.OpenConfiguration()
@@ -898,6 +944,7 @@ public final class AXHands: Hands, @unchecked Sendable {
         if !forward || Self.appIsClosed(name) { push(.cannot("Opened \(name)")) }     // coming forward changes nothing to undo
         let (pid, error) = waitFor { done in NSWorkspace.shared.openApplication(at: url, configuration: c) { done($0, $1) } }
         guard let pid else { return fail("Could not open \(name)\(error.map { ": \($0.localizedDescription)" } ?? "")") }
+        if behind { stayBehind(was, pid); moved(to: pid) }
         guard forward else { return ActionResult(ok: true, summary: "Opened \(name)", canUndo: false) }
         func isFront() -> Bool { NSWorkspace.shared.frontmostApplication?.processIdentifier == pid }
         if !wait(0.8, until: isFront) { _ = AX.set(AX.app(pid), kAXFrontmostAttribute, kCFBooleanTrue) }
@@ -941,7 +988,7 @@ public final class AXHands: Hands, @unchecked Sendable {
         let shown = app.localizedName ?? name ?? "the browser", ref = AppRef(name: shown, bundleID: bundle, pid: app.processIdentifier)
         if AX.isFrozen(ref.pid) { throw GlideError.frozen(shown) }
         try checkStop()
-        if let failed = toFront(ref) { return failed }
+        if Backstage.shared.isOn { moved(to: ref.pid) } else if let failed = toFront(ref) { return failed }
         // A browser that just opened needs a moment for its menus.
         var item: AXUIElement?; _ = wait(chosen == nil ? 6 : 1) { item = OwnPages.find(ref.pid, bundle, page); return item != nil }
         guard let item else { throw GlideError.notFound("\(page.name(french: false)) in the menus of \(shown)") }
@@ -965,12 +1012,14 @@ public final class AXHands: Hands, @unchecked Sendable {
         return try openLink(u, "Opened \(u.host ?? u.absoluteString) in \(name)", with: app)
     }
     private func openLink(_ u: URL, _ what: String, with app: URL? = nil) throws -> ActionResult {
-        let c = NSWorkspace.OpenConfiguration(); c.activates = u.scheme?.hasPrefix("http") == true     // a page the user asked for should be in front
+        let c = NSWorkspace.OpenConfiguration(); let behind = Backstage.shared.isOn, was = behind ? NSWorkspace.shared.frontmostApplication : nil
+        c.activates = !behind && u.scheme?.hasPrefix("http") == true     // a page the user asked for should be in front
         try checkStop()
         push(.cannot(what))
         let (pid, error) = waitFor { done in
             if let app { NSWorkspace.shared.open([u], withApplicationAt: app, configuration: c) { done($0, $1) } } else { NSWorkspace.shared.open(u, configuration: c) { done($0, $1) } }
         }
+        if behind, let pid { stayBehind(was, pid); moved(to: pid) }
         return pid != nil ? ActionResult(ok: true, summary: what, canUndo: false) : fail("Could not open it\(error.map { ": \($0.localizedDescription)" } ?? "")")
     }
 

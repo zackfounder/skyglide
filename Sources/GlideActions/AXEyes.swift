@@ -21,7 +21,7 @@ public final class AXEyes: Eyes, @unchecked Sendable {
     }
 
     // MARK: Apps
-    public func frontApp() async -> AppRef? { NSWorkspace.shared.frontmostApplication.flatMap(Self.ref) }
+    public func frontApp() async -> AppRef? { Backstage.shared.at ?? NSWorkspace.shared.frontmostApplication.flatMap(Self.ref) }
 
     public func app(named name: String) async -> AppRef? { Self.running(name).flatMap(Self.ref) }
 

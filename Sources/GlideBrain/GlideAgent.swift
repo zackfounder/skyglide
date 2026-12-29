@@ -194,7 +194,7 @@ public final class GlideAgent: Agent, @unchecked Sendable {
 
     /// Really does the first things the user named, while they still talk. At most three per hold, each once, only what is harmless and can be taken back, and always through the gate.
     public func headStart(_ a: Action, said: String, language: Language, handsFree: Bool = false) {
-        guard a.isPlainOpening || a.isPlainSearch || a.isSmallScroll && quietReviewIn != nil, let quietReview, !stop.isStopped, !isPrivate(), secrets?.keepsBack(said, question: openQuestion) != true, mayStartEarly(), PageRequest.isPage(said) == false, !DesignRequest.canStartNow(said), ShowMe.wanted(said) == .no else { return }
+        guard a.isPlainOpening || a.isPlainSearch || a.isSmallScroll && quietReviewIn != nil, let quietReview, !stop.isStopped, !isPrivate(), Backstage.read(said + " x") == nil, secrets?.keepsBack(said, question: openQuestion) != true, mayStartEarly(), PageRequest.isPage(said) == false, !DesignRequest.canStartNow(said), ShowMe.wanted(said) == .no else { return }
         guard lock.withLock({ guard current == nil, headed.count < 3, !headed.contains(a) else { return false }; headed.append(a); return true }) else { return }
         early(head: true) { me, n in
             var asked = Request(text: said, origin: .voice, language: language); asked.handsFree = handsFree; let r = asked
@@ -330,6 +330,9 @@ public final class GlideAgent: Agent, @unchecked Sendable {
         // "Forget that, open Spotify": a request of its own, and nothing of the old one goes with it.
         var request = said, fresh = false
         if isWorking, !said.origin.isChat, Handed.now == nil, case .replace(let t) = Steering.read(said.text) { request = Request(id: said.id, text: t, origin: said.origin, language: said.language, at: said.at); request.handsFree = said.handsFree; fresh = true }
+        // "In the background, …": the task gets an app of its own, and the user keeps the screen and the mouse.
+        let behind = Backstage.read(request.text)
+        if let words = behind { let r = request; request = Request(id: r.id, text: words, origin: r.origin, language: r.language, at: r.at); request.before = r.before; request.borrowed = r.borrowed; request.handsFree = r.handsFree; request.ownVoice = r.ownVoice }
         let chat = request.origin.isChat
         let job = Job(request)
         let started = await handOver(to: job), here = !chat && isAboutSelection(request.text)
@@ -360,6 +363,8 @@ public final class GlideAgent: Agent, @unchecked Sendable {
         job.from = past?.id; if past?.isUnkept == true { lock.withLock { job.isUnkept = true } }      // what grows out of private work is private too
         await clearMarks(); await putAway()      // what the task before pointed out
         stop.reset()
+        if behind != nil { Backstage.shared.begin(job.id, in: await eyes.frontApp()) }
+        defer { Backstage.shared.end(job.id) }
         let began = nowMs()
         var out = await work(job, past, redirected: old != nil && !fresh)
         while job.reins.goesOn(), !job.cancelled, !stop.isStopped { out = await carryOn(job) }
@@ -550,7 +555,7 @@ public final class GlideAgent: Agent, @unchecked Sendable {
 
     /// The places that lit up, in their order, as shares of the page. Nil when nothing may be watched here.
     private func watchOrder(_ job: Job, patience: Double = 6) async -> [CGPoint]? {
-        guard let reflex, eyes is SeeingEyes, live(job), let app = await eyes.frontApp(), !gate.isBlocked(app) else { return nil }
+        guard let reflex, !Backstage.shared.isOn, eyes is SeeingEyes, live(job), let app = await eyes.frontApp(), !gate.isBlocked(app) else { return nil }
         let text = job.say("Watching the order. Escape twice stops", "Je regarde l’ordre. Échap deux fois arrête")
         return await reflex.recall(app: app, language: job.l, patience: patience, live: { [weak self] in self?.live(job) ?? false }, show: { [weak self] n in guard let self, self.live(job) else { return false }; await self.show(job, .thinking(text)); return true })
     }

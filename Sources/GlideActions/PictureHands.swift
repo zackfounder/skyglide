@@ -61,7 +61,7 @@ public final class PictureHands: Hands, @unchecked Sendable {
         // Taking the cursor may have scrolled the page, so the click goes to where the field is now. While the user is in another app or uses the mouse, the cursor has to do.
         if case .press(let id) = a.action, let s = a.snapshot, let e = s.elements.first(where: { $0.id == id }), e.isWeb, ["field", "textarea"].contains(e.role) {
             let r = try await press(a); try going()
-            if r.ok, isFront(s.app.pid), await still(1), isFront(s.app.pid), let now = try? await place(e, a, s) { try going(); _ = try? await click(now, "“\(e.label)”", a) }
+            if r.ok, !Backstage.shared.isOn, isFront(s.app.pid), await still(1), isFront(s.app.pid), let now = try? await place(e, a, s) { try going(); _ = try? await click(now, "“\(e.label)”", a) }
             return r
         }
         guard let s = a.snapshot, let e = Self.picture(a.action, s) else { return try await press(a) }
