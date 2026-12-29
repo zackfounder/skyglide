@@ -106,7 +106,7 @@ final class Skyglide: Doer, @unchecked Sendable {
         // The run's own folder counts as a usual one, so that Desktop, Documents and the rest need a yes, and every yes is refused here.
         // In the order of SafeParts in the app: nothing after the shield sees what it hides.
         let shield = Shield(), looks: Eyes = sensitive ? ShieldedEyes(sight, shield: shield) : sight
-        let gate = Gate(presenter: no, eyes: looks, stop: stop, files: FilePolicy(folders: [p.folder.lastPathComponent])); box.gate = gate
+        let gate = Gate(presenter: no, eyes: looks, stop: stop, files: FilePolicy(folders: [p.folder.lastPathComponent]), config: .app); box.gate = gate
         gate.policy.otherApps = .block; try gate.policy.set(.allow, for: Self.page)
         if sensitive { gate.shield = shield; gate.clips = SystemClipboard() }
         let judge = judge; gate.judge = { await judge.allows($0) }

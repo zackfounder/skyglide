@@ -59,9 +59,9 @@ extension RiskAssessor {
         // Words the user said may travel. A chat client is not the user, so its words do not count.
         let spoken: Set<String>
         switch request.origin { case .chat: spoken = []; default: spoken = Handed.now == nil ? Leak.words(request.text) : [] }
-        let screen = snap.map(Leak.everything) ?? "", onScreen = Leak.words(screen), elsewhere = seenElsewhere(nil)
-        func leaks(_ t: String) -> Bool { !spoken.contains(t) && (onScreen.contains(t) || elsewhere.contains(t)) }
-        func coded(_ t: String) -> Bool { !spoken.contains(t) && (t.count > 20 || t.filter(\.isNumber).count >= 5 || (t.count >= 10 && t.contains(where: \.isNumber) && t.contains(where: \.isLetter))) }
+        let screen = snap.map(Leak.everything) ?? "", onScreen = Leak.words(screen), elsewhere = seenElsewhere(nil), own = knownTo(host)
+        func leaks(_ t: String) -> Bool { !own.contains(t) && !spoken.contains(t) && (onScreen.contains(t) || elsewhere.contains(t)) }
+        func coded(_ t: String) -> Bool { !own.contains(t) && !spoken.contains(t) && (t.count > 20 || t.filter(\.isNumber).count >= 5 || (t.count >= 10 && t.contains(where: \.isNumber) && t.contains(where: \.isLetter))) }
 
         let labels = host.split(separator: ".").map(String.init)
         let sub = labels.dropLast(2).flatMap { Fold($0).tokens }.filter { !RiskAssessor.commonSubdomains.contains($0) }
@@ -84,7 +84,7 @@ extension RiskAssessor {
         // Query and fragment
         // Searching on from a page may reuse the page's words. Words from any other app still count.
         let inBrowser = request.origin.isUsers && snap.map { Surface.isBrowser($0.app) } ?? true, others = inBrowser ? seenElsewhere(snap?.app) : []
-        func carries(_ t: String) -> Bool { inBrowser ? !spoken.contains(t) && others.contains(t) : leaks(t) }
+        func carries(_ t: String) -> Bool { own.contains(t) ? false : inBrowser ? !spoken.contains(t) && others.contains(t) : leaks(t) }
         var values: [(String, String)] = (c.percentEncodedQuery ?? "").split(separator: "&").map { p in
             let kv = p.split(separator: "=", maxSplits: 1).map { String($0).replacingOccurrences(of: "+", with: " ") }
             func d(_ s: String) -> String { var s = s; for _ in 0..<4 { guard let n = s.removingPercentEncoding, n != s else { break }; s = n }; return s }
@@ -94,6 +94,7 @@ extension RiskAssessor {
         for (k, v) in values {
             let words = Fold(v).tokens
             if words.isEmpty { continue }
+            if words.allSatisfy(own.contains), Fold(k).tokens.allSatisfy({ $0.count <= 12 && !leaks($0) }) { continue }
             if words.allSatisfy(spoken.contains), Fold(k).tokens.allSatisfy({ $0.count <= 12 && !leaks($0) }) { continue }
             let plain = (search && ["q", "query", "search_query", "search"].contains(k) || RiskAssessor.shopSearch(host, c.path) == k) && words.count <= 12 && words.allSatisfy { !carries($0) && !coded($0) && !($0.contains(where: \.isNumber) && $0.count > 4) }
             // Any other site: how to sort or show the list, in small ordinary words that are on no screen.

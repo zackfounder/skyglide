@@ -7,10 +7,10 @@ There are two copies, from the same code:
 | | Maker's own copy | Public copy |
 |---|---|---|
 | Made by | `scripts/make-app.sh` | `scripts/release.sh` |
-| Reaches Claude with | Claude Code, signed in by its owner | The person's own Anthropic API key |
+| Reaches Claude with | Claude Code, signed in by its owner | The person's own Claude plan, signed in by Anthropic's page, or their own API key |
 | App id, folder | `local.glide.mac`, `Glide` | `SKYGLIDE_ID`, `Skyglide` |
 | Personal context | `~/context-os`, when that folder exists | None |
-| First page | Permissions | This Mac, Claude Code, API key, cost, then permissions |
+| First page | Permissions | This Mac, connect your Claude or use a key, then permissions |
 
 What differs is written into Info.plist by `scripts/plist.sh` and read in one place, `Sources/GlideKit/Edition.swift`. Without those lines the app is the maker's own copy.
 
@@ -103,7 +103,7 @@ Settings, the action log and speed numbers are in `~/Library/Application Support
 
 The public copy installs to the same place as the maker's own, `/Applications/Skyglide.app`, so do not drag it there on the maker's Mac.
 
-Why an own API key: Anthropic does not let other developers offer Claude.ai login or use Free, Pro or Max plans for their users (https://code.claude.com/docs/en/legal-and-compliance). The key is typed by the person, kept in the Keychain, and given to Claude Code as `ANTHROPIC_API_KEY` in its environment, only after the person agreed to the cost and only when the program is signed by Anthropic.
+How it reaches Claude: see [CONNECT.md](CONNECT.md). An API key is typed by the person, kept in the Keychain, and given to Claude Code as `ANTHROPIC_API_KEY` in its environment, only after the person agreed to the cost and only when the program is signed by Anthropic.
 
 ## Tests
 

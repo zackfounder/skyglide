@@ -3,7 +3,7 @@ import GlideKit
 import NaturalLanguage
 
 enum Prompts {
-    private static let grammar = """
+    static let grammar = """
     You control a Mac. Reply ONLY with action lines, one per line, no other text. Start immediately.
     Actions:
     press|ID              press a button, link, checkbox or radio, or choose an option in a list, also one marked offscreen
@@ -78,13 +78,15 @@ enum Prompts {
     A text to write from what you know or see is yours: start with text| at once.
     Only when the request depends on a condition, needs figures worked out across places, or is a long plan, a stronger model takes over: write the first step that is certain, such as the app, site or search it clearly starts with, then defer on the next line. Reply only defer when no first step is certain.
     """
-    static let strong = grammar + """
+    /// What stands above it is stored once and shared by the models that begin with the same rules. ClaudeProvider takes it out where Claude Code does not know it.
+    static let seam = "\n__SYSTEM_PROMPT_DYNAMIC_BOUNDARY__"
+    static let strong = grammar + seam + """
 
     You get the harder requests. Work out the whole plan first, silently, then write the steps. Do as many steps as the current screen allows in one reply, then look.
     """
 
     /// For the turns that come with a picture.
-    static let sharp = grammar
+    static let sharp = grammar + seam + "\nThe turns here usually come with a picture of the window."
     /// For a small open model on this Mac: one page instead of ten. The long one took it over a minute to read, and it then could not name a capital.
     static let open = """
     You control a Mac for the user. Reply ONLY with action lines, one per line. No other words, no explanation.

@@ -6,6 +6,8 @@ ID="${ID:-local.glide.mac}"; SHORT="${SHORT:-$(<"${0:A:h}/../VERSION")}"; BUILD=
 [[ "$ID" =~ '^[A-Za-z0-9.-]+$' && "$SHORT" =~ '^[0-9]+(\.[0-9]+)*$' && "$BUILD" =~ '^[0-9]+$' && "$COMMIT" =~ '^([0-9a-f]{7,12}[+]?)?$' ]] || { echo "Bad app id, version, build number or commit" >&2; exit 1; }
 EXTRA=""; [[ -n "$COMMIT" ]] && EXTRA=$'\n<key>SkyglideCommit</key><string>'"$COMMIT</string>"
 [[ "$EDITION" == public ]] && EXTRA+=$'\n<key>SkyglideEdition</key><string>public</string>\n<key>SkyglideFolder</key><string>Skyglide</string>\n<key>NSHumanReadableCopyright</key><string>Independent app. Not made or endorsed by Anthropic.</string>'
+# "Connect your Claude". SKYGLIDE_SIGN_IN=no builds a public copy without it, see docs/CONNECT.md.
+[[ "$EDITION" == public && "${SKYGLIDE_SIGN_IN:-yes}" == yes ]] && EXTRA+=$'\n<key>SkyglideSignIn</key><string>yes</string>'
 cat <<P
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">

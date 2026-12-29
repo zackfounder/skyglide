@@ -243,7 +243,7 @@ public final class ClaudeProvider: QuickProvider, @unchecked Sendable {
         s.onResult = { [weak self, weak s] cost, tokens, error in if let self, let s { self.result(s, cost, tokens, error) } }
         s.onSettled = { [weak self, weak s] ms in if let self, let s { self.settled(s, ms) } }
         s.onExit = { [weak self, weak s] in if let self, let s { self.exited(s) } }
-        do { try s.launch(go.bin, Self.arguments(config, instructions), go.environment) } catch { return nil }
+        do { try s.launch(go.bin, Self.arguments(config, Self.fitted(instructions, go.bin)), go.environment) } catch { return nil }
         return s
     }
 
@@ -307,6 +307,13 @@ public final class ClaudeProvider: QuickProvider, @unchecked Sendable {
 
     // MARK: Launching
 
+    /// Claude Code 2.1.275 and later stores what is above the seam on its own. An older one, or one whose version cannot be told from its place, gets the plain text.
+    static func fitted(_ rules: String, _ bin: String) -> String { rules.contains(Prompts.seam) && !knowsSeam(bin) ? rules.replacingOccurrences(of: Prompts.seam, with: "") : rules }
+    static func knowsSeam(_ bin: String) -> Bool {
+        let real = URL(fileURLWithPath: bin).resolvingSymlinksInPath().pathComponents
+        guard let v = real.last(where: { $0.range(of: "^\\d+\\.\\d+\\.\\d+$", options: .regularExpression) != nil }) else { return false }
+        return v.compare("2.1.275", options: .numeric) != .orderedAscending
+    }
     static func arguments(_ c: Config, _ instructions: String) -> [String] {
         ["-p", "--input-format", "stream-json", "--output-format", "stream-json", "--verbose", "--include-partial-messages",
          "--model", c.model, "--effort", c.effort, "--system-prompt", instructions, "--tools", c.tools, "--strict-mcp-config",

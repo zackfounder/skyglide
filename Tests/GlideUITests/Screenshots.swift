@@ -97,7 +97,7 @@ import XCTest
             for t in SettingsTab.allCases { try await snap("settings-\(t.rawValue)-\(tag)", SettingsView(settings: s, tab: t), dark: dark) }
             try await snap("settings-privacy-tasks-\(tag)", PrivacyPage(s: s, showsTasks: true).padding(Space.three).frame(width: 520, height: 480), dark: dark)
             try await snap("settings-routine-edit-\(tag)", SettingsView(settings: s, tab: .routines, editing: s.values.routines[0]), dark: dark)
-            for (n, set) in [("start", { $0.program = .missing }), ("key", { $0.program = .works("2.1.211"); $0.keyNote = .typed(.notAKey) }), ("cost", { $0.program = .works("2.1.211"); $0.hasKey = true; $0.link = .failed(.noCredit) }), ("ready", { $0.program = .works("2.1.211"); $0.hasKey = true; $0.link = .works })] as [(String, (WelcomeModel) -> Void)] {
+            for (n, set) in [("connect", { $0.canSignIn = true; $0.program = .missing }), ("connected", { $0.canSignIn = true; $0.program = .works("2.1.358"); $0.sign = .works; $0.passed = true }), ("start", { $0.program = .missing }), ("key", { $0.program = .works("2.1.211"); $0.keyNote = .typed(.notAKey) }), ("cost", { $0.program = .works("2.1.211"); $0.hasKey = true; $0.link = .failed(.noCredit) }), ("ready", { $0.program = .works("2.1.211"); $0.hasKey = true; $0.link = .works })] as [(String, (WelcomeModel) -> Void)] {
                 let m = SetupModel(checker: FakePermissions()), w = WelcomeModel(mac: .fine("Apple silicon, macOS 26.5")); set(w); m.welcome = w
                 try await snap("welcome-\(n)-\(tag)", SetupView(model: m, settings: s), dark: dark)
             }

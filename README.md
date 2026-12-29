@@ -7,13 +7,14 @@
 
 **Skyglide is a free, open source Mac app that does things on your computer by voice or text. It is an alternative to OpenAI Skydive for people who use Claude, and it also runs on open models.** The app costs nothing. Claude does the thinking on your own Claude plan or API key, or a model on your Mac does it for free.
 
-Hold a key, say what you want, let go. Skyglide opens the apps, clicks, types and checks the result. It lives in the menu bar and works in English and French.
+Tap a key and say what you want, or hold it while you speak. Skyglide opens the apps, clicks, types and checks the result. It lives in the menu bar and works in English and French.
 
 ## Install
 
 You need a Mac with Apple silicon, macOS 14 or later, and one of these to think with:
 
-- **Claude:** [Claude Code](https://code.claude.com/docs/en/setup) and your own [API key](https://platform.claude.com/keys/api-keys). Anthropic does not let other apps use a Claude subscription, but [your own Claude chats can use Skyglide](#use-it-from-claude) on your plan, without a key.
+- **Your own Claude plan:** press "Connect" on Skyglide's first page and sign in on Anthropic's page in your browser. No API key. Skyglide runs [Claude Code](https://code.claude.com/docs/en/setup), unchanged, and gets it from Anthropic if you don't have it. It never sees your password. It uses your plan's limit.
+- **Or an [API key](https://platform.claude.com/keys/api-keys)** of your own, billed by use.
 - **An open model:** [Ollama](https://ollama.com/download) with a model you like. Free, and it stays on your Mac.
 
 Paste this in Terminal:
@@ -72,11 +73,11 @@ All numbers, sources and speeds are in [results](results/compare.json).
 
 Claude can hand a task to Skyglide instead of giving you a list of steps.
 
-**No API key? Use your Claude plan.** On Skyglide's first page, press "Use it this way". Then ask in the Claude app or Claude Code: "use Skyglide to add milk to my shopping list in Notes". Claude does the thinking on your own plan, and Skyglide only looks, clicks and types. What to expect:
+**You can also ask from your Claude chats.** On Skyglide's first page, press "Use it this way". Then ask in the Claude app or Claude Code: "use Skyglide to add milk to my shopping list in Notes". Claude does the thinking on your own plan, and Skyglide only looks, clicks and types. What to expect:
 
 - It is slower than talking to Skyglide, because Claude looks and decides between the steps, and it uses your plan's limit.
-- It asks you before unfamiliar buttons more often than when you talk to Skyglide yourself.
-- Asking Skyglide itself by voice or text still needs a key or an open model, apart from sums and timers.
+- Ordinary buttons go through without a question. Paying, sending, posting, deleting, installing, accounts and forms still ask you first.
+- To talk to Skyglide itself, connect your Claude, or use a key or an open model.
 
 - **Claude for Mac:** download [Skyglide.mcpb](https://github.com/zackfounder/skyglide/releases/latest/download/Skyglide.mcpb) and open it.
 - **The skill:** download [skyglide-skill.zip](https://github.com/zackfounder/skyglide/releases/latest/download/skyglide-skill.zip) and upload it at [claude.ai/customize/skills](https://claude.ai/customize/skills). It tells Claude when and how to use Skyglide.
@@ -109,7 +110,7 @@ Your request is the yes. Clicking, typing, forms, games and files just happen. I
 
 **Is there a free alternative to OpenAI Skydive?** Skyglide is one: the app is free and open source under the MIT licence. With an open model on your Mac nothing is paid at all, but the result is much weaker. Freefall is another free and open source one.
 
-**Can I use Claude to control my Mac?** Yes. Connect Skyglide to the Claude app or Claude Code and ask there. That works on your own Claude plan, without an API key. To talk to Skyglide directly by voice, you need an Anthropic API key or an open model.
+**Can I use Claude to control my Mac?** Yes. Install Skyglide, press "Connect" and sign in on Anthropic's page. Then talk or type. It works on your own Claude plan, without an API key. You can also ask from the Claude app or Claude Code.
 
 **Is Skyglide better than Skydive?** Not proven. Skydive has better published results on Mac tasks, long tasks and games. Skyglide is level on small web tasks, has no monthly price, and blocks banks and password managers from the start.
 

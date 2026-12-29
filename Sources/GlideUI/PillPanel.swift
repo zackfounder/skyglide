@@ -13,8 +13,9 @@ import SwiftUI
     init() {
         super.init(contentRect: CGRect(x: 0, y: 0, width: Pill.width + 2 * Self.rim, height: Pill.compact + 2 * Self.rim),
                    styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: true)
-        level = .statusBar; collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .stationary, .ignoresCycle]
-        isFloatingPanel = true; hidesOnDeactivate = false; worksWhenModal = true; animationBehavior = .none; isReleasedWhenClosed = false
+        isFloatingPanel = true; level = .statusBar      // in this order: isFloatingPanel sets the level itself, to one that many windows cover
+        collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .stationary, .ignoresCycle]
+        hidesOnDeactivate = false; worksWhenModal = true; animationBehavior = .none; isReleasedWhenClosed = false
         isOpaque = false; backgroundColor = .clear; hasShadow = false; becomesKeyOnlyIfNeeded = false; alphaValue = 0
         title = "Skyglide"
         NotificationCenter.default.addObserver(forName: NSApplication.didChangeScreenParametersNotification, object: nil, queue: .main) { [weak self] _ in
@@ -66,7 +67,7 @@ import SwiftUI
         } else if frame != target { setFrame(target, display: true) }
         mayTakeKeys = keysAllowed
         if isKeyWindow, !keysAllowed { orderOut(nil) } // hands the keyboard back to the user's app
-        if !isVisible { orderFrontRegardless() }
+        if !isVisible || newPlace { orderFrontRegardless() }      // again for every new request: something may have come in front meanwhile
         // Short for one line, because the pill itself opens from a dot. See Pill.opening.
         if alphaValue < 1 { NSAnimationContext.runAnimationGroup { $0.duration = still ? 0 : height == nil ? Motion.quick : 0.08; animator().alphaValue = 1 } }
     }

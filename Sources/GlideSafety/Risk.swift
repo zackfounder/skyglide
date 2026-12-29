@@ -9,6 +9,8 @@ struct RiskAssessor {
     var policy: AppPolicy
     /// Distinctive words seen recently in other apps, so a value cannot be read in one app and leaked in another.
     var seenElsewhere: @Sendable (AppRef?) -> Set<String> = { _ in [] }
+    /// Words that stood on that site's own pages, its addresses and its links. Sending them back there tells it nothing new.
+    var knownTo: @Sendable (String) -> Set<String> = { _ in [] }
 
     func assess(_ action: Action, app: AppRef?, snap: Snapshot?, request: Request) -> Assessment {
         let fr = request.language == .fr
@@ -206,6 +208,12 @@ extension Surface {
 extension RiskAssessor {
     /// "send.example.com" is a name in a form, and sends nothing.
     private func isHost(_ v: String) -> Bool { !v.contains(where: \.isWhitespace) && v.contains(".") && !v.contains("@") }
+    /// A real button with a short name of its own. Text read from a picture is never one, nobody can say what it is.
+    static func isAnotherButton(_ e: ScreenElement) -> Bool {
+        guard e.axRole == "AXButton", !e.isFromPicture, !e.label.contains("?") else { return false }
+        let f = Fold(e.label); guard !f.deceptive, (1...3).contains(f.tokens.count) else { return false }
+        return Vocabulary.find(f, in: Vocabulary.strong.filter { $0.0 == .pay } + Vocabulary.weak.filter { $0.0 == .pay } + Vocabulary.commits.filter { $0.0 == .pay }) == nil
+    }
     /// What a bare OK, Next or Save would really do here.
     func context(_ e: ScreenElement, _ s: Surface) -> RiskCategory? {
         guard let snap = s.snap else { return .unknown }
@@ -215,8 +223,14 @@ extension RiskAssessor {
         if s.store { return .install }
         if s.social && !s.filled.isEmpty { return .post }
         if s.account { return .account }
-        for t in [snap.window, String(snap.text.prefix(4000))] + Surface.near(e, in: snap).map(\.label) + Surface.near(e, in: snap).compactMap(\.value).filter({ !isHost($0) }) {
-            if let (c, _) = Vocabulary.find(Fold(t), in: Vocabulary.strong), snap.text.count < 1500 || t != String(snap.text.prefix(4000)) { return c }
+        // "Send text" is another button beside this one, not what this one does. What a dialog says still counts, and so does money, wherever it stands.
+        let others = Set(snap.elements.filter { $0.id != e.id && RiskAssessor.isAnotherButton($0) }.map(\.id))
+        let text = others.isEmpty ? snap.text : snap.text.split(separator: "\n", omittingEmptySubsequences: false).filter { l in
+            guard let id = l.split(separator: " ").first?.dropFirst(), let n = Int(id) else { return true }; return !others.contains(n)
+        }.joined(separator: "\n")
+        let near = Surface.near(e, in: snap).filter { !others.contains($0.id) }, whole = String(text.prefix(4000))
+        for t in [snap.window, whole] + near.map(\.label) + near.compactMap(\.value).filter({ !isHost($0) }) {
+            if let (c, _) = Vocabulary.find(Fold(t), in: Vocabulary.strong), snap.text.count < 1500 || t != whole { return c }
         }
         if e.isWeb && !s.filled.isEmpty { return .submit }
         return nil
@@ -392,5 +406,7 @@ enum Leak {
         for w in s.split(whereSeparator: { $0.isWhitespace || "<>,;()\"".contains($0) }) where w.contains("@") && w.contains(".") { out.insert(Fold(String(w)).tokens.joined(separator: " ")); }
         return out
     }
+    /// Only what the page itself holds. The browser's own bar and the titles of other tabs are not the site's.
+    static func ofSite(_ s: Snapshot) -> Set<String> { words(([s.address] + s.links + s.elements.filter(\.isWeb).flatMap { [$0.label, $0.value ?? ""] }).joined(separator: "\n")) }
     static func everything(_ s: Snapshot) -> String { ([s.window, s.text, s.page] + s.elements.flatMap { [$0.label, $0.value ?? ""] }).joined(separator: "\n") }
 }

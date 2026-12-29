@@ -107,7 +107,7 @@ enum Copy: CaseIterable {
         case .spoken: ("Spoken language", "Langue parlée")
         case .spokenWhy: ("Skyglide listens for one language at a time.", "Skyglide écoute une langue à la fois.")
         case .talkKey: ("Talk key", "Touche pour parler")
-        case .talkKeyWhy: ("Hold it while you speak.", "Tenez-la en parlant.")
+        case .talkKeyWhy: ("Tap it and talk, or hold it while you speak.", "Touchez-la et parlez, ou tenez-la en parlant.")
         case .myVoice: ("Only my voice", "Ma voix seulement")
         case .myVoiceWhy: ("Its name ignores voices it has not learned. When it is sure of yours, it asks less about files, settings and forms you name. A convenience, not a lock.", "Son nom ignore les voix qu’il n’a pas apprises. Quand il est sûr de la vôtre, il demande moins pour les fichiers, réglages et formulaires que vous nommez. Un confort, pas un verrou.")
         case .learn: ("Learn my voice", "Apprendre ma voix")

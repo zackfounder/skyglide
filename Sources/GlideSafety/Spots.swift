@@ -73,9 +73,13 @@ extension RiskAssessor {
         if s.browser, !s.filled.isEmpty, short.isEmpty { return .ask(.submit, []) }
         return .ask(.unknown, [])
     }
+    private static let vacant = "^\\W*((the|an?|first|next|large|big|small|white|grey|gray)\\s+)*(empty\\s+(\\w+\\s+){0,2}(area|space|spot|part|place|region|cell|square|slot|tile|row|line|field|background|canvas|zone)|clear\\s+(area|space|spot))\\b(?!.*\\b(button|icon|link|menu|key)\\b)"
     /// What the model's own word for a place gives away. "Block" and "drop" are shapes and moves in a drawing, so only the plain words count.
     static func guessed(_ what: String) -> RiskCategory? {
-        let f = Fold(what.replacingOccurrences(of: "\\bblocks?\\b", with: " ", options: [.regularExpression, .caseInsensitive]), label: true)
+        var said = what.replacingOccurrences(of: "\\bblocks?\\b", with: " ", options: [.regularExpression, .caseInsensitive])
+        // "Empty list area" has nothing in it. "Empty trash" and "empty button" do something.
+        if said.range(of: vacant, options: [.regularExpression, .caseInsensitive]) != nil { said = said.replacingOccurrences(of: "\\b(empty|clear)\\b", with: " ", options: [.regularExpression, .caseInsensitive]) }
+        let f = Fold(said, label: true)
         return Vocabulary.find(f, in: Vocabulary.strong)?.0 ?? Vocabulary.find(f, in: Vocabulary.weak.filter { [.pay, .delete].contains($0.0) } + Vocabulary.commits.filter { $0.0 == .pay })?.0
     }
 }

@@ -12,6 +12,12 @@ import SwiftUI
     public var program: Program = .checking
     public var hasKey = false
     public var link: Link = .idle
+    /// The person's own Claude plan, connected with one button. Only in a copy that may offer it.
+    public enum Sign: Sendable, Equatable { case idle, checking, installing, browser, works, failed(ClaudeTrouble); public var isBusy: Bool { [.checking, .installing, .browser].contains(self) } }
+    public var canSignIn = false
+    public var sign: Sign = .idle
+    @ObservationIgnored public var onSignIn: () -> Void = {}
+    @ObservationIgnored public var onSignOut: () -> Void = {}
     /// An open model on this Mac instead of Claude. Then no Claude Code, no key and no cost are needed.
     public var openModel = ""
     public var openModels: [String]?
@@ -39,7 +45,7 @@ import SwiftUI
         case .key: hasKey || needsNoKey
         case .cost: link == .works || needsNoKey
     } }
-    private var needsNoKey: Bool { !openModel.isEmpty || fromChats }
+    private var needsNoKey: Bool { !openModel.isEmpty || fromChats || sign == .works }
     /// The one row that gets the main button.
     var next: Step? { Step.allCases.first { !done($0) } }
 }
@@ -53,13 +59,22 @@ enum WelcomeLink {
 
 /// Fixed sentences of the first page. Unlike the rest of the app, they have to name Claude and Anthropic.
 enum WelcomeCopy: CaseIterable {
-    case chats, chatsWhy, chatsUse, chatsStop, chatsHow, open, openWhy, openNone, openGet, openUse, title, intro, mac, macFine, macIntel, macOld, program, programChecking, programMissing, programBroken, programStranger, programFine, get, choose, again
+    case own, ownWhy, ownConnect, ownStop, ownChecking, ownInstalling, ownBrowser, ownWorks, chats, chatsWhy, chatsUse, chatsStop, chatsHow, open, openWhy, openNone, openGet, openUse, title, intro, mac, macFine, macIntel, macOld, program, programChecking, programMissing, programBroken, programStranger, programFine, get, choose, again
     case key, keyWhy, keyKept, keyField, keyGet, keySave, keyForget, keyEmpty, keyWrong, keyToken, keyAdmin, keyNotStored
     case cost, costOwn, costWhat, costPrices, prices, limit, agree, retry, trying, works, go, waiting, spentWhy, account, accountWhy, change
     var pair: (en: String, fr: String) { switch self {
+        case .own: ("Connect your Claude", "Connecter votre Claude")
+        case .ownWhy: ("One button. Anthropic’s page opens in your browser, you sign in there, and that is all. It uses your own Claude plan and its limits, without a key. If Claude Code is not on this Mac yet, Anthropic’s installer puts it there first. Skyglide never sees your password.",
+                       "Un seul bouton. La page d’Anthropic s’ouvre dans votre navigateur, vous vous y connectez, et c’est tout. Skyglide utilise votre propre abonnement Claude et ses limites, sans clé. Si Claude Code n’est pas encore sur ce Mac, l’installateur d’Anthropic l’ajoute d’abord. Skyglide ne voit jamais votre mot de passe.")
+        case .ownConnect: ("Connect", "Connecter")
+        case .ownStop: ("Stop using it", "Ne plus l’utiliser")
+        case .ownChecking: ("One moment.", "Un instant.")
+        case .ownInstalling: ("Installing Claude Code from Anthropic. This can take a few minutes.", "Installation de Claude Code depuis Anthropic. Cela peut prendre quelques minutes.")
+        case .ownBrowser: ("Sign in on the page that opened in your browser.", "Connectez-vous sur la page ouverte dans votre navigateur.")
+        case .ownWorks: ("Connected. Claude answered.", "Connecté. Claude a répondu.")
         case .chats: ("Use it from Claude, without a key", "Depuis Claude, sans clé")
-        case .chatsWhy: ("Ask in the Claude app or Claude Code, on your own Claude plan. Claude thinks, Skyglide looks, clicks and types. Talking to Skyglide directly still needs a key or an open model, apart from sums and timers.",
-                         "Demandez dans l’app Claude ou Claude Code, avec votre propre abonnement. Claude réfléchit, Skyglide regarde, clique et écrit. Parler directement à Skyglide demande toujours une clé ou un modèle ouvert, sauf pour les calculs et les minuteurs.")
+        case .chatsWhy: ("Ask in the Claude app or Claude Code, on your own Claude plan. Claude thinks, Skyglide looks, clicks and types. To talk to Skyglide itself, connect your Claude or use a key or an open model.",
+                         "Demandez dans l’app Claude ou Claude Code, avec votre propre abonnement. Claude réfléchit, Skyglide regarde, clique et écrit. Pour parler à Skyglide lui-même, connectez votre Claude ou utilisez une clé ou un modèle ouvert.")
         case .chatsUse: ("Use it this way", "L’utiliser ainsi")
         case .chatsStop: ("Set up a key instead", "Plutôt utiliser une clé")
         case .chatsHow: ("Get the extension", "Obtenir l’extension")
@@ -86,9 +101,9 @@ enum WelcomeCopy: CaseIterable {
         case .get: ("Get Claude Code", "Obtenir Claude Code")
         case .choose: ("Choose the file", "Choisir le fichier")
         case .again: ("Check again", "Vérifier")
-        case .key: ("Your API key", "Votre clé API")
-        case .keyWhy: ("From your account in the Claude Console. A Claude subscription does not work here. The key is kept in the Keychain of this Mac and used only to reach Claude.",
-                       "Depuis votre compte dans la Claude Console. Un abonnement Claude ne marche pas ici. La clé reste dans le trousseau de ce Mac et sert seulement à joindre Claude.")
+        case .key: ("Or an API key", "Ou une clé API")
+        case .keyWhy: ("From your account in the Claude Console. It is billed by use, apart from a Claude plan. The key is kept in the Keychain of this Mac and used only to reach Claude.",
+                       "Depuis votre compte dans la Claude Console. Elle est facturée à l’usage, à part d’un abonnement Claude. La clé reste dans le trousseau de ce Mac et sert seulement à joindre Claude.")
         case .keyKept: ("Kept in the Keychain of this Mac.", "Gardée dans le trousseau de ce Mac.")
         case .keyField: ("Paste your key", "Collez votre clé")
         case .keyGet: ("Get a key", "Obtenir une clé")
@@ -113,9 +128,9 @@ enum WelcomeCopy: CaseIterable {
         case .works: ("Connected. Claude answered.", "Connecté. Claude a répondu.")
         case .go: ("Continue", "Continuer")
         case .waiting: ("Finish the steps above first.", "Terminez d’abord les étapes ci-dessus.")
-        case .spentWhy: ("An estimate, billed by Anthropic to your account. The Claude Console has the real amount. Skyglide sets no limit.", "Une estimation, facturée par Anthropic à votre compte. Le montant réel est dans la Claude Console. Skyglide ne fixe pas de limite.")
+        case .spentWhy: ("An estimate at API prices. With a Claude plan nothing extra is billed, it counts toward your plan’s limit. With an API key, the Claude Console has the real amount.", "Une estimation aux prix de l’API. Avec un abonnement Claude, rien de plus n’est facturé, cela compte dans sa limite. Avec une clé API, le montant réel est dans la Claude Console.")
         case .account: ("Your Anthropic account", "Votre compte Anthropic")
-        case .accountWhy: ("Your API key, Claude Code and what it costs.", "Votre clé API, Claude Code et ce que cela coûte.")
+        case .accountWhy: ("Your Claude plan or API key, and what it costs.", "Votre abonnement Claude ou clé API, et ce que cela coûte.")
         case .change: ("Open", "Ouvrir")
     } }
     func callAsFunction(_ l: Language) -> String { l == .en ? pair.en : pair.fr }
@@ -135,11 +150,17 @@ struct WelcomeView: View {
             }
             quiet(WelcomeCopy.intro(l)).padding(.top, Space.half).padding(.bottom, Space.one)
             row(.mac, WelcomeCopy.mac(l), macLine(l)) {}
+            if m.canSignIn {
+                row(.mac, WelcomeCopy.own(l), WelcomeCopy.ownWhy(l), note: signNote(l), good: m.sign.isBusy || m.sign == .works, lit: m.sign == .works) {
+                    if m.sign == .works { Button(WelcomeCopy.ownStop(l)) { m.onSignOut() }.buttonStyle(QuietButton()) }
+                    else { Button(WelcomeCopy.ownConnect(l)) { m.onSignIn() }.buttonStyle(QuietButton(main: true)).disabled(m.sign.isBusy || !m.done(.mac)) }
+                }
+            }
             row(.mac, WelcomeCopy.chats(l), WelcomeCopy.chatsWhy(l), lit: m.fromChats) {
                 Button((m.fromChats ? WelcomeCopy.chatsStop : .chatsUse)(l)) { m.fromChats.toggle(); m.onFromChats(m.fromChats) }.buttonStyle(QuietButton())
                 Button(WelcomeCopy.chatsHow(l)) { NSWorkspace.shared.open(WelcomeLink.chats) }.buttonStyle(QuietButton())
             }
-            if !m.fromChats { openRow(l); if m.openModel.isEmpty { claudeRows(l) } }
+            if !m.fromChats, m.sign != .works { openRow(l); if m.openModel.isEmpty { claudeRows(l) } }
             HStack(spacing: Space.two) {
                 Button(WelcomeCopy.go(l)) { m.passed = true }.buttonStyle(QuietButton(main: m.next == nil)).disabled(m.next != nil)
                 if m.next != nil { quiet(WelcomeCopy.waiting(l)) }
@@ -175,7 +196,7 @@ struct WelcomeView: View {
     @ViewBuilder private func claudeRows(_ l: Language) -> some View {
             row(.program, WelcomeCopy.program(l), programLine(l)) {
                 if m.program != .checking, !m.done(.program) {
-                    Button(WelcomeCopy.get(l)) { NSWorkspace.shared.open(WelcomeLink.program) }.buttonStyle(QuietButton(main: m.next == .program))
+                    Button(WelcomeCopy.get(l)) { NSWorkspace.shared.open(WelcomeLink.program) }.buttonStyle(QuietButton(main: m.next == .program && !m.canSignIn))
                     Button(WelcomeCopy.again(l)) { m.onCheck() }.buttonStyle(QuietButton())
                     Button(WelcomeCopy.choose(l)) { choose(l) }.buttonStyle(QuietButton())
                 }
@@ -183,7 +204,7 @@ struct WelcomeView: View {
             row(.key, WelcomeCopy.key(l), m.hasKey ? WelcomeCopy.keyKept(l) : WelcomeCopy.keyWhy(l), note: keyNote(l)) {
                 if m.hasKey { Button(WelcomeCopy.keyForget(l)) { m.onForget() }.buttonStyle(QuietButton()).accessibilityLabel("\(WelcomeCopy.keyForget(l)), \(WelcomeCopy.key(l))") } else {
                     SecretField(label: WelcomeCopy.keyField(l), text: $typed, submit: keep).frame(width: 232)
-                    Button(WelcomeCopy.keySave(l), action: keep).buttonStyle(QuietButton(main: m.next == .key)).disabled(typed.isEmpty)
+                    Button(WelcomeCopy.keySave(l), action: keep).buttonStyle(QuietButton(main: m.next == .key && !m.canSignIn)).disabled(typed.isEmpty)
                     Button(WelcomeCopy.keyGet(l)) { NSWorkspace.shared.open(WelcomeLink.keys) }.buttonStyle(QuietButton())
                 }
             }
@@ -193,6 +214,10 @@ struct WelcomeView: View {
                 Button(WelcomeCopy.limit(l)) { NSWorkspace.shared.open(WelcomeLink.limit) }.buttonStyle(QuietButton())
             }
     }
+    private func signNote(_ l: Language) -> String? { switch m.sign {
+        case .idle: nil; case .checking: WelcomeCopy.ownChecking(l); case .installing: WelcomeCopy.ownInstalling(l); case .browser: WelcomeCopy.ownBrowser(l); case .works: WelcomeCopy.ownWorks(l)
+        case .failed(let t): t.title(l) + ". " + t.next(l)
+    } }
     private func keep() { let k = typed; typed = ""; m.onKey(k) }
     private func quiet(_ t: String) -> some View { Text(t).font(.body13).foregroundStyle(ink.muted).fixedSize(horizontal: false, vertical: true) }
     private func row<B: View>(_ s: WelcomeModel.Step, _ title: String, _ why: String, note: String? = nil, good: Bool = false, lit: Bool? = nil, @ViewBuilder _ buttons: () -> B) -> some View {

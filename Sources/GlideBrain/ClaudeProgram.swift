@@ -59,19 +59,26 @@ public final class ClaudeAccess: @unchecked Sendable {
     public static let shared = ClaudeAccess(ownKey: Edition.current.isPublic)
     public let ownKey: Bool
     private let lock = NSLock(), places: @Sendable () -> [String], trusted: @Sendable (String) -> Bool
-    private var key: String?, agreed = false, chosen: String?
+    private var key: String?, agreed = false, chosen: String?, signedIn = false
     public init(ownKey: Bool, places: @escaping @Sendable () -> [String] = { ClaudeProgram.places() }, trusted: @escaping @Sendable (String) -> Bool = { ClaudeProgram.isAnthropics($0) }) { self.ownKey = ownKey; self.places = places; self.trusted = trusted }
-    public func set(key: String?, agreed: Bool, program: String?) { lock.withLock { self.key = key; self.agreed = agreed; chosen = program } }
+    /// - Parameter signedIn: the person connected their own Claude, by Anthropic's own sign in inside Claude Code. Then no key is used, even if there is one.
+    public func set(key: String?, agreed: Bool, program: String?, signedIn: Bool = false) { lock.withLock { self.key = key; self.agreed = agreed; chosen = program; self.signedIn = signedIn } }
 
     /// The program and what it may know, or the reason why nothing may start.
     func launch(_ fixed: String?) -> Result<(bin: String, environment: [String: String]), Blocked> {
-        let (key, agreed, chosen) = lock.withLock { (self.key, self.agreed, self.chosen) }
+        let (key, agreed, chosen, signedIn) = lock.withLock { (self.key, self.agreed, self.chosen, self.signedIn) }
         guard ownKey else { return (fixed ?? ClaudeProvider.findBinary()).map { .success(($0, ClaudeProvider.environment())) } ?? .failure(.init(why: .noProgram)) }
+        let quiet = ["DISABLE_TELEMETRY": "1", "DISABLE_ERROR_REPORTING": "1"]
+        if signedIn {
+            guard let bin = fixed ?? ClaudeProgram.find(chosen: chosen, places: places()) else { return .failure(.init(why: .noProgram)) }
+            guard trusted(bin) else { return .failure(.init(why: .strangeProgram)) }
+            return .success((bin, ClaudeProvider.environment().merging(quiet) { $1 }))
+        }
         guard let key else { return .failure(.init(why: .noKey)) }
         guard agreed else { return .failure(.init(why: .notAgreed)) }
         guard let bin = fixed ?? ClaudeProgram.find(chosen: chosen, places: places()) else { return .failure(.init(why: .noProgram)) }
         guard trusted(bin) else { return .failure(.init(why: .strangeProgram)) }
-        return .success((bin, ClaudeProvider.environment().merging(["ANTHROPIC_API_KEY": key, "DISABLE_TELEMETRY": "1", "DISABLE_ERROR_REPORTING": "1"]) { $1 }))
+        return .success((bin, ClaudeProvider.environment().merging(quiet) { $1 }.merging(["ANTHROPIC_API_KEY": key]) { $1 }))
     }
     struct Blocked: Error { let why: ClaudeTrouble }
     /// Nil on the maker's copy, whose own words stay as they are.

@@ -109,9 +109,9 @@ public final class GlideAgent: Agent, @unchecked Sendable {
     public func start() async throws {
         async let a: Void = fast.start(instructions: Prompts.fast)
         async let b: Void? = try? strong.start(instructions: Prompts.strong + (longTasks ? Course.rules : ""))      // without it the quick one does everything, and it is tried again with its first turn
-        async let c: Void? = try? seer?.start(instructions: Prompts.sharp)
-        do { try await a } catch { _ = await (b, c); throw error }
-        _ = await (b, c)
+        do { try await a } catch { _ = await b; throw error }
+        _ = await b
+        try? await seer?.start(instructions: Prompts.sharp)      // after the planner, whose stored rules it then uses again instead of storing its own
     }
 
     // MARK: Agent
@@ -295,8 +295,8 @@ public final class GlideAgent: Agent, @unchecked Sendable {
     }
     /// What a turn listens to: the guess when there is a good one, else a new turn. A guess also brings the screen its IDs belong to.
     private func answers(_ job: Job, _ model: ModelProvider, _ prompt: String, quick: Bool, leading: Bool = false) async -> (AsyncStream<ModelEvent>, Snapshot?) {
-        let prompt = briefed(job, model, prompt); defer { job.briefed.insert(Self.key(model)) }
-        guard let q = model as? QuickProvider else { return (model.turn(prompt), nil) }
+        let full = briefed(job, model, prompt); defer { job.briefed.insert(Self.key(model)) }
+        guard let q = model as? QuickProvider else { return (model.turn(full), nil) }
         if leading, model === strong, let g = job.plan, let s = g.plan {
             job.plan = nil
             if await q.keepGuess() { trace("used the plan"); return (s, g.snapshot) }
@@ -306,7 +306,7 @@ public final class GlideAgent: Agent, @unchecked Sendable {
             if await q.keepGuess() { onAhead?(.guessUsed); trace("used the guess"); return (g.stream, g.snapshot) }
             onAhead?(.guessWasted)
         }
-        return (q.turn(prompt, thinking: !quick), nil)
+        return (q.turn(full, thinking: !quick), nil)
     }
 
     /// Same as run, and tells the caller how it ended.

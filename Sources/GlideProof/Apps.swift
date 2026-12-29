@@ -158,7 +158,7 @@ private final class Hold: @unchecked Sendable { weak var gate: Gate? }
             }
             try? await Task.sleep(for: .seconds(1.5))
             let hold = Hold(), no = Refuser(), stop = StopSignal(), eyes = AXEyes(isBlocked: { hold.gate?.isBlocked(AppRef(name: "", bundleID: $0, pid: 0)) ?? true }), sight = PictureEyes(eyes, mayPicture: { hold.gate?.mayPicture($0) == true })
-            let gate = Gate(presenter: no, eyes: sight, stop: stop, files: FilePolicy(folders: [home.lastPathComponent])); hold.gate = gate
+            let gate = Gate(presenter: no, eyes: sight, stop: stop, files: FilePolicy(folders: [home.lastPathComponent]), config: .app); hold.gate = gate
             gate.policy.otherApps = .block; for b in AppFence.apps.keys { try gate.policy.set(.allow, for: b) }
             let fence = AppFence(AXHands(eyes: eyes, stop: stop), folder: home.resolvingSymlinksInPath().path, names: Set(t.files.keys).union(t.after.keys.filter { !$0.contains("/") }))
             let agent = GlideAgent(eyes: GuardedEyes(sight, gate: gate), hands: GuardedHands(fence, gate: gate), gate: gate, presenter: Hush(), lane: FastInstantLane(), context: Blank(), stop: stop, fast: fast, strong: strong, routines: RoutineStore(file: own.appendingPathComponent("routines.json")), seer: sharp)

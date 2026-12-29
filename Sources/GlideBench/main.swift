@@ -9,6 +9,7 @@ import GlideKit
 //   --per-group 2 makes smaller blocks, for when little of the budget is left
 // GlideBench redo TASKS "what changed"     after a repair: sets the old runs aside and does the tasks again with every model
 // GlideBench mac short|long|TASKS --label before    whole tasks in ten everyday apps, with the models of the app, kept in mac-runs.jsonl
+//   --app: with the two models the app itself starts
 //   --rough: windows need a moment, two presses are lost and a notice comes up in the middle
 // GlideBench mac-list | mac-report         those 75 tasks, and mac-tasks.json from their kept runs
 // GlideBench hard all|TASKS --label after  17 harder tasks, kept in long-runs.jsonl. --plain leaves the written plan out, --context 9000 ends sessions early
@@ -41,12 +42,12 @@ case "mac-list": for t in MacSuite.all { print(t.id.padding(toLength: 22, withPa
 case "mac" where args.count > 1:
     let ids = args[1].split(separator: ","), tasks = args[1] == "all" ? MacSuite.all : args[1] == "short" ? MacSuite.short : args[1] == "long" ? MacSuite.long : ids.compactMap { MacSuite.named(String($0)) }
     guard args[1] == "all" || args[1] == "short" || args[1] == "long" || tasks.count == ids.count else { print("There is a task that I do not know in \(args[1])"); exit(2) }
-    for pass in firstPass..<(firstPass + (args.contains("--again") ? passes : 1)) { await bench.block(Arm.all[3], rough ? tasks.map { $0.rough() } : tasks, pass: pass, loud: showPrompts, label: label) }
+    for pass in firstPass..<(firstPass + (args.contains("--again") ? passes : 1)) { await bench.block(args.contains("--app") ? Arm.app : Arm.all[3], rough ? tasks.map { $0.rough() } : tasks, pass: pass, loud: showPrompts, label: label) }
     print("model turns used so far: \(store.turns)"); fallthrough
 case "hard" where args.count > 1:
     let ids = args[1].split(separator: ","), tasks = args[1] == "all" ? MacSuite.hard : args[1] == "marathons" ? MacSuite.marathons : ids.compactMap { MacSuite.named(String($0)) }
     guard ["all", "marathons"].contains(args[1]) || tasks.count == ids.count else { print("There is a task that I do not know in \(args[1])"); exit(2) }
-    await bench.block(Arm.all[3], rough ? tasks.map { $0.rough() } : tasks, pass: firstPass, loud: showPrompts, label: label)
+    await bench.block(args.contains("--app") ? Arm.app : Arm.all[3], rough ? tasks.map { $0.rough() } : tasks, pass: firstPass, loud: showPrompts, label: label)
     print("model turns used so far: \(store.turns)"); fallthrough
 case "hard-report": print(HardResults.text(store.counted))
 case "hard-list": for t in MacSuite.hard + MacSuite.marathons { print(t.id.padding(toLength: 22, withPad: " ", startingAt: 0), t.text) }

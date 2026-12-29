@@ -8,7 +8,7 @@ import GlideUI
 @MainActor final class FirstRun {
     /// Raise it when the notice about cost changes, and everybody is asked again.
     static let notice = 1
-    struct Saved: Codable, Equatable { var agreed = 0, program: String?, chats: Bool? }
+    struct Saved: Codable, Equatable { var agreed = 0, program: String?, chats: Bool?, signedIn: Bool? }
     let isPublic: Bool, welcome: WelcomeModel?
     private let file: URL, store: KeyStore, access: ClaudeAccess, places: @Sendable () -> [String], trusted: @Sendable (String) -> Bool
     private(set) var saved = Saved()
@@ -24,7 +24,9 @@ import GlideUI
         welcome = isPublic ? WelcomeModel(mac: mac) : nil
         guard let w = welcome else { return }
         if let d = try? Data(contentsOf: file), let s = try? JSONDecoder().decode(Saved.self, from: d) { saved = s }
-        key = self.store.read(); w.hasKey = key != nil; w.fromChats = saved.chats == true; w.passed = agreed || w.fromChats; push()
+        canSignIn = edition.canSignIn; signIn = ClaudeSignIn(find: { ClaudeProgram.find(places: places()) }, trusted: trusted)
+        key = self.store.read(); w.hasKey = key != nil; w.fromChats = saved.chats == true; w.canSignIn = canSignIn; if signedIn { w.sign = .works }; w.passed = agreed || w.fromChats || signedIn; push()
+        w.onSignIn = { [weak self] in Task { await self?.connectOwn() } }; w.onSignOut = { [weak self] in Task { await self?.leaveOwn() } }
         w.onFromChats = { [weak self] on in guard let self else { return }; self.saved.chats = on ? true : nil; self.keep() }
         w.onCheck = { [weak self] in Task { await self?.check() } }
         w.onChoose = { [weak self] u in guard let self else { return }; self.saved.program = u.path; self.keep(); self.push(); Task { await self.check() } }
@@ -34,13 +36,26 @@ import GlideUI
     }
     /// An open model on this Mac was chosen. It costs nothing and sends nothing, so there is nothing to agree to.
     var open: () -> Bool = { LocalModels.shared.model != nil }
+    /// The person's own Claude, connected by Anthropic's sign in. Never in a copy that may not offer it, whatever an old file says.
+    private var signedIn: Bool { canSignIn && saved.signedIn == true }
+    private var canSignIn = false
+    var signIn = ClaudeSignIn(find: { nil }, trusted: { _ in false })
+    func connectOwn() async {
+        guard let w = welcome, canSignIn, case .fine = w.mac, !w.sign.isBusy else { return }
+        w.sign = .checking
+        if let bad = await signIn.connect({ s in Task { @MainActor in if w.sign.isBusy { w.sign = s == .installing ? .installing : .browser } } }) { w.sign = .failed(bad == .stranger ? .strangeProgram : bad == .notInstalled ? .noProgram : .notSignedIn); return }
+        await disconnect(); saved.signedIn = true; keep(); push()
+        let bad = await connect(); if let bad { saved.signedIn = nil; keep(); push(); w.sign = .failed(bad) } else { w.sign = .works; w.link = .works }
+    }
+    /// Skyglide stops using it. Claude Code stays signed in, for that is the person's own.
+    func leaveOwn() async { guard let w = welcome else { return }; saved.signedIn = nil; keep(); push(); w.sign = .idle; w.link = .idle; w.passed = false; await disconnect() }
     private var agreed: Bool { key != nil && saved.agreed == Self.notice }
     /// Nothing that could cost money starts before this is true.
-    var mayStart: Bool { !isPublic || agreed || open() }
+    var mayStart: Bool { !isPublic || agreed || signedIn || open() }
     /// The person's own Claude chats do the thinking. Skyglide itself then asks no model anything.
     var onlyChats: Bool { isPublic && saved.chats == true }
     /// Why nothing runs yet.
-    var trouble: ClaudeTrouble? { !isPublic || open() ? nil : key == nil ? .noKey : agreed ? nil : .notAgreed }
+    var trouble: ClaudeTrouble? { !isPublic || signedIn || open() ? nil : key == nil ? .noKey : agreed ? nil : .notAgreed }
 
     func check() async {
         guard let w = welcome, !checking else { return }
@@ -70,7 +85,7 @@ import GlideUI
         let bad = await connect()
         if w.link == .trying { w.link = bad.map { .failed($0) } ?? .works }
     }
-    private func push() { access.set(key: key, agreed: agreed, program: saved.program) }
+    private func push() { access.set(key: key, agreed: agreed, program: saved.program, signedIn: signedIn) }
     private func keep() { if let d = try? JSONEncoder().encode(saved) { try? d.write(to: file, options: .atomic) } }
 }
 

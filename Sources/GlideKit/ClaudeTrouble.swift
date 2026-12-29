@@ -2,7 +2,7 @@ import Foundation
 
 /// Why Claude cannot be reached with the person's own API key, in words anyone can act on. Read from the program's own error text, which is never shown as it is.
 public enum ClaudeTrouble: String, Sendable, CaseIterable {
-    case noProgram, brokenProgram, strangeProgram, noKey, notAgreed, badKey, noCredit, notAllowed, busy, offline, unknown
+    case noProgram, brokenProgram, strangeProgram, notSignedIn, noKey, notAgreed, badKey, noCredit, notAllowed, busy, offline, unknown
 
     public init(error: String) {
         let t = error.lowercased(); func has(_ w: String...) -> Bool { w.contains { t.contains($0) } }
@@ -18,7 +18,8 @@ public enum ClaudeTrouble: String, Sendable, CaseIterable {
         case .noProgram: ("Claude Code is not on this Mac", "Claude Code n’est pas sur ce Mac", "Install it from Anthropic’s page, then come back here.", "Installez-le depuis la page d’Anthropic, puis revenez ici.")
         case .brokenProgram: ("Claude Code does not start", "Claude Code ne démarre pas", "Install it again from Anthropic’s page, then check again.", "Réinstallez-le depuis la page d’Anthropic, puis vérifiez à nouveau.")
         case .strangeProgram: ("This copy of Claude Code is not signed by Anthropic", "Cette copie de Claude Code n’est pas signée par Anthropic", "Your key is not given to it. Install Claude Code from Anthropic’s page.", "Votre clé ne lui est pas donnée. Installez Claude Code depuis la page d’Anthropic.")
-        case .noKey: ("Skyglide needs your API key", "Skyglide a besoin de votre clé API", "Open Settings, then Privacy, and add it.", "Ouvrez Réglages, puis Confidentialité, et ajoutez-la.")
+        case .notSignedIn: ("Claude is not connected yet", "Claude n’est pas encore connecté", "Finish the sign in on Anthropic’s page in your browser, then try again.", "Terminez la connexion sur la page d’Anthropic dans votre navigateur, puis réessayez.")
+        case .noKey: ("Connect your Claude first", "Connectez d’abord votre Claude", "Open Settings, then Privacy, and press Connect. An API key works too.", "Ouvrez Réglages, puis Confidentialité, et appuyez sur Connecter. Une clé API marche aussi.")
         case .notAgreed: ("Nothing is paid for yet", "Rien n’est encore payant", "Open Settings, then Privacy, read what it costs and agree first.", "Ouvrez Réglages, puis Confidentialité, lisez le coût et donnez d’abord votre accord.")
         case .badKey: ("Anthropic refused this API key", "Anthropic a refusé cette clé API", "Check it in the Claude Console, or make a new one and enter it again.", "Vérifiez-la dans la Claude Console, ou créez-en une autre et saisissez-la.")
         case .noCredit: ("Your Anthropic account has no credit left", "Votre compte Anthropic n’a plus de crédit", "Add credit in the Claude Console, under Billing, then try again.", "Ajoutez du crédit dans la Claude Console, page Billing, puis réessayez.")

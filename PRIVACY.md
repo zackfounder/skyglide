@@ -46,9 +46,11 @@ In your home folder, under `Library/Application Support/Skyglide`:
 | `Vault/` | Only if you use sensitive mode: the passwords and keys you saved, encrypted with the chip of this Mac. Claude gets their names, never the values |
 | `voiceprint` | Only if you let it learn your voice: numbers that describe the voice, no sound. Never sent |
 | `timings.csv` | Speed numbers and dates, never words |
-| `first-run.json` | That you agreed to the cost, and where Claude Code is if you chose it by hand |
+| `first-run.json` | That you connected your Claude or agreed to the cost, and where Claude Code is if you chose it by hand |
 
-Your API key is in the Keychain of your Mac and in no file. Skyglide hands it to Claude Code when it starts it, and to nothing else. Before that, it checks that the program is signed by Anthropic.
+If you connect your own Claude, you sign in on Anthropic's page, inside Claude Code. Skyglide asks Claude Code only whether you are signed in. It never sees, reads or keeps your password or your login.
+
+If you use an API key, it is in the Keychain of your Mac and in no file. Skyglide hands it to Claude Code when it starts it, and to nothing else. Before that, it checks that the program is signed by Anthropic.
 
 If you allow Screen Recording, Skyglide can also take pictures that it only reads words from, or uses to react fast in a game. They stay in memory on your Mac and are never saved. The words are treated like other text.
 
@@ -88,7 +90,7 @@ Skyglide can take tasks from Claude chats on this Mac, only if you connect them 
 
 ## Remove everything
 
-1. In Settings, Privacy, open your Anthropic account and press Remove next to the key.
+1. In Settings, Privacy, open your Anthropic account and press "Stop using it", or Remove next to the key.
 2. Quit Skyglide and move it to the Trash.
 3. Delete the folder `Library/Application Support/Skyglide` in your home folder.
 4. In System Settings, Privacy and Security, remove Skyglide from the lists.

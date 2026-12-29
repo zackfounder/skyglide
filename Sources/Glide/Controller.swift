@@ -141,11 +141,12 @@ import ServiceManagement
         startEarly(gate)
         talk = HoldToTalk(key: key(settings.values.talkKey), callbacks: .init(
             onPress: { [weak self] in clock.mark("press"); clock.mark("press_head"); clock.drop("head"); Task { @MainActor in self?.beginListening() } },
-            onRelease: { [weak self, speech] held in
+            onRelease: { [weak self, speech, soFar] held in
                 for m in ["release", "release_text"] { clock.mark(m) }
                 clock.close("head", as: "head_start_before_release")
-                if held >= 0.2 { Task(priority: .userInitiated) { await speech.finish() } }      // at once, however busy the interface is
-                Task { @MainActor in self?.endListening(held) }
+                let goesOn = soFar.goesOn(held: held)
+                if held >= 0.2, !goesOn { Task(priority: .userInitiated) { await speech.finish() } }      // at once, however busy the interface is
+                Task { @MainActor in self?.endListening(held, goesOn) }
             },
             onInterrupted: { [weak self] in Task { @MainActor in self?.cancelListening() } },
             onDoubleEscape: { [weak self] in clock.stopping(); self?.escapeTwice() },
@@ -290,12 +291,18 @@ import ServiceManagement
 
     // MARK: Voice
     private func beginListening() {
+        if let t = tapped {
+            tapped = nil; tapping?.cancel()
+            if t.hasWords { for m in ["release", "release_text"] { clock.mark(m) }; swallowed = true; reading = listening != nil; Task { await speech.finish() }; return }      // a second tap: that was all
+        }
+        swallowed = false
         spoken.hush(); warm(); agent.forget(); headStart.reset(); timers.hush(); leaveLesson()
         if !reading { listening?.cancel(); parts.forget() }              // words that are still being read are kept: this press adds to them
         if !reading { under = coders.question(under: pill.question) }     // the answer belongs to what stood there when the key went down
         reading = false; relay.talking = true
         // An open card or a line being typed stays until the key is really held: it may be a tap, or the start of a shortcut.
         pressed += 1; let press = pressed, typed = pill.typing; parts.begin(press); kept = pill.question; heardNow = ("", 0); shy = kept != nil || menu.needsAnswer || typed; wasTyping = typed; pill.isHearing = false
+        soFar.begin(mayGoOn: !typed && !menu.needsAnswer)
         if shy { Task { [weak self] in try? await Task.sleep(for: .milliseconds(typed ? 900 : 260)); guard let self, self.pressed == press, self.relay.talking else { return }; self.shy = false; self.showListening() } }      // right option also writes €, [ and {, so a line being typed waits longer
         showListening()
         clock.close("press", as: "press_to_listening")
@@ -309,14 +316,14 @@ import ServiceManagement
                 let mine = self.pressed == press                         // false once the key went down again
                 switch e {
                 case .level(let v): guard mine else { break }; level = v; self.pill.isHearing = true; self.heardNow = (said, level); self.showListening()
-                case .partial(let t): guard mine else { break }; if self.wasTyping, !t.isEmpty { self.shy = false }; said = WakeName.cut(t); self.agent.heard(said); self.agent.prepare(said, language: l); self.heardNow = (said, level); self.showListening()
+                case .partial(let t): guard mine else { break }; if self.wasTyping, !t.isEmpty { self.shy = false }; said = WakeName.cut(t); self.soFar.set(t, words: said); self.agent.heard(said); self.agent.prepare(said, language: l); self.heardNow = (said, level); self.showListening()
                 case .final(let t):
                     self.clock.close("release_text", as: "speech_end_to_text")
                     let heard = WakeName.cut(t).trimmingCharacters(in: .whitespacesAndNewlines)
                     if mine { self.reading = false }
                     self.partEnded(press, heard, l); return
                 case .failed(let why):
-                    if mine { self.reading = false }
+                    if mine { self.reading = false; self.tapped = nil; self.tapping?.cancel() }
                     switch self.parts.ended(press, "") {
                     case .wait: return                                   // the other press decides
                     case .request(let all): self.requested(all, l); return
@@ -332,6 +339,7 @@ import ServiceManagement
     /// What the presses of the key have said that is not a request yet, and whether the last one is over but not read to its end.
     private var parts = SpokenParts(), reading = false
     private func partEnded(_ press: Int, _ text: String, _ l: Language) {
+        if press == pressed { tapped = nil; tapping?.cancel() }
         switch parts.ended(press, text) {
         case .nothing: nothingSaid()
         case .wait: if text.isEmpty, pressed == press { nothingSaid() }
@@ -363,14 +371,35 @@ import ServiceManagement
     /// A question the agent asked, with its answers as buttons. A timer or the brief does not take its place.
     private var isOpenQuestion: Bool { if case .needsHelp(let t, _, let o)? = pill.question { !o.isEmpty || t.contains("?") } else { false } }
     private func cannotHear(_ why: String) { pill.show(.needsHelp(title: words == .en ? "I can’t hear you" : "Je ne vous entends pas", detail: why, options: [])) }
-    private func endListening(_ held: TimeInterval) {
+    private func endListening(_ held: TimeInterval, _ goesOn: Bool) {
+        if swallowed { swallowed = false; return }
+        if goesOn, listening != nil { return listenOn() }
         if held < 0.2 { return cancelListening() }                       // a tap, not a request
         reading = listening != nil
         Task { await speech.finish() }                                  // again, in case the hold had not begun when the key went up
     }
+    /// After a tap: listens without the key until the user has finished, and closes quietly when nothing comes.
+    private func listenOn() {
+        let press = pressed; tapped = TapToTalk(at: ProcessInfo.processInfo.systemUptime)
+        tapping?.cancel(); tapping = Task { [weak self] in
+            while !Task.isCancelled {
+                try? await Task.sleep(for: .milliseconds(80))
+                guard let self, !Task.isCancelled, self.pressed == press, var t = self.tapped else { return }
+                let next = t.next(self.heardNow.0, at: ProcessInfo.processInfo.systemUptime); self.tapped = t
+                switch next {
+                case .wait: continue
+                case .finish: self.tapped = nil; for m in ["release", "release_text"] { self.clock.mark(m) }; self.reading = self.listening != nil; await self.speech.finish(); return
+                case .cancel: self.tapped = nil; self.cancelListening(); return
+                }
+            }
+        }
+    }
+    private var tapped: TapToTalk?, tapping: Task<Void, Never>?, swallowed = false
+    private let soFar = HeardSoFar()
     /// macOS answers the first question about apps slowly, so it is asked while the user is still talking.
     private func warm() { Task.detached { [eyes] in _ = await eyes?.app(named: "no app has this name") } }
     private func cancelListening() {
+        tapped = nil; tapping?.cancel()
         listening?.cancel(); agent.forget(takeBack: true); Task { await speech.cancel() }
         partEnded(pressed, "", settings.values.spokenLanguage); reading = !parts.isEmpty
     }
@@ -514,7 +543,7 @@ import ServiceManagement
     /// Runs off the main thread on purpose, so a busy interface can never delay a stop.
     nonisolated private func escapeTwice() { stop.stop(); Task { @MainActor in self.halt() } }
     private var halts = 0
-    private func halt() { halts += 1; summing?.cancel(); endLesson(); stop.stop(); listening?.cancel(); parts.forget(); reading = false; wasTyping = false; free.drop(); Task { await speech.cancelAll() }; relay.talking = false; pill.stopped(); pill.point(at: nil); if !working { pill.dismiss() } }
+    private func halt() { halts += 1; summing?.cancel(); endLesson(); stop.stop(); listening?.cancel(); tapped = nil; tapping?.cancel(); parts.forget(); reading = false; wasTyping = false; free.drop(); Task { await speech.cancelAll() }; relay.talking = false; pill.stopped(); pill.point(at: nil); if !working { pill.dismiss() } }
 
     private func changed(_ s: GlideState) {
         switch s {

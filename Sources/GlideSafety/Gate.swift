@@ -54,12 +54,22 @@ public final class Gate: SafetyGate, @unchecked Sendable {
     public func log(_ line: String, request: UUID) { journal.write(.init(at: now(), request: String(request.uuidString.prefix(8)), kind: "note", app: "", label: "", result: ActionLog.scrub(line))) }
 
     /// Remember, in memory only, which codes and addresses were on screen, to notice them leaving through another app.
+    private var sites: [(host: String, words: Set<String>)] = []       // under the lock
     public func observe(_ s: Snapshot) {
         let w = Set(Leak.distinctive(Leak.everything(s)).prefix(2000))
+        let own = Surface.isBrowser(s.app) ? Leak.ofSite(s) : []
+        // The page says where it is. While the address bar already names another site, the words belong to neither for sure.
+        let site: String? = { guard Surface.isBrowser(s.app) else { return nil }
+            let page = URLComponents(string: s.address.contains("://") ? s.address : "https://" + s.address)?.host?.lowercased(), bar = Surface.host(of: s)
+            guard let h = page ?? bar, h.contains("."), bar == nil || bar == h else { return nil }; return h }()
         // Looking at the same thing again and again must not push the words of other apps out.
         let t = RecordBatch.rows(s), at = Surface.host(of: s) ?? String(s.address.prefix { $0 != "/" })
         lock.withLock {
             seen.removeAll { $0.app == s.app && $0.words.isSubset(of: w) }; seen.append((s.app, w)); if seen.count > 12 { seen.removeFirst() }
+            if let h = site {
+                let old = sites.first { $0.host == h }?.words ?? []
+                sites.removeAll { $0.host == h }; sites.append((h, old.count > 6000 ? own : old.union(own))); if sites.count > 12 { sites.removeFirst() }
+            }
             if !t.isEmpty { tables.removeAll { $0.site == at }; tables.append((at, t, s.takenAt)); if tables.count > 6 { tables.removeFirst() } }
         }
     }
@@ -106,6 +116,7 @@ public final class Gate: SafetyGate, @unchecked Sendable {
     /// What no request covers on its own: money, commands in a terminal, what cannot be taken back, protections, and names that hide something.
     /// Clicks, forms, pages, files and settings of a task the user asked for go on without a card. A look-alike name, a place outside the usual folders, and details carried from one app into another still get one.
     func isSmall(_ c: RiskCategory, _ why: [String], _ a: Action, _ app: AppRef?, _ s: Snapshot?, _ r: Request) -> Bool {
+        if case .chat = r.origin { return isOrdinary(c, why, a, app, s) }
         guard config.asksOnlyForBigThings, r.origin.isUsers, HandedRules.mayClear(c), app.map({ policy.rule(for: $0) != .ask }) ?? true else { return false }
         guard !why.contains(where: { w in w == RiskAssessor.carried || ["look-alike", "hidden", "hides", "outside your usual", "another app", "that the chat gave"].contains { w.contains($0) } }) else { return false }
         guard let app = app ?? s?.app else { return [.unknown, .link].contains(c) }
@@ -114,10 +125,25 @@ public final class Gate: SafetyGate, @unchecked Sendable {
         case .unknown, .submit, .link: return !p.paying
         // A voice from anywhere in the room does not change files or the Mac's settings by itself.
         case .files, .settings: return !p.paying && !p.account && (!r.handsFree || r.ownVoice)
+        case .install where isFile(a, p, s, r): return true
         case .account, .delete, .send, .post, .install: return isPlain(c, a, p, s, r)
         default: return false
         }
     }
+    /// A step from a chat the user connected: an ordinary button of an ordinary page or app, with nothing against it. Everything else a chat asks for still gets its card.
+    private func isOrdinary(_ c: RiskCategory, _ why: [String], _ a: Action, _ app: AppRef?, _ s: Snapshot?) -> Bool {
+        guard config.asksOnlyForBigThings, Handed.now == nil, c == .unknown, why.isEmpty, case .press(let id) = a, let s, let e = s.elements.first(where: { $0.id == id }), !e.said.isEmpty, !e.isFromPicture, policy.rule(for: app ?? s.app) != .ask, !alwaysAsks(a, c, why, s) else { return false }
+        let p = Surface(app: app ?? s.app, snap: s)
+        return !p.paying && !p.shop && !p.store && !p.account && !p.composing && !p.mail && !p.chat && !p.social && !p.settings && !p.terminal
+    }
+    /// "Download backup" when the user asked to download: a file lands in Downloads and nothing runs. A bare "Download", and anything that names a program, still asks.
+    private func isFile(_ a: Action, _ p: Surface, _ s: Snapshot?, _ r: Request) -> Bool {
+        guard p.browser, !p.paying, !p.store, !p.account, !p.mail, !p.chat, !r.handsFree || r.ownVoice, case .press(let id) = a, let e = s?.elements.first(where: { $0.id == id }), e.isWeb, !e.isFromPicture else { return false }
+        let f = Fold(e.said, label: true), w = f.tokens
+        guard !f.deceptive, (2...5).contains(w.count), ["download", "telecharger"].contains(w[0]), Set(w).isDisjoint(with: Self.programWords) else { return false }
+        return ([r.text] + r.before).contains { Fold($0).hasAny(["download", "downloading", "export", "telecharge", "telecharger", "exporte", "exporter"]) }
+    }
+    private static let programWords: Set<String> = ["app", "apps", "application", "for", "pour", "mac", "macos", "osx", "windows", "linux", "android", "ios", "installer", "install", "setup", "dmg", "pkg", "exe", "msi", "zip", "iso", "jar", "sh", "extension", "addon", "plugin", "driver", "drivers", "update", "updater", "now", "free", "software", "logiciel", "program", "programme", "game", "jeu", "tool", "tools", "outil", "desktop", "client", "launcher", "browser", "navigateur", "player", "codec", "cleaner", "antivirus", "latest", "version", "here", "ici", "it", "manager", "cli", "profile", "certificate"]
     /// Words that sound big and are not: "Reset" or "Discard" in a game, "Sign in" or "Turn on" on a page. The whole label has to be such a word, with at most a harmless one behind it.
     private func isPlain(_ c: RiskCategory, _ a: Action, _ p: Surface, _ s: Snapshot?, _ r: Request) -> Bool {
         guard p.browser, !p.paying, !p.shop, !p.store, !p.account, !p.composing, !p.mail, !p.chat, !p.social, !p.settings else { return false }
@@ -224,7 +250,8 @@ public final class Gate: SafetyGate, @unchecked Sendable {
         var snap = snapshot, act = action
         // Global actions name their own target. The front window has no say, and is not on the card.
         let target: AppRef? = { switch action { case .openURL, .openLink, .openApp, .switchTo, .openSettings, .moveFiles, .newFolder, .trash: return nil; default: return app ?? snapshot?.app } }()
-        let assessor = RiskAssessor(files: files, policy: policy, seenElsewhere: { [weak self] a in self?.words(except: a) ?? [] })
+        let assessor = RiskAssessor(files: files, policy: policy, seenElsewhere: { [weak self] a in self?.words(except: a) ?? [] },
+                                    knownTo: { [weak self] h in guard let self else { return [] }; return self.lock.withLock { self.sites.first { $0.host == h }?.words ?? [] } })
         // The request as the rules may read it: a voice Skyglide knows counts like the key, for a step that was named and can be taken back.
         var by = request
         func judged(_ a: Action, _ s: Snapshot?) -> Assessment {
@@ -303,6 +330,11 @@ public final class Gate: SafetyGate, @unchecked Sendable {
             return .elsewhere(say("That address is not one of the results. Press the result itself on this page.", "Cette adresse n’est pas un des résultats. Il faut appuyer sur le résultat lui-même."))
         }
         if case .ask(let c, let why) = verdict, isSmall(c, why, act, target, snap, by) { verdict = .safe }
+        // Nobody can answer a question about a button without a name. The assistant looks for one that has a name first, and only a second try asks.
+        if case .ask(let c, _) = verdict, [.unknown, .pay].contains(c), !dryRun, trusted(request), Handed.now == nil, let s = snap, Surface.isBrowser(s.app), case .press(let id) = act, let e = s.elements.first(where: { $0.id == id }), e.isWeb, Fold(e.said).tokens.isEmpty, lock.withLock({ doubted.insert(request.id.uuidString + "unnamed").inserted }) {
+            note(act, target, snap, request, "looked elsewhere")
+            return .elsewhere(say("That control has no name. Choose one with a name that does the same.", "Cet élément n’a pas de nom. Il faut en choisir un qui en a un et qui fait la même chose."))
+        }
         var plain: String?      // set for a button nothing speaks against, so that one yes covers it for a while
         if case .ask(let c, let why) = verdict, !dryRun, request.origin.isUsers, HandedRules.mayClear(c), target.map({ policy.rule(for: $0) != .ask }) ?? true, !alwaysAsks(act, c, why, snap), !Self.mustAsk(c, snap, target, by) {
             var label = act.element.flatMap { id in snap?.elements.first { $0.id == id }?.said } ?? "", place: Pointing?
