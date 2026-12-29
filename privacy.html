@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Privacy: what Skyglide sends, and what stays on your Mac</title>
+<meta name="description" content="In plain words: what goes to Claude, what stays on your Mac, and what is never read.">
+<meta name="theme-color" content="#F7F4EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1F1D1A" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="alternate" hreflang="en" href="privacy.html">
+<link rel="alternate" hreflang="fr" href="fr/privacy.html">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top wrap">
+  <a class="brand" href="index.html" aria-label="Skyglide, home"><svg viewBox="0 0 52 34" width="42" height="27" aria-hidden="true"><path class="s-ink" d="M3 23C7 10 12 11 17 21s10 10 15-5"/><circle class="s-clay" cx="42" cy="9" r="5"/></svg><span>Skyglide</span></a>
+  <nav aria-label="Main"><a href="index.html#ask">What to ask</a><a href="index.html#safety">Safety</a><a href="index.html#compare">Compare</a><a href="index.html#setup">Setup</a></nav>
+  <div class="lang" role="group" aria-label="Language"><a href="privacy.html" lang="en" hreflang="en" aria-current="true">English</a><a href="fr/privacy.html" lang="fr" hreflang="fr" >Français</a></div>
+</header>
+<main id="main" class="wrap paper">
+  <h1>What leaves your Mac, and what does not</h1>
+  <p class="lede">Skyglide reads your screen to be useful. This is what it does with it, as of December 2026.</p>
+
+  <div class="ledger">
+    <section><h2>Goes to Claude</h2>
+      <p>Skyglide thinks with Claude, through Claude Code and your own Claude plan or API key. Anthropic’s terms for your account apply there. This is what is sent:</p>
+      <ul>
+        <li>The words of your request, as text, and a few requests before it when they belong together.</li>
+        <li>Text from the window in front and the names of its buttons, for apps you have not blocked.</li>
+        <li>To save time, your words so far and that same text can be sent while you still hold the key, a moment before you let go. If your final words are different, the result is thrown away.</li>
+        <li>A short question about a risky step, to compare it with your words.</li>
+        <li>When words are not enough, such as a shape or a slider: one picture of that window, or of the page only in a browser. During a task only, and only with Screen Recording. Never in private mode, of a blocked app, or with a password field in sight.</li>
+        <li>If you added notes or facts about yourself in Knowledge: the few passages that fit your request, with the names of the notes. Nothing when nothing fits.</li>
+        <li>In a game you asked it to play and listen to, the words the game said, as text.</li>
+        <li>If you start Claude Code in a project: your task, and what Claude Code reads in that folder.</li>
+        <li>When you ask for a page, Claude may search the web for facts that can have changed.</li>
+      </ul></section>
+    <section><h2>Stays on your Mac</h2>
+      <ul>
+        <li>Your voice. Your Mac turns it into text, and the sound is never saved or sent.</li>
+        <li>Pictures that it only reads words from, or uses to react fast in a game. They are never saved.</li>
+        <li>Your notes, if you add any. Skyglide keeps their text in a searchable file. Only your user account can open it, but it is not encrypted. Lines that look like a password or a key are left out, though one can slip through. Remove deletes it all.</li>
+        <li>Passwords and keys you save in sensitive mode, encrypted with the chip of your Mac. Claude only gets their names.</li>
+        <li>Numbers that describe your voice, only if you let it learn your voice. No sound is kept.</li>
+        <li>What you ask it to remember, your timers, settings, the action log and speed numbers, in Library, Application Support, Skyglide. The action log keeps no typed text.</li>
+        <li>A history of your newest 500 requests and answers, in the same folder. Only your user account can read it. Anything that looks like a password, a card number or a key is left out. You can delete the file whenever you like.</li>
+      </ul></section>
+    <section><h2>Is never read</h2>
+      <ul>
+        <li>What is in a password field. In sensitive mode, off by default, Skyglide can fill one in when you ask.</li>
+        <li>Password managers and banking apps, and their known websites.</li>
+        <li>Your Claude login. You sign in on Anthropic’s page, and Skyglide only learns whether it worked. An API key, if you use one, is kept in the Keychain of your Mac.</li>
+      </ul></section>
+    <section><h2>You decide</h2>
+      <ul>
+        <li>In Settings, set any app to allow, ask or block.</li>
+        <li>Take back a permission at any time in System Settings, Privacy and Security.</li>
+        <li>The microphone is open while you hold the talk key, or after you tap it until you finish speaking. Starting by name is off until you switch it on. While it is on, the microphone stays open, macOS shows its orange dot, and what you say without the name is dropped on your Mac.</li>
+        <li>Your calendar and the number of unread messages in Mail are read only after you switch that on.</li>
+        <li>Private mode uses no notes, searches no facts for pages and sends nothing before you let go of the key. Your request and the text of the window still go to Claude. Tested only in simulation.</li>
+      </ul></section>
+    <section><h2>This website</h2>
+      <p>It sets no cookies, has no trackers or analytics, stores nothing in your browser, and loads nothing from another address. What you type into the simulation stays in the page and is gone when you close it. The company that hosts the site may keep ordinary server logs, as every host can.</p></section>
+  </div>
+</main>
+<footer class="wrap foot"><p>Skyglide is an independent app. It uses Claude or an open model, and it is not made or endorsed by Anthropic. Mac and macOS are trademarks of Apple Inc.</p><p><a href="index.html">Back to Skyglide</a></p></footer>
+</body>
+</html>

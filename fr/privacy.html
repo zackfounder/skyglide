@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Confidentialité : ce que Skyglide envoie, et ce qui reste sur votre Mac</title>
+<meta name="description" content="En mots simples : ce qui part vers Claude, ce qui reste sur votre Mac, et ce qui n’est jamais lu.">
+<meta name="theme-color" content="#F7F4EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1F1D1A" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../img/icon-180.png">
+<link rel="alternate" hreflang="en" href="../privacy.html">
+<link rel="alternate" hreflang="fr" href="privacy.html">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="top wrap">
+  <a class="brand" href="index.html" aria-label="Skyglide, accueil"><svg viewBox="0 0 52 34" width="42" height="27" aria-hidden="true"><path class="s-ink" d="M3 23C7 10 12 11 17 21s10 10 15-5"/><circle class="s-clay" cx="42" cy="9" r="5"/></svg><span>Skyglide</span></a>
+  <nav aria-label="Principal"><a href="index.html#ask">Que demander</a><a href="index.html#safety">Sécurité</a><a href="index.html#compare">Comparer</a><a href="index.html#setup">Installation</a></nav>
+  <div class="lang" role="group" aria-label="Langue"><a href="../privacy.html" lang="en" hreflang="en" >English</a><a href="privacy.html" lang="fr" hreflang="fr" aria-current="true">Français</a></div>
+</header>
+<main id="main" class="wrap paper">
+  <h1>Ce qui quitte votre Mac, et ce qui n’en sort pas</h1>
+  <p class="lede">Skyglide lit votre écran pour être utile. Voici ce qu’il en fait, en décembre 2026.</p>
+
+  <div class="ledger">
+    <section><h2>Part vers Claude</h2>
+      <p>Skyglide réfléchit avec Claude, à travers Claude Code et votre propre abonnement Claude ou votre clé API. Les conditions d’Anthropic pour votre compte s’y appliquent. Voici ce qui est envoyé :</p>
+      <ul>
+        <li>Les mots de votre demande, sous forme de texte, et quelques demandes d’avant quand elles vont ensemble.</li>
+        <li>Le texte de la fenêtre active et le nom de ses boutons, pour les apps que vous n’avez pas bloquées.</li>
+        <li>Pour gagner du temps, vos premiers mots et ce même texte peuvent partir pendant que vous tenez encore la touche, un instant avant que vous la lâchiez. Si vos derniers mots sont différents, le résultat est jeté.</li>
+        <li>Une courte question sur une étape risquée, pour la comparer à vos mots.</li>
+        <li>Quand les mots ne suffisent pas, comme pour une forme ou un curseur : une image de cette fenêtre, ou de la page seule dans un navigateur. Pendant une tâche seulement, et avec l’enregistrement de l’écran autorisé. Jamais en mode privé, ni d’une app bloquée, ni avec un champ de mot de passe visible.</li>
+        <li>Si vous avez ajouté des notes ou des informations sur vous dans Connaissances : les quelques passages utiles à votre demande, avec le nom des notes. Rien quand rien ne convient.</li>
+        <li>Dans un jeu que vous lui demandez de jouer et d’écouter, les mots dits par le jeu, sous forme de texte.</li>
+        <li>Si vous lancez Claude Code dans un projet : votre tâche, et ce que Claude Code lit dans ce dossier.</li>
+        <li>Quand vous demandez une page, Claude peut chercher sur le web des faits qui ont pu changer.</li>
+      </ul></section>
+    <section><h2>Reste sur votre Mac</h2>
+      <ul>
+        <li>Votre voix. Votre Mac la transforme en texte, et le son n’est jamais enregistré ni envoyé.</li>
+        <li>Les images dont il ne lit que les mots, ou qui servent à réagir vite dans un jeu. Elles ne sont jamais enregistrées.</li>
+        <li>Vos notes, si vous en ajoutez. Skyglide garde leur texte dans un fichier où chercher. Seul votre compte utilisateur peut l’ouvrir, mais il n’est pas chiffré. Les lignes qui ressemblent à un mot de passe ou à une clé sont laissées de côté, mais une peut passer. Retirer efface tout.</li>
+        <li>Les mots de passe et clés enregistrés en mode sensible, chiffrés avec la puce de votre Mac. Claude n’en reçoit que les noms.</li>
+        <li>Des nombres qui décrivent votre voix, seulement si vous la lui faites apprendre. Aucun son n’est gardé.</li>
+        <li>Ce que vous lui demandez de retenir, vos minuteurs, les réglages, le journal des actions et les mesures de vitesse, dans Bibliothèque, Application Support, Skyglide. Le journal des actions ne garde aucun texte tapé.</li>
+        <li>Un historique de vos 500 dernières demandes et réponses, dans le même dossier. Seul votre compte utilisateur peut le lire. Ce qui ressemble à un mot de passe, un numéro de carte ou une clé n’y est pas gardé. Vous pouvez supprimer ce fichier quand vous voulez.</li>
+      </ul></section>
+    <section><h2>N’est jamais lu</h2>
+      <ul>
+        <li>Le contenu d’un champ de mot de passe. En mode sensible, éteint par défaut, Skyglide peut en remplir un si vous le demandez.</li>
+        <li>Les gestionnaires de mots de passe et les apps bancaires, ainsi que leurs sites connus.</li>
+        <li>Votre connexion à Claude. Vous vous connectez sur la page d’Anthropic, et Skyglide apprend seulement si cela a marché. Une clé API, si vous en utilisez une, est gardée dans le trousseau de votre Mac.</li>
+      </ul></section>
+    <section><h2>Vous décidez</h2>
+      <ul>
+        <li>Dans les réglages, autorisez, limitez ou bloquez chaque app.</li>
+        <li>Retirez une autorisation à tout moment dans Réglages Système, Confidentialité et sécurité.</li>
+        <li>Le micro est ouvert pendant que vous tenez la touche, ou après un appui court jusqu’à la fin de votre phrase. Le démarrage par son nom est éteint tant que vous ne l’activez pas. Quand il est allumé, le micro reste ouvert, macOS affiche son point orange, et ce que vous dites sans le nom est jeté sur votre Mac.</li>
+        <li>Votre calendrier et le nombre de messages non lus dans Mail ne sont lus qu’une fois l’option activée.</li>
+        <li>Le mode privé n’utilise pas vos notes, ne cherche pas de faits pour les pages et n’envoie rien avant que vous lâchiez la touche. Votre demande et le texte de la fenêtre partent toujours vers Claude. Testé seulement en simulation.</li>
+      </ul></section>
+    <section><h2>Ce site</h2>
+      <p>Il ne dépose aucun cookie, n’a ni traceur ni mesure d’audience, n’enregistre rien dans votre navigateur et ne charge rien depuis une autre adresse. Ce que vous écrivez dans la simulation reste dans la page et disparaît quand vous la fermez. L’hébergeur du site peut garder des journaux de serveur ordinaires, comme tout hébergeur.</p></section>
+  </div>
+</main>
+<footer class="wrap foot"><p>Skyglide est une app indépendante. Elle utilise Claude ou un modèle ouvert, et n’est ni faite ni approuvée par Anthropic. Mac et macOS sont des marques d’Apple Inc.</p><p><a href="index.html">Retour à Skyglide</a></p></footer>
+</body>
+</html>
