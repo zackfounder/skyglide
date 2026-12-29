@@ -58,6 +58,7 @@ Task {
     agent.reflex = ReflexRunner(eyes: eyes, hands: own, gate: gate, stop: stop, mayPicture: { box.gate?.mayPicture($0) == true })
     agent.onTrace = { print("    \(out.ms()) ms  | \($0)") }
     let pages = PageFile(out); agent.pages = pages
+    agent.deep = { ClaudeProvider.strong(effort: "medium") }
     try await agent.start(); await judge.warm()
     for var r in args.dropFirst() {
         print("> \(r)")
@@ -71,6 +72,8 @@ Task {
         }
         out.start()
         let req = r.hasPrefix("fr:") ? Request(text: String(r.dropFirst(3)), origin: .voice, language: .fr) : Request(text: r, origin: .voice, language: .en)
+        // GLIDE_BRAIN=quick|balanced|best: as from the window for big tasks.
+        if let b = ProcessInfo.processInfo.environment["GLIDE_BRAIN"].flatMap(BigTask.Brain.init(rawValue:)) { BigTask.shelf.put(BigTask(brain: b), for: req.id) }
         if r == "undo" { await agent.undo() } else { print("  \(await agent.handle(req))") }
         print("  total \(out.ms()) ms, estimate €\(gate.ledger.costEUR(of: req.id))")
     }

@@ -32,6 +32,7 @@ public final class GlideAgent: Agent, @unchecked Sendable {
     /// False in sensitive mode. Private mode writes nothing down either.
     public var keepsProgress: @Sendable () -> Bool = { true }
     let writer: PageWriter, designer: DesignWriter
+    private var deepMaker: (@Sendable () -> ModelProvider)?, deepOn: ModelProvider?      // under the lock
     /// Long tasks keep a written plan outside the conversation. Set once, before start.
     public var longTasks = true
     public static func isLong(_ request: String) -> Bool { Course.isLong(request) }
@@ -92,6 +93,7 @@ public final class GlideAgent: Agent, @unchecked Sendable {
             self.lock.withLock { self.current?.cancel(); if !self.chatIsStopping { self.userStoppedAt = Date() } }
             Task { await self.clearMarks(); await self.putAway() }
             self.forget()
+            let d = self.lock.withLock { self.deepOn }; Task { await d?.interrupt() }
             Task { await self.fast.interrupt() }; Task { await self.strong.interrupt() }; Task { await self.seer?.interrupt() }; Task { await self.writer.interrupt() }; Task { await self.designer.interrupt() }; Task { await self.solver.interrupt() }
         }
     }
@@ -331,7 +333,7 @@ public final class GlideAgent: Agent, @unchecked Sendable {
         var request = said, fresh = false
         if isWorking, !said.origin.isChat, Handed.now == nil, case .replace(let t) = Steering.read(said.text) { request = Request(id: said.id, text: t, origin: said.origin, language: said.language, at: said.at); request.handsFree = said.handsFree; fresh = true }
         // "In the background, …": the task gets an app of its own, and the user keeps the screen and the mouse.
-        let behind = Backstage.read(request.text)
+        let behind = Backstage.read(request.text) ?? (BigTask.shelf.of(request.id)?.behind == true ? request.text : nil)
         if let words = behind { let r = request; request = Request(id: r.id, text: words, origin: r.origin, language: r.language, at: r.at); request.before = r.before; request.borrowed = r.borrowed; request.handsFree = r.handsFree; request.ownVoice = r.ownVoice }
         let chat = request.origin.isChat
         let job = Job(request)
@@ -351,6 +353,7 @@ public final class GlideAgent: Agent, @unchecked Sendable {
         if let blocked { if let g = started { waste(g) }; return blocked }
         job.guess = started
         if let old {   // redirect: the old task can no longer act, so there is no need to wait for it for long
+            await lock.withLock { deepOn }?.interrupt()
             async let a: Void = fast.interrupt(); async let b: Void = strong.interrupt(); async let c: Void = writer.interrupt(); async let d: Void? = seer?.interrupt(); async let e: Void = solver.interrupt(); async let f: Void = designer.interrupt(); _ = await (a, b, c, d, e, f)
             let until = nowMs() + 1000
             while !old.finished, nowMs() < until { try? await Task.sleep(nanoseconds: 5_000_000) }
@@ -363,7 +366,7 @@ public final class GlideAgent: Agent, @unchecked Sendable {
         job.from = past?.id; if past?.isUnkept == true { lock.withLock { job.isUnkept = true } }      // what grows out of private work is private too
         await clearMarks(); await putAway()      // what the task before pointed out
         stop.reset()
-        if behind != nil { Backstage.shared.begin(job.id, in: await eyes.frontApp()) }
+        if behind != nil || past?.question != nil && BigTask.shelf.from(past?.wants ?? [])?.behind == true { Backstage.shared.begin(job.id, in: await eyes.frontApp()) }
         defer { Backstage.shared.end(job.id) }
         let began = nowMs()
         var out = await work(job, past, redirected: old != nil && !fresh)
@@ -372,6 +375,7 @@ public final class GlideAgent: Agent, @unchecked Sendable {
         if let g = job.guess { job.guess = nil; waste(g) }
         if job.plan != nil { job.plan = nil; drop(strong) }
         await hands.giveBack(); (eyes as? SeeingEyes)?.forget()
+        if let d = lock.withLock({ () -> ModelProvider? in guard current === job || current == nil else { return nil }; let d = deepOn; deepOn = nil; return d }) { await d.stop() }      // it takes memory, and few tasks need it
         for m in [seer ?? fast, fast, strong] { await m.forgetPictures() }
         job.finish()
         onFinish?(request, out, nowMs() - began)
@@ -490,7 +494,8 @@ public final class GlideAgent: Agent, @unchecked Sendable {
     private func compose(_ job: Job, _ past: Past?, redirected: Bool) -> Bool {
         // The user's own words, oldest first, stay apart from everything read on screen.
         let text = job.request.text.trimmingCharacters(in: .whitespacesAndNewlines)
-        job.asks = Prompts.ask(text); job.wants = [text]
+        let big = BigTask.shelf.of(job.request.id); if let big { BigTask.shelf.said(text, big) }
+        job.asks = Prompts.ask(text) + (big != nil && BigTask.hasSteps(text) ? Prompts.ownSteps : ""); job.wants = [text]
         let more = FollowUp.continuesWith(text), goesOn = more || FollowUp.isContinue(text) || past?.shown == true && FollowUp.isNext(text)
         let repeats = Complexity.repeats(([text] + (past?.wants ?? [])).joined(separator: "\n"))
         job.complex = Complexity.isComplex(text)
@@ -506,6 +511,7 @@ public final class GlideAgent: Agent, @unchecked Sendable {
             job.borrowed = p.borrowed
             // Answers, "try again" and corrections belong to one task: its first words say what it is about, and any "don't" in between still counts.
             let own = goesOn || Steering.leansBack(text) || p.question != nil && Steering.read(text) != .new, kept = Array(p.wants.suffix(own ? 40 : 3))
+            if own, big == nil, let b = BigTask.shelf.from(p.wants) { BigTask.shelf.put(b, for: job.request.id) }      // an answer goes on with the model that was picked
             let before = p.wants.isEmpty ? p.asks : (redirected || p.question != nil ? p.wants.suffix(40) : kept[...]).map(Prompts.ask).joined(separator: "\n")
             job.earlier = "\(p.ending)\n" + p.lines.joined(separator: "\n")
             if redirected {
@@ -529,6 +535,7 @@ public final class GlideAgent: Agent, @unchecked Sendable {
         }
         if job.showing == .only { job.complex = false }      // pointing is quick work, and the head start would open apps
         job.asks += job.hint
+        if big != nil, job.showing != .only { job.complex = true }
         // Round after round of the same simple steps: the quick model is right for it, and Opus still takes over when it gets stuck.
         if repeats { job.complex = false; job.asks += "\nThis goes on for many rounds. Do each one yourself, never defer, and say done only when it is really over or the number of rounds asked for is reached." }
         plan(job, past, goesOn: goesOn, redirected: redirected, repeats: repeats)
@@ -540,7 +547,7 @@ public final class GlideAgent: Agent, @unchecked Sendable {
         if past?.isUnkept == true { offRecord(job) }      // its words and steps may be in this one
         guard longTasks, !repeats, job.showing == .no else { return }
         let said = job.wants.joined(separator: "\n")
-        if let c = past?.course, goesOn || redirected || past?.question != nil { job.course = c.resumed(said, changed: !goesOn) } else if Course.isLong(job.request.text) { job.course = Course(said, plan: false) }
+        if let c = past?.course, goesOn || redirected || past?.question != nil { job.course = c.resumed(said, changed: !goesOn) } else if BigTask.shelf.of(job.request.id) != nil { job.course = Course(said) } else if Course.isLong(job.request.text) { job.course = Course(said, plan: false) }
         if job.course != nil { job.complex = true }; if papers != nil { job.course?.reads = true }
     }
     /// The short list says enough until it has to leave steps out. After that, and with a plan, the whole record with its values takes its place.
@@ -548,7 +555,7 @@ public final class GlideAgent: Agent, @unchecked Sendable {
         guard let c = job.course, c.wantsPlan || !c.steps.isEmpty || job.lines.count > 30 else { return Prompts.results(job.lines) }
         return c.record(job.lines) + c.board()
     }
-    private func steer(_ job: Job, first: Bool = false) -> String { job.course?.steer(first: first, withRules: !job.strongOK) ?? "" }
+    private func steer(_ job: Job, first: Bool = false) -> String { job.course?.steer(first: first, withRules: !job.strongOK || BigTask.shelf.of(job.request.id)?.brain == .quick) ?? "" }
     private func opening(_ job: Job, _ facts: String) -> String { done(job) + Prompts.opening(screen: screen(job), facts: facts, earlier: job.earlier) + knowHow(job) + "\n" + words(job) + steer(job, first: true) }
     private func words(_ job: Job) -> String { Prompts.now() + job.asks + Prompts.dates(job.wants.joined(separator: "\n")) + Prompts.answerIn(job.request.text, job.l) + hint(job) }
     private func hint(_ job: Job) -> String { guard let secrets, !job.handed, !job.steeredByButton else { return "" }; job.hinted.insert(job.request.id); return secrets.hint(for: job.request) }
@@ -659,16 +666,35 @@ public final class GlideAgent: Agent, @unchecked Sendable {
     }
     private static func key(_ m: ModelProvider) -> String { "\(ObjectIdentifier(m).hashValue)#\(m.session)" }
 
+    /// Makes the model for the hardest tasks. It runs only while a task that asked for it does.
+    public var deep: (@Sendable () -> ModelProvider)? { get { lock.withLock { deepMaker } } set { lock.withLock { deepMaker = newValue } } }
+    private static func noDeep(_ job: Job) -> String { job.say("Opus does not answer. Going on with Sonnet", "Opus ne répond pas. Je continue avec Sonnet") }
+    /// The model the user picked for this task. Nil when Skyglide picks.
+    private func chosen(_ job: Job) async -> ModelProvider? {
+        switch BigTask.shelf.of(job.request.id)?.brain ?? .auto {
+        case .auto: return nil
+        case .quick: return fast
+        case .balanced: return strong
+        case .best:
+            if let d = lock.withLock({ deepOn }) { return d }
+            guard let d = deep?() else { return strong }
+            await show(job, .thinking(job.say("Starting Opus", "Je lance Opus")))
+            do { try await d.start(instructions: Prompts.strong + (longTasks ? Course.rules : "")) } catch { await d.stop(); await show(job, .thinking(Self.noDeep(job))); return strong }
+            guard live(job) else { await d.stop(); return strong }
+            lock.withLock { deepOn = d }; return d
+        }
+    }
     func loop(_ job: Job, facts: String, again more: Bool = false, head: String = "") async -> AgentOutcome {
         if !facts.isEmpty { job.facts = facts }
         var circles = Circles()
         func rhythm() -> Bool { Complexity.hasRhythm(job.wants.isEmpty ? job.request.text : job.wants.joined(separator: "\n")) }
-        var model = job.complex ? strong : fast
+        let mine = await chosen(job), deepest = mine != nil && mine !== strong && mine !== fast      // nil: Skyglide picks
+        var model = mine ?? (job.complex ? strong : fast)
         // The first step of a plain request needs no long thought. Every later turn, and the check at the end, thinks as before.
         var quick = job.showing != .only && !Ahead.needsThought(job.request.text)
-        var prompt = more ? again(job) : head.isEmpty ? opening(job, facts) : ScreenText.neutral(head, limit: 2_500) + "\n" + again(job), checkedAt = more ? Self.maxActs : -1, checks = 0, modelErrors = 0, leading = job.complex, lastLook = "", nudge = "", nudged = ""
+        var prompt = more ? again(job) : head.isEmpty ? opening(job, facts) : ScreenText.neutral(head, limit: 2_500) + "\n" + again(job), checkedAt = more ? Self.maxActs : -1, checks = 0, modelErrors = 0, leading = job.complex && (mine == nil || mine === strong), passed = 0, lastLook = "", nudge = "", nudged = ""
         /// Opus takes over after a strike or a failed check. Simple requests that go well never wait for it.
-        func escalate() { if job.strongOK { model = strong } }
+        func escalate() { if job.strongOK, !deepest { model = strong } }
 
         for _ in 0..<Self.maxTurns {
             note(job)
@@ -685,7 +711,7 @@ public final class GlideAgent: Agent, @unchecked Sendable {
             let recovering = job.recover
             if job.recover { job.recover = false; leading = false; escalate(); prompt = Prompts.recover(job.tried) + (job.course?.lastGood() ?? "") + prompt }
             if !nudge.isEmpty { prompt = nudge + prompt; nudge = "" }
-            let blind = job.blind?.app, sight = await picture(job), by = sight == nil || recovering ? model : seer ?? model
+            let blind = job.blind?.app, sight = await picture(job), by = sight == nil || recovering || deepest && model === mine ? model : seer ?? model
             guard live(job) else { return await finish(job, .stopped) }
             if let sight { leading = false; prompt += Places.prompt(sight) } else if job.blind?.app != blind { prompt += unseen(job) }
             let actsBefore = job.acts, wasCheck = checkedAt == job.acts, seen = job.snapshot.map { Lines.of($0).joined(separator: "\n") } ?? "", bare = job.snapshot.map(Self.mark) ?? "", tapped = job.tapped
@@ -817,7 +843,8 @@ public final class GlideAgent: Agent, @unchecked Sendable {
                 if job.acts != actsBefore || job.snapshot == nil { _ = await look(job, job.pendingApp) }
                 prompt = what + "\n" + again(job)
             case .deferred:
-                guard model === fast, job.strongOK else {
+                passed += 1      // the quick one was picked by the user, so it is asked to do it itself first
+                guard model === fast, job.strongOK, mine == nil || passed > 1 else {
                     if let e = fail(job, "no progress", job.say("No step came back.", "Aucune étape n'est revenue.")) { return await finish(job, e) }
                     prompt = again(job) + "\nDo it yourself, step by step. Do not defer."; continue
                 }
@@ -829,6 +856,8 @@ public final class GlideAgent: Agent, @unchecked Sendable {
                     guard case .failed(let why) = bad else { return await finish(job, bad) }
                     prompt = "Could not look there: \(ScreenText.neutral(why, limit: 300))\n" + again(job)
                 } else { prompt = again(job) }
+            case .model where deepest && model === mine && job.strongOK:      // the one that was picked does not answer
+                await show(job, .thinking(Self.noDeep(job))); model = strong; _ = await look(job, ""); prompt = again(job)
             case .model(let why) where model === strong && job.strongOK && ClaudeAccess.shared.trouble(why) == nil && job.course?.survives() == true:
                 _ = await look(job, ""); prompt = again(job)      // a new session, and everything it needs is in this prompt
             case .model(let why):

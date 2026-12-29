@@ -141,7 +141,9 @@ enum Prompts {
         return p
     }
     /// The user's own words, never mixed into screen text.
-    static func ask(_ r: String) -> String { "<request>" + ScreenText.neutral(r, limit: 6_000) + "</request>" }
+    /// The user wrote the steps down.
+    static let ownSteps = "\nThe user numbered the steps. Do every one, in that order. Leave none out and join none together. See on the screen that a step worked before the next one. If one cannot be done, say which, and go on with those that do not need it."
+    static func ask(_ r: String) -> String { "<request>" + ScreenText.neutral(r, limit: 24_000) + "</request>" }
     /// Goes in front of the request in every turn. The instructions stay the same for the whole session, so they cannot hold it.
     static func now(_ d: Date = Date(), _ z: TimeZone = .current) -> String {
         let f = DateFormatter(); f.locale = Locale(identifier: "en_US_POSIX"); f.timeZone = z; f.dateFormat = "EEEE d MMMM yyyy, HH:mm"

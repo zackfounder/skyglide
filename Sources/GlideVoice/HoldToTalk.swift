@@ -55,24 +55,41 @@ struct DoubleEscape {
 /// Everything decided from keyboard events, with no system calls so it can be tested.
 /// It keeps only: is the hold key down, since when, was it used as a shortcut, and when Escape was last pressed.
 struct KeyMachine {
-    enum Output: Equatable { case press, release(TimeInterval), interrupted, doubleEscape }
+    enum Output: Equatable { case press, release(TimeInterval), interrupted, doubleEscape, doubleTap }
+    /// A tap this short, and the next one this soon after it.
+    static let tap = 0.3, gap = 0.35
     static let escape: Int64 = 0x35
 
     var key: HoldKey
     private(set) var heldSince: TimeInterval?
     private var interrupted = false
     private var escapes = DoubleEscape()
+    private var tapped = -Double.infinity, other: TimeInterval?, otherTapped = -Double.infinity      // `other`: an Option key that is not the talk key
     init(key: HoldKey) { self.key = key }
 
     mutating func flagsChanged(keyCode: Int64, flags: UInt64, at now: TimeInterval) -> Output? {
-        guard keyCode == key.keyCode else { return nil }
+        guard keyCode == key.keyCode else { return option(keyCode, flags, now) }
         let down = flags & key.deviceMask != 0
-        if down, heldSince == nil { heldSince = now; interrupted = false; return .press }
+        if down, heldSince == nil {
+            let second = now - tapped <= Self.gap; tapped = -.infinity
+            heldSince = now; interrupted = second; return second ? .doubleTap : .press      // the second tap is no talk, and neither is its release
+        }
         if !down { return release(at: now) }
+        return nil
+    }
+    /// Two taps on either Option key do the same as on the talk key.
+    private mutating func option(_ code: Int64, _ flags: UInt64, _ now: TimeInterval) -> Output? {
+        guard let k = [HoldKey.leftOption, .rightOption].first(where: { $0.keyCode == code }) else { return nil }
+        if flags & k.deviceMask != 0 {
+            guard now - otherTapped <= Self.gap else { other = now; return nil }
+            otherTapped = -.infinity; other = nil; return .doubleTap
+        }
+        if let since = other { otherTapped = now - since <= Self.tap ? now : -.infinity; other = nil }
         return nil
     }
     mutating func keyDown(isEscape: Bool, isRepeat: Bool, at now: TimeInterval) -> [Output] {
         guard !isRepeat else { return [] }
+        tapped = -.infinity; otherTapped = -.infinity; other = nil
         var out: [Output] = []
         if heldSince != nil, !interrupted { interrupted = true; out.append(.interrupted) }
         if isEscape, escapes.press(at: now) { out.append(.doubleEscape) }
@@ -83,6 +100,7 @@ struct KeyMachine {
         guard let since = heldSince else { return nil }
         heldSince = nil
         defer { interrupted = false }
+        tapped = !interrupted && now - since <= Self.tap ? now : -.infinity
         return interrupted ? nil : .release(now - since)
     }
 }
@@ -120,13 +138,15 @@ public final class HoldToTalk: @unchecked Sendable {
         public var onInterrupted: @Sendable () -> Void
         /// Escape twice within 0.6 s. Wire to `StopSignal.stop()`.
         public var onDoubleEscape: @Sendable () -> Void
+        /// Two short taps on Option, or on the talk key. The first one has already begun to listen. No `onPress` and no `onRelease` for the second.
+        public var onDoubleTap: @Sendable () -> Void
         /// The user physically moved the mouse. Only fires while `watchesMouse` is true.
         public var onMouseMoved: @Sendable () -> Void
         public init(onPress: @escaping @Sendable () -> Void, onRelease: @escaping @Sendable (TimeInterval) -> Void,
-                    onInterrupted: @escaping @Sendable () -> Void = {}, onDoubleEscape: @escaping @Sendable () -> Void = {},
+                    onInterrupted: @escaping @Sendable () -> Void = {}, onDoubleEscape: @escaping @Sendable () -> Void = {}, onDoubleTap: @escaping @Sendable () -> Void = {},
                     onMouseMoved: @escaping @Sendable () -> Void = {}) {
             self.onPress = onPress; self.onRelease = onRelease; self.onInterrupted = onInterrupted
-            self.onDoubleEscape = onDoubleEscape; self.onMouseMoved = onMouseMoved
+            self.onDoubleEscape = onDoubleEscape; self.onDoubleTap = onDoubleTap; self.onMouseMoved = onMouseMoved
         }
     }
 
@@ -248,6 +268,7 @@ public final class HoldToTalk: @unchecked Sendable {
         case .release(let held): queue.async { c.onRelease(held) }; setWatchdog(false)
         case .interrupted: queue.async(execute: c.onInterrupted)
         case .doubleEscape: queue.async(execute: c.onDoubleEscape)
+        case .doubleTap: queue.async(execute: c.onDoubleTap); setWatchdog(true)
         }
     }
 

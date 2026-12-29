@@ -289,10 +289,10 @@ import XCTest
     }
     func testMenu() {
         let s = GlideSettings(), m = MenuBarItem(settings: s); s.values.language = .fr; m.needsAnswer = true; m.isWorking = true; m.rebuild()
-        XCTAssertEqual(m.menu.items.filter { !$0.isSeparatorItem && !$0.title.hasPrefix("Skyglide ") }.map(\.title), ["Répondre à Skyglide", "Écrire une demande", "Arrêter", "Annuler la dernière action", "Mode privé", "Écouter «\u{202F}Hey Skyglide\u{202F}»", "Réglages", "Vérifier les autorisations", "Quitter Skyglide"])
-        m.menu.performActionForItem(at: 5); XCTAssertTrue(s.values.privateMode)
-        XCTAssertFalse(s.values.listensForName, "off until the user turns it on"); m.menu.performActionForItem(at: 6); XCTAssertTrue(s.values.listensForName)
-        m.rebuild(); XCTAssertEqual(m.menu.items[6].state, .on)
+        XCTAssertEqual(m.menu.items.filter { !$0.isSeparatorItem && !$0.title.hasPrefix("Skyglide ") }.map(\.title), ["Répondre à Skyglide", "Écrire une demande", "Écrire une grande tâche", "Arrêter", "Annuler la dernière action", "Mode privé", "Écouter «\u{202F}Hey Skyglide\u{202F}»", "Réglages", "Vérifier les autorisations", "Quitter Skyglide"])
+        m.menu.performActionForItem(at: 6); XCTAssertTrue(s.values.privateMode)
+        XCTAssertFalse(s.values.listensForName, "off until the user turns it on"); m.menu.performActionForItem(at: 7); XCTAssertTrue(s.values.listensForName)
+        m.rebuild(); XCTAssertEqual(m.menu.items[7].state, .on)
     }
     func testIcons() {
         XCTAssertNotEqual(GlideIcon.menuBar(hearing: true).tiffRepresentation, GlideIcon.menuBar().tiffRepresentation); XCTAssertTrue(GlideIcon.menuBar(hearing: true).isTemplate)

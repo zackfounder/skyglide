@@ -86,6 +86,7 @@ import ServiceManagement
         let own = AXHands(eyes: eyes, stop: stop), hands = safe.hands(PictureHands(own, eyes: sight, stop: stop)), seen = safe.seen
         agent = GlideAgent(eyes: seen, hands: TimedHands(hands, clock: clock), gate: gate, presenter: relay, lane: TimedLane(lane: lane, clock: clock), context: KnowledgeContext(others: JoinedContext(memory: memory, other: ContextOSSource.ifPresent()), knowledge: knowing.knowledge),
                            stop: stop, fast: fast, strong: strong, routines: routines, seer: sharp)
+        agent.deep = { ClaudeProvider.strong(effort: "medium") }
         agentBox.agent = agent; agent.secrets = safe.keeper
         let reflex = ReflexRunner(eyes: eyes, hands: own, gate: gate, stop: stop, mayPicture: { [hidden] in !hidden.on && box.gate?.mayPicture($0) == true })
         reflex.ear = Ear(reader: SoundWords.reader, isBusy: { AudioUse.othersRecord }); agent.reflex = reflex
@@ -150,6 +151,7 @@ import ServiceManagement
             },
             onInterrupted: { [weak self] in Task { @MainActor in self?.cancelListening() } },
             onDoubleEscape: { [weak self] in clock.stopping(); self?.escapeTwice() },
+            onDoubleTap: { [weak self] in Task { @MainActor in guard let self else { return }; if self.listening != nil { self.cancelListening() }; self.writeBigTask() } },
             onMouseMoved: {}))     // the hands watch the pointer themselves, at the moment they use it
         free = HandsFree(.init(
             isAsking: { [weak self] in self?.menu.needsAnswer ?? false }, isTyping: { [weak self] in self?.pill.typing ?? false },
@@ -231,6 +233,8 @@ import ServiceManagement
         pill.onSubmit = { [weak self] in guard let self else { return }; self.submit($0, .typed, on: self.coders.question(under: self.pill.answering)) }
         pill.onApprovalChange = { [weak self] in self?.menu.needsAnswer = $0; self?.clock.asking($0) }
         menu.onType = { [weak self] in self?.type() }
+        menu.onBig = { [weak self] in self?.writeBigTask() }
+        big.desk.onStart = { [weak self] in self?.submit($0, .typed, big: $1) }
         menu.onAnswer = { [weak self] in self?.pill.takeKeyboard() }
         menu.onPage = { [weak self] in self?.page.show() }
         menu.pages = { [weak self] in guard let self else { return [] }; return self.shelf.titles.map { .init(id: $0.id, title: $0.text, day: PageDay.said($0.at, self.words)) } }
@@ -405,12 +409,13 @@ import ServiceManagement
     }
 
     // MARK: Requests
-    private func submit(_ text: String, _ origin: Origin, language: Language? = nil, handsFree: Bool = false, ownVoice: Bool = false, offered: Bool = false, on id: String? = nil, named: Bool = false) {
+    private func submit(_ text: String, _ origin: Origin, language: Language? = nil, handsFree: Bool = false, ownVoice: Bool = false, offered: Bool = false, on id: String? = nil, named: Bool = false, big: BigTask? = nil) {
         // "Run Tidy": one that is only written down is asked for in its own words, so what Skyglide answers by itself has it first.
-        if !offered, id == nil, origin == .voice || origin == .typed, !isOpenQuestion, let r = routineWords?.words(for: text) { return submit(r.request, .routine(r.name), language: language, handsFree: handsFree, ownVoice: ownVoice) }
+        if big == nil, !offered, id == nil, origin == .voice || origin == .typed, !isOpenQuestion, let r = routineWords?.words(for: text) { return submit(r.request, .routine(r.name), language: language, handsFree: handsFree, ownVoice: ownVoice) }
         summing?.cancel(); spoken.hush(); tongue = language ?? words
         if origin == .voice { free.invite() }
         var r = Request(text: text, origin: origin, language: language ?? words); r.handsFree = handsFree; r.ownVoice = ownVoice
+        if let big { BigTask.shelf.put(big, for: r.id) }
         submitted += 1
         // "Type ana, tab, sunflower": only the page in front tells whether that is a password, so it is looked at first. A newer request or a stop meanwhile wins.
         guard !offered, safe.keeper.needsLook(r) else { return take(r, offered: offered, on: id, named: named) }
@@ -529,6 +534,8 @@ import ServiceManagement
     /// The lesson and its card go, because the user does something else now.
     private func leaveLesson() { guard lesson != nil else { return }; endLesson(); pill.dismiss() }
     private func type() { leaveLesson(); pill.startTyping() }
+    private lazy var big = BigTaskWindow(settings: settings)
+    private func writeBigTask() { leaveLesson(); big.desk.canChoose = LocalModels.shared.model == nil; big.show() }
     private func endLesson() { guard let l = lesson else { return }; lesson = nil; l.cancel(); if !voice.isEnrolled { settings.values.onlyMyVoice = false } }
     private func lessonSaid(_ e: VoiceLesson.Event, _ l: Language) {
         guard lesson != nil else { return }

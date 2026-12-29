@@ -36,7 +36,7 @@ import SwiftUI
 
 /// The menu bar item. All callbacks are plain closures.
 @MainActor public final class MenuBarItem: NSObject, NSMenuDelegate {
-    public var onType: () -> Void = {}, onAnswer: () -> Void = {}, onPage: () -> Void = {}, onUndo: () -> Void = {}, onStop: () -> Void = {}
+    public var onType: () -> Void = {}, onBig: () -> Void = {}, onAnswer: () -> Void = {}, onPage: () -> Void = {}, onUndo: () -> Void = {}, onStop: () -> Void = {}
     public var onSettings: () -> Void = {}, onSetup: () -> Void = {}, onQuit: () -> Void = { NSApp.terminate(nil) }
     /// Filled ring while Skyglide works.
     public var isWorking = false { didSet { if isWorking != oldValue { draw() } } }
@@ -83,7 +83,7 @@ import SwiftUI
             let i = NSMenuItem(), v = NSHostingView(rootView: TimerView(board: b)); v.setFrameSize(v.fittingSize); i.view = v; menu.addItem(i); menu.addItem(.separator())
         }
         if needsAnswer { add(.menuAnswer, onAnswer) }
-        add(.menuType, onType)
+        add(.menuType, onType); add(.menuBig, onBig)
         if isWorking { add(.menuStop, onStop) }
         if hasPage { add(.menuPage, onPage) }
         let kept = pages()

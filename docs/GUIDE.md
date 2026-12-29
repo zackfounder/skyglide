@@ -30,6 +30,7 @@ In our test of 32 small tasks on 26 December 2026, one task cost $0.0071 on aver
 |---|---|
 | Talk | Tap the right Option key and speak. Or hold it while you speak |
 | Type | Press Control, Option and Space |
+| Write a big task | Tap Option twice. In the window you write everything it should know, pick the model (Automatic, Haiku, Sonnet or Opus) and start with Command and Return. Numbered steps are done one by one, in your order |
 | Talk without the key | Switch on "Listen for Hey Skyglide" in the menu, then say "Hey Skyglide" and the request |
 | Stop everything | Press Escape twice |
 | Keep working while Skyglide does a task | Start or end with "in the background". It leaves your screen and mouse alone. Steps that need the real mouse, such as dragging or drawing, cannot be done that way, and in an app you are typing in it waits for a pause |

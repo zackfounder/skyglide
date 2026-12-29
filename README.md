@@ -42,6 +42,8 @@ git clone https://github.com/zackfounder/skyglide && cd skyglide && ./install.sh
 | "Play 2048" | Its own solver plays |
 | "Do what Claude just said" | Does the manual steps from your Claude chat |
 
+**For a big task, tap Option twice.** A window opens where you write a full prompt, number the steps so they are done one by one, and pick the model: Automatic, Haiku, Sonnet or Opus.
+
 Press Escape twice to stop everything.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/states-dark.png"><img src="docs/img/states-light.png" width="640" alt="Skyglide listening, thinking, working, asking, done and asking for help"></picture>

@@ -7,7 +7,7 @@ enum Copy: CaseIterable {
     case listening, thinking, acting, approval, done, help, typing, listeningEmpty, gettingReady, oneMoment, stop, stopAgain, undo, close, typeHere, typeSend, scrollHint
     // Menu
     case sheetFull, editUndo, editRedo, editCut, editCopy, editPaste, editAll
-    case menuPage, menuType, menuAnswer, menuUndo, menuStop, menuPrivate, menuWake, menuSettings, menuSetup, menuQuit
+    case menuPage, menuType, menuBig, menuAnswer, menuUndo, menuStop, menuPrivate, menuWake, menuSettings, menuSetup, menuQuit
     // Setup
     case setupWindow, setupTitle, setupIntro, access, accessWhy, mic, micWhy, speech, speechWhy, screen, screenWhy, optional
     case allow, allowed, openSettings, turnedOff, notYet, tryTitle, trySay, tryLocked, tryHeard, tryType, tryPhrase, finish
@@ -46,6 +46,7 @@ enum Copy: CaseIterable {
         case .sheetFull: ("Open as a page", "Ouvrir en page")
         case .menuPage: ("Show the last page", "Revoir la dernière page")
         case .menuType: ("Type a request", "Écrire une demande")
+        case .menuBig: ("Write a big task", "Écrire une grande tâche")
         case .menuAnswer: ("Answer Skyglide", "Répondre à Skyglide")
         case .menuUndo: ("Undo the last action", "Annuler la dernière action")
         case .menuStop: ("Stop", "Arrêter")
