@@ -27,7 +27,7 @@ Listening to an app works only for a game or a test that you asked for yourself,
 
 Password managers and banking apps are never read. What is in a password field is not read either. In sensitive mode, off by default, Skyglide can fill one in when you ask. You can block any other app in Settings, Apps.
 
-Skyglide sends this through Claude Code, Anthropic's own program, which you install yourself. Skyglide switches off that program's optional usage statistics and error reports. Anthropic keeps and uses what it receives under its own terms for API customers: https://code.claude.com/docs/en/data-usage and https://www.anthropic.com/legal/privacy
+Skyglide sends this through Claude Code, Anthropic's own program. If you don't have it, "Connect" runs Anthropic's installer for you. Skyglide switches off that program's optional usage statistics and error reports. What Anthropic keeps and uses depends on your account. With an API key, its commercial terms apply. With a personal Claude plan (Free, Pro, Max or Ultra), its consumer terms apply, and your own Claude setting decides whether your data may be used to train models: https://code.claude.com/docs/en/data-usage and https://www.anthropic.com/legal/privacy
 
 ## What stays on your Mac
 

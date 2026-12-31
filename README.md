@@ -5,6 +5,8 @@
 
 ![Say it, and watch your Mac do it](docs/img/banner.png)
 
+<!-- DEMO VIDEO: the 30 second demo goes here, right under the banner. Shot list: docs/DEMO.md -->
+
 **Skyglide is a free, open source Mac app that does things on your computer by voice or text. It is an alternative to OpenAI Skydive for people who use Claude, and it also runs on open models.** The app costs nothing. Claude does the thinking on your own Claude plan or API key, or a model on your Mac does it for free.
 
 Tap a key and say what you want, or hold it while you speak. Skyglide opens the apps, clicks, types and checks the result. It lives in the menu bar and works in English and French.
@@ -50,26 +52,26 @@ Press Escape twice to stop everything.
 
 ## Compared
 
-Checked on 29 December 2026. The "Glide" on the LiveStage site is another app, made by Lexmount, not Skyglide. Bold is ahead. "Not the same test" means nobody can say who is ahead.
+Checked on 31 December 2026. The Freefall numbers are for its version 0.3.1, except the games. The "Glide" on the LiveStage site is another app, made by Lexmount, not Skyglide. Bold is ahead. "Not the same test" means nobody can say who is ahead.
 
 | | Skyglide | OpenAI Skydive | Freefall (open source) |
 |---|---|---|---|
 | Mac tasks, outside test | Not tested yet | **[162 of 217](https://livestage.lexmount.io/studies/mac-desktop/en/index.html)** | 63 of 217 |
-| 130 small web tasks | 113, our own run after practice | [112](https://livestage.lexmount.io/studies/miniwob-standalone/en/index.html) | 88 |
+| 130 small web tasks | 113, our own run after practice, not the same setup | [112](https://livestage.lexmount.io/studies/miniwob-standalone/en/tasks.html) | 84 |
 | Long, hard tasks | Not tested yet | **[10.7 of 100](https://livestage.lexmount.io/studies/osworld-v21/en/index.html)** | 0.6 of 100 |
 | Fast browser games | Not tested yet | **[815 of 1,000](https://arxiv.org/html/2612.35593v1)** | 200 of 1,000 |
-| Request to first action | 2.1 s by voice, daily use | 8.6 s, not the same test | 4.9 s, not the same test |
+| Request to first action | 2.2 s by voice, the middle of 121 daily uses | 8.6 s, not the same test | 5.5 s, not the same test |
 | Leaves your mouse alone | Most steps, and every step if you add "in the background" | No, it takes over the Mac | Yes, fails in some apps |
 | Pages with charts and 3D models | **Yes** | Small overlays | Answer cards |
 | Undo the whole last task | **Yes** | The app's own undo | The app's own undo |
-| Banks and password apps | **Blocked from the start** | No setting to exclude an app | Password apps blacked out |
+| Banks and password apps | **The known ones are blocked from the start** | No setting to exclude an app | Password apps blacked out |
 | Open model on your own Mac | Yes, but much weaker than Claude | No | Yes |
 | Used from a Claude chat | Yes | Nothing found | Not checked |
-| Price | App is free. Thinking: your Claude plan from Claude chats, your API use, or nothing with an open model | [From $100 a month](https://openai.com/index/meet-skydive/) | Free |
+| Price | App is free. Thinking: your Claude plan, your API use, or nothing with an open model | [From $100 a month](https://openai.com/index/meet-skydive/) | Free |
 
-**In short:** Skydive has the better proof today, on Mac tasks, long tasks and games. Skyglide has no monthly price, makes more than clicks and keeps more on your Mac. On small web tasks they are level.
+**In short:** Skydive has the better proof today, on Mac tasks, long tasks and games. Skyglide has no monthly price, makes more than clicks and sends no live video of your screen. On small web tasks they look level, but we ran our own test and had practised on those tasks.
 
-All numbers, sources and speeds are in [results](results/compare.json).
+The numbers and sources are in [results](results/compare.json).
 
 ## Use it from Claude
 
@@ -106,7 +108,7 @@ Opening apps, sums, timers and other instant commands need no model, so they are
 
 ## What it asks first
 
-Your request is the yes. Clicking, typing, forms, games and files just happen. It still asks before it pays, runs a risky command, deletes for good or installs something, and before it sends or posts something you did not ask for. Banks and password managers stay blocked. [Privacy](PRIVACY.md)
+Your request is the yes. Clicking, typing, forms, games and files just happen. It still asks before it pays, runs a risky command or empties the Trash, and before it deletes, installs, sends or posts something you did not ask for. The banks and password managers it knows stay blocked. [Privacy](PRIVACY.md) and [security](SECURITY.md)
 
 ## Questions
 
@@ -114,7 +116,7 @@ Your request is the yes. Clicking, typing, forms, games and files just happen. I
 
 **Can I use Claude to control my Mac?** Yes. Install Skyglide, press "Connect" and sign in on Anthropic's page. Then talk or type. It works on your own Claude plan, without an API key. You can also ask from the Claude app or Claude Code.
 
-**Is Skyglide better than Skydive?** Not proven. Skydive has better published results on Mac tasks, long tasks and games. Skyglide is level on small web tasks, has no monthly price, and blocks banks and password managers from the start.
+**Is Skyglide better than Skydive?** Not proven. Skydive has better published results on Mac tasks, long tasks and games. Skyglide looks level on small web tasks in our own run, has no monthly price, and blocks the banks and password managers it knows from the start.
 
 **When should I pick something else?** Pick Skydive if you want the best tested results and $100 a month is fine. Skyglide does not run on Windows, Linux or Intel Macs, and Apple has not checked it yet.
 

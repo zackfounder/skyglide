@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-27",
+ "checked": "2026-12-31",
  "rows": [
   {
    "group": "Power",
@@ -16,9 +16,9 @@
    ],
    "freefall": [
     "yes",
-    "12.0%",
+    "29.0%",
     "https://livestage.lexmount.io/studies/mac-desktop/en/index.html",
-    "26 of 217, older version"
+    "63 of 217, version 0.3.1"
    ],
    "ultron": [
     "none",
@@ -68,21 +68,21 @@
    "skydive": [
     "yes",
     "86.2%",
-    "https://livestage.lexmount.io/studies/miniwob-standalone/en/index.html",
+    "https://livestage.lexmount.io/studies/miniwob-standalone/en/tasks.html",
     "112 of 130"
    ],
    "freefall": [
     "yes",
-    "67.7%",
-    "https://livestage.lexmount.io/studies/miniwob-standalone/en/index.html",
-    "88 of 130"
+    "64.6%",
+    "https://livestage.lexmount.io/studies/miniwob-standalone/en/tasks.html",
+    "84 of 130, version 0.3.1"
    ],
    "ultron": [
     "none",
     "Not published"
    ],
    "ahead": "",
-   "note": "MiniWoB++. We ran Skyglide ourselves, after practising on these tasks; outsiders tested the other two. One task more than Skydive is too close to call"
+   "note": "MiniWoB++. We ran Skyglide ourselves, after practising on these tasks, with 65 seconds each instead of 60, in a plain WebKit window at 200 % zoom, and approval cards answered yes. Outsiders tested the other two. One task more than Skydive is too close to call"
   },
   {
    "group": "Power",
@@ -99,9 +99,9 @@
    ],
    "freefall": [
     "yes",
-    "1.2 of 100",
+    "0.6 of 100",
     "https://livestage.lexmount.io/studies/osworld-v21/en/index.html",
-    "none fully done"
+    "version 0.3.1"
    ],
    "ultron": [
     "none",
@@ -258,8 +258,10 @@
    "group": "Speed",
    "what": "Request to first action",
    "us": [
-    "live",
-    "speech_end_to_first_action"
+    "yes",
+    "2.2 s",
+    "",
+    "middle of 121 voice requests, 25 to 29 December; 1 in 20 took 7.3 s or more"
    ],
    "skydive": [
     "yes",
@@ -269,9 +271,9 @@
    ],
    "freefall": [
     "yes",
-    "4.9 s",
+    "5.5 s",
     "https://livestage.lexmount.io/studies/mac-desktop/en/index.html",
-    "same test as Skydive"
+    "same test as Skydive, version 0.3.1, 207 tasks"
    ],
    "ultron": [
     "part",
@@ -1269,7 +1271,7 @@
    "what": "Keeps out of password apps and banks",
    "us": [
     "yes",
-    "Blocked from the start"
+    "The known ones are blocked from the start"
    ],
    "skydive": [
     "no",
@@ -1294,7 +1296,7 @@
    "what": "What leaves your Mac",
    "us": [
     "part",
-    "Text of allowed apps, no live video"
+    "Text of allowed apps, sometimes a picture of one window, no live video"
    ],
    "skydive": [
     "part",
@@ -1318,8 +1320,8 @@
    "group": "Trust",
    "what": "Can run without the cloud",
    "us": [
-    "no",
-    "No, it needs Claude"
+    "yes",
+    "Yes, with an open model, much weaker"
    ],
    "skydive": [
     "no",
@@ -1337,7 +1339,7 @@
     "https://github.com/codeWithNitish01/OpenUltron",
     "Pilot uses the cloud first"
    ],
-   "ahead": "tie-freefall-ultron"
+   "ahead": ""
   },
   {
    "group": "Trust",
@@ -1393,9 +1395,9 @@
    "group": "Trust",
    "what": "Open source",
    "us": [
-    "no",
-    "No, private for now",
-    null
+    "yes",
+    "Yes, MIT",
+    "https://github.com/zackfounder/skyglide"
    ],
    "skydive": [
     "no",
@@ -1413,14 +1415,14 @@
     "Yes, Apache 2.0",
     "https://github.com/codeWithNitish01/OpenUltron"
    ],
-   "ahead": "tie-freefall-ultron"
+   "ahead": ""
   },
   {
    "group": "Access",
    "what": "Price",
    "us": [
     "yes",
-    "Your Claude plan"
+    "App free. Your Claude plan, your API use, or an open model"
    ],
    "skydive": [
     "yes",
@@ -1523,7 +1525,7 @@
    "what": "GitHub stars",
    "us": [
     "none",
-    "Private project"
+    "See the project page"
    ],
    "skydive": [
     "none",
@@ -1545,7 +1547,7 @@
    "what": "Mac downloads, all versions",
    "us": [
     "none",
-    "Private, for you only"
+    "See the project page"
    ],
    "skydive": [
     "none",

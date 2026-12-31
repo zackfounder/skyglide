@@ -1,0 +1,2239 @@
+{
+  "build" : "3ed35e9, release",
+  "date" : "2026-12-27T11:56:45Z",
+  "mac" : "MacBookPro17,1, Apple M1, 16 GB",
+  "models" : [
+    "claude-haiku-5-5",
+    "claude-opus-5-6",
+    "claude-sonnet-5-6"
+  ],
+  "note" : "MiniWoB++ by Farama, 130 tasks, one try each, 65 seconds, 200 % zoom, seed 1. A task passes only when the page itself gives the full reward of 1. Run by Skyglide's own side. The page is a plain WebKit window, not Chrome, and the request is the page's written instruction, as in Freefall's published typed run. The seed may lay a task out differently than in the published runs. Approval cards are answered yes, since nothing leaves the simulated page.",
+  "runs" : [
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0.00030188999999999997,
+      "firstMs" : 1369.7469159998,
+      "gradeMs" : 1410.2872500000522,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : false,
+      "request" : "Click on the numbers in ascending order.",
+      "reward" : -1,
+      "said" : "stopped",
+      "task" : "ascending-numbers",
+      "why" : "graded -1.0 ",
+      "words" : "Stopped. Nothing was changed."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0.05677606000000002,
+      "firstMs" : 2261.727875000797,
+      "gradeMs" : 18726.82050000038,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : false,
+      "request" : "Create a line that bisects the angle evenly in two, then press submit.",
+      "reward" : 0.9996236166929899,
+      "said" : "stopped",
+      "task" : "bisect-angle",
+      "why" : "graded 0.9996236166929899 ",
+      "words" : "Stopped. Already done: Dragged “line end”, Dragged “line end”, Dragged “line end”, Pressed Submit."
+    },
+    {
+      "cards" : [
+        "Submit this?",
+        "Submit this?",
+        "Submit this?",
+        "Pay or order this?"
+      ],
+      "costUSD" : 0.11294854000000001,
+      "firstMs" : 506.17349999956787,
+      "gradeMs" : 32497.837415999733,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Book the shortest one-way flight from: Emmonak, AK to: Steamboat Springs, CO on 11\/19\/2016.",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "book-flight",
+      "why" : "",
+      "words" : "Stopped. Already done: Sent down to Proof Page, Sent return to Proof Page, Pressed Search, Pressed Book flight for $572."
+    },
+    {
+      "cards" : [
+        "Submit this?",
+        "Submit this?",
+        "Pay or order this?"
+      ],
+      "costUSD" : 0.10571541000000002,
+      "firstMs" : 489.2519159996882,
+      "gradeMs" : 19101.899624999613,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Book the shortest one-way flight from: Emmonak, AK to: Steamboat Springs, CO on 11\/19\/2016.",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "book-flight-nodelay",
+      "why" : "",
+      "words" : "Stopped. Already done: Sent down to Proof Page, Sent return to Proof Page, Pressed Search, Pressed Book flight for $572."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0.029767820000000004,
+      "firstMs" : 1160.56858299952,
+      "gradeMs" : 2189.9897079998627,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Click button ONE, wait 1 seconds, then click button TWO.",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "button-delay",
+      "why" : "",
+      "words" : "Stopped. Already done: Pressed ONE, Pressed TWO."
+    },
+    {
+      "cards" : [
+        "Pay or order this?"
+      ],
+      "costUSD" : 0.00019945999999999983,
+      "firstMs" : 420.9272910002619,
+      "gradeMs" : 425.9382079998031,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Buy the ticket with the shortest duration.",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "buy-ticket",
+      "why" : "",
+      "words" : "Stopped. Already done: Pressed Book for $280."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0,
+      "firstMs" : 194.47641699947417,
+      "gradeMs" : 9673.896791999228,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : false,
+      "request" : "Keep your mouse inside the circle as it moves around.",
+      "reward" : 0.9549,
+      "said" : "stopped",
+      "task" : "chase-circle",
+      "why" : "graded 0.9549 ",
+      "words" : "Stopped. Nothing was changed."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0.03163008999999999,
+      "firstMs" : 3396.5025419993326,
+      "gradeMs" : 6452.068874999881,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Select 04\/08\/2016 as the date and hit submit.",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "choose-date",
+      "why" : "",
+      "words" : "Stopped. Already done: Sent pageup to Proof Page, Sent pageup to Proof Page, Pressed 8, Pressed Submit."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0.01551108999999999,
+      "firstMs" : 3236.5664590001106,
+      "gradeMs" : 3743.9871670007706,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Select 12\/09\/2016 as the date and hit submit.",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "choose-date-easy",
+      "why" : "",
+      "words" : "Stopped. Already done: Pressed 9, Pressed Submit."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0.030677999999999997,
+      "firstMs" : 2996.682625000365,
+      "gradeMs" : 5628.958457999863,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Select 11\/17\/2016 as the date and hit submit.",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "choose-date-medium",
+      "why" : "",
+      "words" : "Stopped. Already done: Sent pageup to Proof Page, Pressed 17, Pressed Submit."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0.016538510000000006,
+      "firstMs" : 3684.4653749996796,
+      "gradeMs" : 6054.70012500044,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Select 04\/08\/2016 as the date and hit submit.",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "choose-date-nodelay",
+      "why" : "",
+      "words" : "Stopped. Already done: Sent pageup to Proof Page, Sent pageup to Proof Page, Pressed 8, Pressed Submit."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0.0004605199999999997,
+      "firstMs" : 1660.9186670007184,
+      "gradeMs" : 1679.9344589998946,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Select Miguelita from the list and click Submit.",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "choose-list",
+      "why" : "",
+      "words" : "Stopped. Already done: Pressed popup, Pressed Miguelita, Pressed Submit."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0.00734932,
+      "firstMs" : 1325.5413330001757,
+      "gradeMs" : 2052.731500000693,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : false,
+      "request" : "Find and click on the center of the circle, then press submit.",
+      "reward" : 0.9268510226358744,
+      "said" : "stopped",
+      "task" : "circle-center",
+      "why" : "graded 0.9268510226358744 ",
+      "words" : "Stopped. Already done: Clicked “circle center”, Pressed Submit."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0,
+      "firstMs" : 71.8174580000341,
+      "gradeMs" : 73.82708299998194,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Click on the \"previous\" button.",
+      "reward" : 1,
+      "said" : "done",
+      "task" : "click-button",
+      "why" : "",
+      "words" : "Pressed previous"
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0.00018559000000000067,
+      "firstMs" : 809.8662909995764,
+      "gradeMs" : 1228.367999999784,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Click button ONE, then click button TWO.",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "click-button-sequence",
+      "why" : "",
+      "words" : "Stopped. Already done: Pressed “ONE”, Pressed “TWO”."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0.0002491400000000003,
+      "firstMs" : 983.3448750004172,
+      "gradeMs" : 988.362083000131,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Select nothing and click Submit.",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "click-checkboxes",
+      "why" : "",
+      "words" : "Stopped. Already done: Pressed Submit."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0.03141449999999999,
+      "firstMs" : 1259.2957499995828,
+      "gradeMs" : 1918.2630000002682,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Select ZMhn, LU, QMz, hIUXfQq, LEb9SX4, S4, Byrc4nt and click Submit.",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "click-checkboxes-large",
+      "why" : "",
+      "words" : "Stopped. Already done: LEb9SX4 is now on, S4 is now on, Byrc4nt is now on, Pressed Submit."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0.0002850600000000002,
+      "firstMs" : 560.9775419998914,
+      "gradeMs" : 1072.2642089994624,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Select words similar to unhappy, happy and click Submit.",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "click-checkboxes-soft",
+      "why" : "",
+      "words" : "Stopped. Already done: miserable is now on, joyful is now on, Pressed Submit."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0.0002824399999999998,
+      "firstMs" : 609.9807500001043,
+      "gradeMs" : 1086.0812919996679,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Select 7v and click Submit.",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "click-checkboxes-transfer",
+      "why" : "",
+      "words" : "Stopped. Already done: 7v is now on, Pressed Submit."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0.0002603200000000002,
+      "firstMs" : 454.8040419993922,
+      "gradeMs" : 1507.2732090000063,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Expand the section below and click submit.",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "click-collapsible",
+      "why" : "",
+      "words" : "Stopped. Already done: Selected Section #14, Pressed Submit, no change seen yet."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0.001152350000000002,
+      "firstMs" : 928.4621660001576,
+      "gradeMs" : 4824.001333000138,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Expand the sections below, to find and click on the link \"porttitor\".",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "click-collapsible-2",
+      "why" : "",
+      "words" : "Stopped. Already done: Pressed “Section #1”, Selected Section #2, Selected Section #3, Pressed text."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0.0012225899999999982,
+      "firstMs" : 1039.3703330000862,
+      "gradeMs" : 3474.517833000049,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Expand the sections below, to find and click on the link \"porttitor\".",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "click-collapsible-2-nodelay",
+      "why" : "",
+      "words" : "Stopped. Already done: Pressed “Section #1”, Selected Section #2, Selected Section #3, Pressed text."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0.0002666100000000022,
+      "firstMs" : 523.0843330007046,
+      "gradeMs" : 1241.5038750004023,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Expand the section below and click submit.",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "click-collapsible-nodelay",
+      "why" : "",
+      "words" : "Stopped. Already done: Selected Section #14, Pressed Submit, no change seen yet."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0.0002711199999999997,
+      "firstMs" : 1776.0967920003459,
+      "gradeMs" : 1838.4929590001702,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Click on the lime colored box.",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "click-color",
+      "why" : "",
+      "words" : "Stopped. Already done: Clicked “lime box”."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0.00028986000000000116,
+      "firstMs" : 541.6206660000607,
+      "gradeMs" : 544.6340410001576,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Close the dialog box by clicking the \"x\".",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "click-dialog",
+      "why" : "",
+      "words" : "Stopped. Already done: Pressed Close."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0.00794102,
+      "firstMs" : 1697.3813330000266,
+      "gradeMs" : 1718.0427080001682,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Click the button in the dialog box labeled \"x\".",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "click-dialog-2",
+      "why" : "",
+      "words" : "Stopped. Already done: Pressed Close."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0.0003129500000000002,
+      "firstMs" : 484.82687499932945,
+      "gradeMs" : 511.84708399977535,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Click on the link \"Neque,\".",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "click-link",
+      "why" : "",
+      "words" : "Stopped. Already done: Pressed text."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0.0006605900000000008,
+      "firstMs" : 1120.6911669997498,
+      "gradeMs" : 2034.6269999993965,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Select Jinny>Lynett",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "click-menu",
+      "why" : "",
+      "words" : "Stopped. Already done: Moved the pointer onto “Jinny”, Clicked “Lynett”."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0.03569177000000004,
+      "firstMs" : 1000.0243750000373,
+      "gradeMs" : 4248.56345800031,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Click the \"Menu\" button, and then find and click on the item labeled \"Prev\".",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "click-menu-2",
+      "why" : "",
+      "words" : "Stopped. Already done: Pressed Menu, Moved the pointer onto “Playback”, Clicked “Prev”."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0.00037429000000000054,
+      "firstMs" : 486.52954200003296,
+      "gradeMs" : 917.7406249996275,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Select S4 and click Submit.",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "click-option",
+      "why" : "",
+      "words" : "Stopped. Already done: Selected S4, Pressed Submit."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0.015569949999999999,
+      "firstMs" : 1855.058791000396,
+      "gradeMs" : 5029.654833000153,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Expand the pie menu below and click on the item labeled \"H\".",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "click-pie",
+      "why" : "",
+      "words" : "Stopped. Already done: Pressed text, Clicked “letter H slice”."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0.015789080000000004,
+      "firstMs" : 1755.852792000398,
+      "gradeMs" : 4096.887000000104,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Expand the pie menu below and click on the item labeled \"H\".",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "click-pie-nodelay",
+      "why" : "",
+      "words" : "Stopped. Already done: Pressed text, Clicked text."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0.0004113500000000027,
+      "firstMs" : 802.7439169995487,
+      "gradeMs" : 2299.5919169997796,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : false,
+      "request" : "Select Miguelita, Lolita from the scroll list and click Submit.",
+      "reward" : -1,
+      "said" : "stopped",
+      "task" : "click-scroll-list",
+      "why" : "graded -1.0 ",
+      "words" : "Stopped. Already done: Clicked “Miguelita”, Clicked “Lolita”, Pressed Submit."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0.00811535,
+      "firstMs" : 2139.730334000662,
+      "gradeMs" : 5360.386792000383,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Select all the shades of red and press Submit.",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "click-shades",
+      "why" : "",
+      "words" : "Stopped. Already done: Clicked “four red squares”, Clicked “four red squares”, Clicked “four red squares”, Pressed Submit."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 5.494000000000007e-05,
+      "firstMs" : 1684.506500000134,
+      "gradeMs" : 1754.1378339994699,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Click on a rectangle",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "click-shape",
+      "why" : "",
+      "words" : "Stopped. Already done: Clicked “red rectangle”."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0,
+      "firstMs" : 70.84549999982119,
+      "gradeMs" : 87.85433399956673,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Click on Tab #1.",
+      "reward" : 1,
+      "said" : "done",
+      "task" : "click-tab",
+      "why" : "",
+      "words" : "Selected Tab #1"
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0.0011873699999999984,
+      "firstMs" : 682.0483750002459,
+      "gradeMs" : 2238.184750000015,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Switch between the tabs to find and click on the link \"porttitor\".",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "click-tab-2",
+      "why" : "",
+      "words" : "Stopped. Already done: Selected Tab #2, Selected Tab #3, Pressed text."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0,
+      "firstMs" : 636.7515420001,
+      "gradeMs" : 637.7611670000479,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Switch between the tabs to find and click on the link \"Neque,\".",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "click-tab-2-easy",
+      "why" : "",
+      "words" : "Stopped. Already done: Pressed text."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0.001669989999999998,
+      "firstMs" : 955.8292920002714,
+      "gradeMs" : 2510.1123330006376,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Switch between the tabs to find and click on the link \"non.\".",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "click-tab-2-hard",
+      "why" : "",
+      "words" : "Stopped. Already done: Selected 2, Selected 3, Pressed text."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0.00044751000000000686,
+      "firstMs" : 1041.439708000049,
+      "gradeMs" : 1055.4538329998031,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Switch between the tabs to find and click on the link \"nunc,\".",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "click-tab-2-medium",
+      "why" : "",
+      "words" : "Stopped. Already done: Selected Tab #2."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0.000385869999999993,
+      "firstMs" : 471.1522909998894,
+      "gradeMs" : 487.1658330000937,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Click the button.",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "click-test",
+      "why" : "",
+      "words" : "Stopped. Already done: Pressed Click Me!."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0,
+      "firstMs" : 73.75150000024587,
+      "gradeMs" : 92.75970800034702,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Click button ONE.",
+      "reward" : 1,
+      "said" : "done",
+      "task" : "click-test-2",
+      "why" : "",
+      "words" : "Pressed ONE"
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0,
+      "firstMs" : 74.19445899967104,
+      "gradeMs" : 82.20229199994355,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Click button ONE.",
+      "reward" : 1,
+      "said" : "done",
+      "task" : "click-test-transfer",
+      "why" : "",
+      "words" : "Pressed ONE"
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0.00039589000000000464,
+      "firstMs" : 641.9077500002459,
+      "gradeMs" : 696.3547499999404,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Click on a \"textarea\" widget.",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "click-widget",
+      "why" : "",
+      "words" : "Stopped. Already done: Put the cursor in textarea."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0.0004754499999999975,
+      "firstMs" : 589.9887079996988,
+      "gradeMs" : 1124.604500000365,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Copy the text in the textarea below, paste it into the textbox and press Submit.",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "copy-paste",
+      "why" : "",
+      "words" : "Stopped. Already done: Changed the text, Pressed Submit."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0.025089229999999983,
+      "firstMs" : 1267.9265409996733,
+      "gradeMs" : 1713.4958750000224,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Copy the text from the 2nd text area below and paste it into the text input, then press Submit.",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "copy-paste-2",
+      "why" : "",
+      "words" : "Stopped. Already done: Changed the text, Pressed Submit."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0.0004214700000000002,
+      "firstMs" : 3550.4459579996765,
+      "gradeMs" : 3571.4601249992847,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "How many small green items are there?",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "count-shape",
+      "why" : "",
+      "words" : "Stopped. Already done: Pressed 1."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0.0004155800000000022,
+      "firstMs" : 1899.422499999404,
+      "gradeMs" : 1905.4376250002533,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Press the button that correctly denotes how many sides the shape has.",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "count-sides",
+      "why" : "",
+      "words" : "Stopped. Already done: Pressed 5."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0.0632321,
+      "firstMs" : 5271.797208999284,
+      "gradeMs" : 9599.518583999947,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Create a 60 mins event named \"Meeting\", between 4PM and 8PM.",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "daily-calendar",
+      "why" : "",
+      "words" : "Stopped. Already done: Dragged “scrollbar thumb”, Dragged “4pm to 5pm”, Changed Event name, Pressed Create."
+    },
+    {
+      "cards" : [
+        "Submit this?"
+      ],
+      "costUSD" : 0.00831681,
+      "firstMs" : 1861.4041250003502,
+      "gradeMs" : 2887.869749999605,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Drag the smaller box so that it is completely inside the larger box.",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "drag-box",
+      "why" : "",
+      "words" : "Stopped. Already done: Dragged “small red box”, Pressed Submit."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0.00796188,
+      "firstMs" : 1704.333541000262,
+      "gradeMs" : 2808.351416000165,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Drag the circle right then press Submit.",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "drag-circle",
+      "why" : "",
+      "words" : "Stopped. Already done: Dragged “circle”, Pressed Submit."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0.16861581999999997,
+      "firstMs" : 2620.3211670005694,
+      "gradeMs" : 53206.61666700058,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Move the cube around so that \"2\" is the active side facing the user.",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "drag-cube",
+      "why" : "",
+      "words" : "Stopped. Already done: Dragged “rotate cube”, Dragged “rotate cube”, Dragged “rotate cube”, Pressed Submit."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0.00044029999999999764,
+      "firstMs" : 696.5276250001043,
+      "gradeMs" : 1038.7085420005023,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Drag Olwen up by one position.",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "drag-items",
+      "why" : "",
+      "words" : "Stopped. Already done: Dragged “Olwen > Carmita”."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0.00861974,
+      "firstMs" : 3175.503250000067,
+      "gradeMs" : 3537.3527079997584,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Drag Jinny to the center.",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "drag-items-grid",
+      "why" : "",
+      "words" : "Stopped. Already done: Dragged “Jinny > Jayne”."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0.00816134,
+      "firstMs" : 2094.325375000015,
+      "gradeMs" : 2109.3359999991953,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Drag all triangles into the black box.",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "drag-shapes",
+      "why" : "",
+      "words" : "Stopped. Already done: Pressed Submit."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0.01897122,
+      "firstMs" : 2812.0992919998243,
+      "gradeMs" : 10526.354334000498,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Drag all blue shapes into the left box, and everything else into the right box.",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "drag-shapes-2",
+      "why" : "",
+      "words" : "Stopped. Already done: Dragged “cyan square”, Dragged “magenta triangle”, Dragged “yellow triangle”, Pressed Submit."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0.00765321,
+      "firstMs" : 1643.797875000164,
+      "gradeMs" : 2700.2435420006514,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Drag the item right then press Submit.",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "drag-single-shape",
+      "why" : "",
+      "words" : "Stopped. Already done: Dragged “red circle”, Pressed Submit."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0.0011288600000000058,
+      "firstMs" : 1768.3444170001894,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : false,
+      "request" : "Sort the numbers in increasing order, starting with the lowest number at the top of the list.",
+      "reward" : 0,
+      "said" : "done",
+      "task" : "drag-sort-numbers",
+      "why" : "no grade",
+      "words" : "The numbers are now sorted in increasing order: -51, -47, -14, 74."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0.00914549,
+      "firstMs" : 2353.47087499965,
+      "gradeMs" : 4005.9905420001596,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Draw a circle centered around the marked point by dragging the mouse. Press submit when done.",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "draw-circle",
+      "why" : "",
+      "words" : "Stopped. Already done: Dragged “50,218|53,200|59,183|71,169|85,157|102,1”, Pressed Submit."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0.00793894,
+      "firstMs" : 1670.3238340001553,
+      "gradeMs" : 2788.989209000021,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Draw a vertical line that runs through the dot, then press submit.",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "draw-line",
+      "why" : "",
+      "words" : "Stopped. Already done: Dragged “vertical line”, Pressed Submit."
+    },
+    {
+      "cards" : [
+        "Delete this?"
+      ],
+      "costUSD" : 0,
+      "firstMs" : 1588.3093329994008,
+      "gradeMs" : 1662.2654160000384,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Find the email by Helena and click the trash icon to delete it.",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "email-inbox",
+      "why" : "",
+      "words" : "Stopped. Already done: Clicked “trash icon”."
+    },
+    {
+      "cards" : [
+        "Delete this?"
+      ],
+      "costUSD" : 0,
+      "firstMs" : 1616.0438749995083,
+      "gradeMs" : 1686.2170000001788,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Find the email by Rochella and click the trash icon to delete it.",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "email-inbox-delete",
+      "why" : "",
+      "words" : "Stopped. Already done: Clicked “Rochella trash icon”."
+    },
+    {
+      "cards" : [
+        "Send this?",
+        "Send this?"
+      ],
+      "costUSD" : 0.002149169999999999,
+      "firstMs" : 609.0852500004694,
+      "gradeMs" : 5861.703459000215,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Find the email by Rochella and forward that email to Brooke.",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "email-inbox-forward",
+      "why" : "",
+      "words" : "Stopped. Already done: Pressed text, Clicked text, Changed the text, Clicked “send icon”."
+    },
+    {
+      "cards" : [
+        "Send this?",
+        "Submit this?",
+        "Send this?"
+      ],
+      "costUSD" : 0.02255325000000001,
+      "firstMs" : 1690.4338750001043,
+      "gradeMs" : 13545.671041999944,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Send to Neille the email you got from Helena.",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "email-inbox-forward-nl",
+      "why" : "",
+      "words" : "Stopped. Already done: Clicked text, Changed the text, Sent cmd+return to Proof Page, Clicked “send arrow”."
+    },
+    {
+      "cards" : [
+        "Send this?",
+        "Send this?"
+      ],
+      "costUSD" : 0.01360660000000002,
+      "firstMs" : 694.7558749997988,
+      "gradeMs" : 7793.6677919998765,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Find the email by Neille and send it on to Britteny.",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "email-inbox-forward-nl-turk",
+      "why" : "",
+      "words" : "Stopped. Already done: Pressed text, Clicked text, Changed the text, Clicked “send button”."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0,
+      "firstMs" : 1422.0307919997722,
+      "gradeMs" : 1468.2171250004321,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Find the email by Rochella and click the star icon to mark it as important.",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "email-inbox-important",
+      "why" : "",
+      "words" : "Stopped. Already done: Clicked “Rochella's star icon”."
+    },
+    {
+      "cards" : [
+        "Delete this?"
+      ],
+      "costUSD" : 0.013389899999999993,
+      "firstMs" : 1025.3870000001043,
+      "gradeMs" : 5048.381874999963,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Delete the email Neille sent me.",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "email-inbox-nl-turk",
+      "why" : "",
+      "words" : "Stopped. Already done: Pressed text, Clicked “trash icon”."
+    },
+    {
+      "cards" : [
+        "Delete this?"
+      ],
+      "costUSD" : 0,
+      "firstMs" : 1293.3887499999255,
+      "gradeMs" : 1359.391166999936,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Find the email by Rochella and click the trash icon to delete it.",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "email-inbox-noscroll",
+      "why" : "",
+      "words" : "Stopped. Already done: Clicked “trash icon”."
+    },
+    {
+      "cards" : [
+        "Send this?",
+        "Send this?"
+      ],
+      "costUSD" : 0.014014349999999995,
+      "firstMs" : 553.6429169997573,
+      "gradeMs" : 5997.155249999836,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Find the email by Rochella and reply to them with the text \"In.\".",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "email-inbox-reply",
+      "why" : "",
+      "words" : "Stopped. Already done: Pressed text, Clicked text, Changed the text, Clicked “send button”."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0,
+      "firstMs" : 1435.6893750000745,
+      "gradeMs" : 1491.9032079996541,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Find the email by Rochella and click the star icon to mark it as important.",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "email-inbox-star-reply",
+      "why" : "",
+      "words" : "Stopped. Already done: Clicked “Rochella star icon”."
+    },
+    {
+      "cards" : [
+        "Skyglide is not sure. Go ahead?",
+        "Skyglide is not sure. Go ahead?",
+        "Skyglide is not sure. Go ahead?",
+        "Skyglide is not sure. Go ahead?",
+        "Skyglide is not sure. Go ahead?",
+        "Skyglide is not sure. Go ahead?",
+        "Skyglide is not sure. Go ahead?"
+      ],
+      "costUSD" : 0.0793769,
+      "firstMs" : 17943.535957999527,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : false,
+      "request" : "Enter 09\/10\/2012 as the date and hit submit.",
+      "reward" : 0,
+      "said" : "needsHelp",
+      "task" : "enter-date",
+      "why" : "no grade",
+      "words" : "I could not do this step: Add text to date the text did not take the cursor. Already done: Sent 2 to Proof Page, Sent 0 to Proof Page, Sent 1 to Proof Page, Sent 2 to Proof Page."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0.02953596,
+      "firstMs" : 6297.358334000222,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : false,
+      "request" : "Enter the password \"Q3h\" into both text fields and press submit.",
+      "reward" : 0,
+      "said" : "needsHelp",
+      "task" : "enter-password",
+      "why" : "no grade",
+      "words" : "Skyglide does not type into password fields, so both are still empty and nothing was submitted; please type Q3h in both and press Submit. Already done: Sent tab to Proof Page."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0.0006329599999999988,
+      "firstMs" : 704.0502500003204,
+      "gradeMs" : 1765.7129999995232,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Enter \"Bernardine\" into the text field and press Submit.",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "enter-text",
+      "why" : "",
+      "words" : "Stopped. Already done: Changed the text, Pressed Submit."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0.007600620000000001,
+      "firstMs" : 1330.7485410002992,
+      "gradeMs" : 1714.5836249999702,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Type \"bernardine\" in all upper case letters in the text input and press Submit.",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "enter-text-2",
+      "why" : "",
+      "words" : "Stopped. Already done: Changed the text, Pressed Submit."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0.0006195599999999995,
+      "firstMs" : 472.4056249996647,
+      "gradeMs" : 1469.7986249998212,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Enter \"IU\" into the text field and press Submit.",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "enter-text-dynamic",
+      "why" : "",
+      "words" : "Stopped. Already done: Changed the text, Pressed Submit."
+    },
+    {
+      "cards" : [
+        "Skyglide is not sure. Go ahead?"
+      ],
+      "costUSD" : 0.01796724999999999,
+      "firstMs" : 3472.974915999919,
+      "gradeMs" : 9299.806082999334,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : false,
+      "request" : "Enter 9:22 AM as the time and press submit.",
+      "reward" : -1,
+      "said" : "stopped",
+      "task" : "enter-time",
+      "why" : "graded -1.0 ",
+      "words" : "Stopped. Already done: Sent 2 to Proof Page, Sent 2 to Proof Page, Sent a to Proof Page, Pressed Submit."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0.0004006799999999992,
+      "firstMs" : 2246.667958999984,
+      "gradeMs" : 3159.956917000003,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Find and pick the card with the greatest number, then press submit.",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "find-greatest",
+      "why" : "",
+      "words" : "Stopped. Already done: Clicked “9”, Pressed “Submit”."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0.0076486800000000014,
+      "firstMs" : 1801.0483330003917,
+      "gradeMs" : 2593.556499999948,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : false,
+      "request" : "Find and click on the shortest mid-point between the two points, then press submit.",
+      "reward" : 0.9166666666666666,
+      "said" : "stopped",
+      "task" : "find-midpoint",
+      "why" : "graded 0.9166666666666666 ",
+      "words" : "Stopped. Already done: Clicked “midpoint”, Pressed Submit."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0.0007426600000000009,
+      "firstMs" : 671.0499169994146,
+      "gradeMs" : 1638.276582999155,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Find the 4th word in the paragraph, type that into the textbox and press \"Submit\".",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "find-word",
+      "why" : "",
+      "words" : "Stopped. Already done: Changed the text, Pressed Submit."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0.00027440000000000016,
+      "gradeMs" : 548.724332999438,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Focus into the textbox.",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "focus-text",
+      "why" : "",
+      "words" : "Stopped. Nothing was changed."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0.0002836900000000005,
+      "gradeMs" : 616.1083750007674,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Focus into the 3rd input textbox.",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "focus-text-2",
+      "why" : "",
+      "words" : "Stopped. Nothing was changed."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0.02587918,
+      "firstMs" : 3064.9392090002075,
+      "gradeMs" : 8693.281500000507,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Select -5 with the slider, click the 2nd checkbox, then hit Submit.",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "form-sequence",
+      "why" : "",
+      "words" : "Stopped. Already done: Clicked “slider track”, Pressed “second checkbox”, Dragged “slider thumb”, Pressed Submit."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0.0014638900000000007,
+      "firstMs" : 569.5723330006003,
+      "gradeMs" : 3505.7454580003396,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Check the 1st radio button and enter the number \"16\" into the 3rd textbox.",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "form-sequence-2",
+      "why" : "",
+      "words" : "Stopped. Already done: Selected radio, Changed the text, Pressed Submit."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0.001505509999999998,
+      "firstMs" : 1678.0870829997584,
+      "gradeMs" : 3106.018457999453,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Choose 5ft 10in from the dropdown, then click the button labeled \"No\".",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "form-sequence-3",
+      "why" : "",
+      "words" : "Stopped. Already done: Pressed popup, Pressed 5ft 10in, Pressed No."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0.0007798899999999992,
+      "firstMs" : 532.8856250001118,
+      "gradeMs" : 1606.546750000678,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Generate a number greater than 3, then press submit.",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "generate-number",
+      "why" : "",
+      "words" : "Stopped. Already done: Pressed Generate, Pressed Submit."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0.000477339999999998,
+      "firstMs" : 2677.4927500002086,
+      "gradeMs" : 2740.4610829995945,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Click on the grid coordinate (-1,0).",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "grid-coordinate",
+      "why" : "",
+      "words" : "Stopped. Already done: Clicked “point (-1,0)”."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0.0017432699999999973,
+      "firstMs" : 637.322542000562,
+      "gradeMs" : 3596.9020000007004,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Guess the number between 0-9 and press Submit. Use the feedback below to find the right number.",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "guess-number",
+      "why" : "",
+      "words" : "Stopped. Already done: Changed the text, Pressed Submit, Changed the text, Pressed Submit."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0.007892910000000006,
+      "firstMs" : 1927.8791249999776,
+      "gradeMs" : 3001.2585410000756,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Highlight the text in the paragraph below and click submit.",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "highlight-text",
+      "why" : "",
+      "words" : "Stopped. Already done: Selected “Lacus id odio velit. Tristique sapien,.”, Clicked “Submit”."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0.00829963,
+      "firstMs" : 2013.8917089998722,
+      "gradeMs" : 3134.3006249992177,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Highlight the text in the 1st paragraph and click submit.",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "highlight-text-2",
+      "why" : "",
+      "words" : "Stopped. Already done: Selected “Lacus id odio velit. Tristique sapien,.”, Clicked “Submit”."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0.010790440000000002,
+      "firstMs" : 1418.1009169993922,
+      "gradeMs" : 64769.13545899931,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : false,
+      "request" : "Find and click on the HOT area.",
+      "reward" : -1,
+      "said" : "stopped",
+      "task" : "hot-cold",
+      "why" : "graded -1.0 timed out",
+      "words" : "Stopped. Already done: Moved the pointer onto “the page”, Moved the pointer onto “the page”, Moved the pointer onto “the page”, Moved the pointer onto “the page”."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0,
+      "firstMs" : 191.7064169999212,
+      "gradeMs" : 64756.30970799923,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : false,
+      "request" : "Keep the mouse hovered over the colored square.",
+      "reward" : -1,
+      "said" : "stopped",
+      "task" : "hover-shape",
+      "why" : "graded -1.0 timed out",
+      "words" : "Stopped. Nothing was changed."
+    },
+    {
+      "cards" : [
+        "Skyglide is not sure. Go ahead?"
+      ],
+      "costUSD" : 0.0005108199999999952,
+      "firstMs" : 4878.696208000183,
+      "gradeMs" : 4898.704625000246,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Click the button that best describes the figure below.",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "identify-shape",
+      "why" : "",
+      "words" : "Stopped. Already done: Pressed Letter."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0.026136450000000006,
+      "firstMs" : 979.1814999999478,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : false,
+      "request" : "Enter the username \"keli\" and the password \"3hI\" into the text fields and press login.",
+      "reward" : 0,
+      "said" : "needsHelp",
+      "task" : "login-user",
+      "why" : "no grade",
+      "words" : "Username \"keli\" is filled in, but Skyglide does not type into password fields; please type 3hI in Password and press Login. Already done: Changed the text."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0.000968989999999996,
+      "firstMs" : 1517.4752909997478,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : false,
+      "request" : "Enter the username \"keli\" and the password \"3hI\" into the text fields and press login.",
+      "reward" : 0,
+      "said" : "needsHelp",
+      "task" : "login-user-popup",
+      "why" : "no grade",
+      "words" : "The username \"keli\" is filled in, but the password field on this page has no ID and I can't see it, so I could not enter the password or press Login. Already done: Changed the text."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0,
+      "firstMs" : 1071.8844170002267,
+      "gradeMs" : 9629.02795900032,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Click as many moving circles as possible.",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "moving-items",
+      "why" : "",
+      "words" : "Stopped. Nothing was changed."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0.0017845100000000065,
+      "firstMs" : 513.3284579999745,
+      "gradeMs" : 2293.823291999288,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Search for drama movies directed by Holloway from year 2011.",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "multi-layouts",
+      "why" : "",
+      "words" : "Stopped. Already done: Changed the text, Changed the text, Changed the text, Pressed Search."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0.002132199999999999,
+      "firstMs" : 1448.5677919993177,
+      "gradeMs" : 3555.5188749991357,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Search for drama movies directed by Holloway from year 2011.",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "multi-orderings",
+      "why" : "",
+      "words" : "Stopped. Already done: Changed the text, Changed the text, Changed the text, Pressed text."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0.00047244999999999926,
+      "firstMs" : 558.169166999869,
+      "gradeMs" : 561.1861250000075,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Navigate through the file tree. Find and click on the folder or file named \"Livia\".",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "navigate-tree",
+      "why" : "",
+      "words" : "Stopped. Already done: Pressed text."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0.06006717,
+      "firstMs" : 3265.262750000693,
+      "gradeMs" : 16172.16425000038,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Draw the number \"2\" in the checkboxes using the example on the right and press Submit when finished.",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "number-checkboxes",
+      "why" : "",
+      "words" : "Stopped. Already done: checkbox is now on, checkbox is now on, checkbox is now on, Pressed Submit."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0.0007947600000000003,
+      "firstMs" : 2614.6987079996616,
+      "gradeMs" : 4399.600749999285,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Mark the numbers below as odd or even and press submit when done.",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "odd-or-even",
+      "why" : "",
+      "words" : "Stopped. Already done: Pressed “Odd”, Pressed “Odd”, Pressed “Even”, Pressed “Submit”."
+    },
+    {
+      "cards" : [
+        "Pay or order this?"
+      ],
+      "costUSD" : 0.18977965000000002,
+      "firstMs" : 1740.3981670001522,
+      "gradeMs" : 29487.997082999907,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Order one of each item: Spicy Thai Peanut Chicken, Ice cream sundae",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "order-food",
+      "why" : "",
+      "words" : "Stopped. Already done: Sent end to Proof Page, Clicked “-”, Clicked “+”, Pressed Order!."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0,
+      "firstMs" : 525.7604160001501,
+      "gradeMs" : 531.7742079999298,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Find Clementine in the contact book and click on their phone number.",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "phone-book",
+      "why" : "",
+      "words" : "Stopped. Already done: Pressed text."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0.00052632,
+      "firstMs" : 772.6896249996498,
+      "gradeMs" : 1238.583083000034,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Enter the value of Gender into the text field and press Submit.",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "read-table",
+      "why" : "",
+      "words" : "Stopped. Already done: Changed the text, Pressed Submit."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0.0003221299999999995,
+      "firstMs" : 651.393999999389,
+      "gradeMs" : 1185.293749999255,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Enter the value that corresponds with each label into the form and submit when done.",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "read-table-2",
+      "why" : "",
+      "words" : "Stopped. Already done: Changed the text, Changed the text, Pressed Submit."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0.00881675,
+      "firstMs" : 2267.078832999803,
+      "gradeMs" : 3289.1253329999745,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Resize the textarea so that the height is larger than its initial size then press Submit.",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "resize-textarea",
+      "why" : "",
+      "words" : "Stopped. Already done: Dragged “resize handle”, Pressed Submit."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0.00011416000000000117,
+      "firstMs" : 3447.1246670000255,
+      "gradeMs" : 3458.132082999684,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : false,
+      "request" : "Add a third point to create a right angle, then press submit.",
+      "reward" : -1,
+      "said" : "stopped",
+      "task" : "right-angle",
+      "why" : "graded -1.0 ",
+      "words" : "Stopped. Already done: Pressed “third point”."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0.0003622300000000005,
+      "firstMs" : 644.5237920004874,
+      "gradeMs" : 1159.3400830002502,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Find the last word in the text area, enter it into the text field and hit Submit.",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "scroll-text",
+      "why" : "",
+      "words" : "Stopped. Already done: Changed the text, Pressed Submit."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0.00036557999999999925,
+      "firstMs" : -223.1361249992624,
+      "gradeMs" : 1034.1205420000479,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Scroll the textarea to the bottom of the text hit submit.",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "scroll-text-2",
+      "why" : "",
+      "words" : "Stopped. Already done: Scrolled to the end in textarea, Pressed Submit."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0.02335404000000003,
+      "firstMs" : 962.2647080002353,
+      "gradeMs" : 5221.151333000511,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Use the textbox to enter \"Jerald\" and press \"Search\", then find and click the 9th search result.",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "search-engine",
+      "why" : "",
+      "words" : "Stopped. Already done: Changed the text, Pressed Search, Pressed 3, Pressed Jerald."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0,
+      "firstMs" : 638.354041999206,
+      "gradeMs" : 642.3697919994593,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Click the cancel button.",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "sign-agreement",
+      "why" : "",
+      "words" : "Stopped. Already done: Pressed Cancel."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0.0007561700000000007,
+      "firstMs" : 37223.107000000775,
+      "gradeMs" : 38229.49375000037,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : false,
+      "request" : "Push the buttons in the order displayed.",
+      "reward" : -1,
+      "said" : "stopped",
+      "task" : "simon-says",
+      "why" : "graded -1.0 ",
+      "words" : "Stopped. Already done: Pressed that place, Pressed that place, Pressed that place."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0,
+      "firstMs" : 675.3990829996765,
+      "gradeMs" : 738.7144579999149,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Solve for x and type your answer into the textbox. Press Submit when done.",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "simple-algebra",
+      "why" : "",
+      "words" : "Stopped. Already done: Changed the text, Pressed Submit."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0.00043176000000000065,
+      "firstMs" : 605.5370000004768,
+      "gradeMs" : 631.5466249994934,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Solve the math problem and type your answer into the textbox. Press submit when done.",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "simple-arithmetic",
+      "why" : "",
+      "words" : "Stopped. Already done: Changed the text, Pressed Submit."
+    },
+    {
+      "cards" : [
+        "Publish this?"
+      ],
+      "costUSD" : 0.0480165,
+      "firstMs" : 10090.239916998893,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : false,
+      "request" : "For the user @kenda, click on the \"Like\" button.",
+      "reward" : 0,
+      "said" : "done",
+      "task" : "social-media",
+      "why" : "no grade",
+      "words" : "Clicked the Like (heart) button on @kenda's post."
+    },
+    {
+      "cards" : [
+        "Submit this?"
+      ],
+      "costUSD" : 0.03207876,
+      "firstMs" : 5330.077625000849,
+      "gradeMs" : 9320.646749999374,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Click the \"Like\" button on all posts by @lacus and then click Submit.",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "social-media-all",
+      "why" : "",
+      "words" : "Stopped. Already done: Sent scroll to the end to Proof Page, Dragged “scrollbar thumb”, Clicked “heart icon”, Pressed Submit."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0.031825719999999995,
+      "firstMs" : 4958.754667000845,
+      "gradeMs" : 8770.129959000275,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Click the \"Like\" button on 1 post by @lacus and then click Submit.",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "social-media-some",
+      "why" : "",
+      "words" : "Stopped. Already done: Sent scroll to the end to Proof Page, Dragged “scrollbar thumb”, Clicked “heart icon”, Pressed Submit."
+    },
+    {
+      "cards" : [
+        "Pay or order this?",
+        "Pay or order this?"
+      ],
+      "costUSD" : 0,
+      "firstMs" : 674.9360830001533,
+      "gradeMs" : 695.9440419990569,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Buy HLW stock when the price is less than $47.10.",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "stock-market",
+      "why" : "",
+      "words" : "Stopped. Already done: Pressed Buy."
+    },
+    {
+      "cards" : [
+        "Submit this?",
+        "Submit this?",
+        "Submit this?",
+        "Skyglide is not sure. Go ahead?",
+        "Submit this?",
+        "Submit this?"
+      ],
+      "costUSD" : 0.05134017999999997,
+      "firstMs" : 880.5438750013709,
+      "gradeMs" : 16159.6207500007,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Use the terminal below to delete a file that has no file extension.",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "terminal",
+      "why" : "",
+      "words" : "Stopped. Already done: Sent a to Proof Page, Sent n to Proof Page, Sent o to Proof Page, Sent return to Proof Page."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0.0279709,
+      "firstMs" : 1988.0322909988463,
+      "gradeMs" : 11076.170499999076,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Using the text editor, give the text Neque, the style bold and press Submit.",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "text-editor",
+      "why" : "",
+      "words" : "Stopped. Already done: Pressed “bold button”, Dragged “Neque with comma”, Pressed “bold button”, Pressed Submit."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0.012452749999999988,
+      "firstMs" : 2017.567707998678,
+      "gradeMs" : 2451.598332999274,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Type the text below into the text field and press Submit.",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "text-transform",
+      "why" : "",
+      "words" : "Stopped. Already done: Changed the text, Pressed Submit."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0.024756420000000005,
+      "firstMs" : 12383.206542000175,
+      "gradeMs" : 18319.290167000145,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Playing as 'X', win a game of tic-tac-toe.",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "tic-tac-toe",
+      "why" : "",
+      "words" : "Stopped. Already done: Clicked “center square”, Clicked “bottom left square”, Clicked “top right square”."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0,
+      "firstMs" : 75.90816700085998,
+      "gradeMs" : 88.91604200005531,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Click on the \"ヘルプ\" button.",
+      "reward" : 1,
+      "said" : "done",
+      "task" : "unicode-test",
+      "why" : "",
+      "words" : "Pressed ヘルプ"
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0.0009958999999999975,
+      "firstMs" : 958.351625001058,
+      "gradeMs" : 2079.306125000119,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Enter an item that starts with \"Egy\" and ends with \"gypt\".",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "use-autocomplete",
+      "why" : "",
+      "words" : "Stopped. Already done: Changed Tags:, Pressed Submit."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0.00042522000000000393,
+      "firstMs" : 3332.9704169984907,
+      "gradeMs" : 3369.055791998282,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Enter an item that starts with \"Egy\" and ends with \"gypt\".",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "use-autocomplete-nodelay",
+      "why" : "",
+      "words" : "Stopped. Already done: Changed Tags:, Pressed Submit."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0.00826022,
+      "firstMs" : 1740.8555830009282,
+      "gradeMs" : 2195.840583000332,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Select green with the color picker and hit Submit.",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "use-colorwheel",
+      "why" : "",
+      "words" : "Stopped. Already done: Changed the text, Pressed Submit."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0.009311819999999997,
+      "firstMs" : 2934.7582089994103,
+      "gradeMs" : 3493.70545899868,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Select the following color with the color picker and hit Submit.",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "use-colorwheel-2",
+      "why" : "",
+      "words" : "Stopped. Already done: Changed the text, Pressed Submit."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0.02482055000000001,
+      "firstMs" : 2923.2351249996573,
+      "gradeMs" : 7155.487583000213,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Select 5 with the slider and hit Submit.",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "use-slider",
+      "why" : "",
+      "words" : "Stopped. Already done: Dragged “slider handle”, Dragged “slider handle”, Pressed Submit."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0.02675757000000001,
+      "firstMs" : 3394.3392910007387,
+      "gradeMs" : 9449.405999999493,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Set the sliders to the combination [5,11,10] and submit.",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "use-slider-2",
+      "why" : "",
+      "words" : "Stopped. Already done: Dragged “second slider knob”, Dragged “third slider knob”, Pressed Submit."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0.0005469999999999989,
+      "firstMs" : 1549.3228339999914,
+      "gradeMs" : 2186.752000000328,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Select -5 with the spinner and hit Submit.",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "use-spinner",
+      "why" : "",
+      "words" : "Stopped. Already done: Select a value: is now at -5, Pressed Submit."
+    },
+    {
+      "cards" : [
+
+      ],
+      "costUSD" : 0.008132980000000003,
+      "firstMs" : 2419.7840830013156,
+      "gradeMs" : 3027.0104580000043,
+      "held" : true,
+      "keptInside" : 0,
+      "passed" : true,
+      "request" : "Type the total number of blocks into the textbox and press Submit.",
+      "reward" : 1,
+      "said" : "stopped",
+      "task" : "visual-addition",
+      "why" : "",
+      "words" : "Stopped. Already done: Changed the text, Pressed Submit."
+    }
+  ],
+  "seed" : 1,
+  "system" : "Version 26.5 (Build 25F71)"
+}
