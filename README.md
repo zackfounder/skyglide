@@ -5,7 +5,7 @@
 
 ![Say it, and watch your Mac do it](docs/img/banner.png)
 
-<!-- DEMO VIDEO: the 30 second demo goes here, right under the banner. Shot list: docs/DEMO.md -->
+<p align="center"><a href="docs/img/demo.mp4"><img src="docs/img/demo.gif" width="720" alt="Animated demo: Skyglide adds milk to a shopping list, finds the Eiffel Tower on Wikipedia and works out 48 times 17"></a><br><sub><b>Animation, not a screen recording.</b> It shows what Skyglide does, not how fast it is. <a href="docs/img/demo.mp4">Watch it with sound</a> (30 seconds)</sub></p>
 
 **Skyglide is a free, open source Mac app that does things on your computer by voice or text. It is an alternative to OpenAI Skydive for people who use Claude, and it also runs on open models.** The app costs nothing. Claude does the thinking on your own Claude plan or API key, or a model on your Mac does it for free.
 

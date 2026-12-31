@@ -1,4 +1,10 @@
-# Shot list: the 30 second demo
+# The demo
+
+The 30 second demo in the README is an **animation, not a screen recording**. Its windows are drawn, its timing follows the music, and it says so on screen. It shows the kind of task Skyglide does. It is no proof of speed or of how often a task succeeds: for that, see the [results](../results/compare.json). The pictures, the music and the sounds were all made with code for this film.
+
+## Shot list for a real recording
+
+This one has not been recorded yet.
 
 Three real tasks, one take each, at real speed. If a wait is cut, the screen says "cut" for a moment. No music is needed, since most people watch without sound.
 
@@ -21,4 +27,4 @@ Three real tasks, one take each, at real speed. If a wait is cut, the screen say
 
 - Watch it once only for private things: names, mail, messages, file names, other tabs, the clock and the menu bar.
 - Each task must have ended right in the take that is shown. If one failed, record it again and say in the post that takes were repeated.
-- Put the video in the README under the banner, where the comment "DEMO VIDEO" is.
+- Put the recording in the README under the animation, and say that it is a real one.
