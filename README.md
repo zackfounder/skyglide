@@ -5,11 +5,13 @@
 
 ![Say it, and watch your Mac do it](docs/img/banner.png)
 
-<p align="center"><a href="docs/img/demo.mp4"><img src="docs/img/demo.gif" width="720" alt="Animated demo: Skyglide gives up its queen and wins a chess game against the computer, opens up a jet engine in 3D part by part, and designs a poster and makes it darker. Then ten features, a comparison with OpenAI Skydive, and three points: it runs on your Claude plan, or free with open models, and you stay in charge."></a><br><sub><b>Animation, not a screen recording.</b> It shows what Skyglide does, not how fast it is. <a href="docs/img/demo.mp4">Watch it with sound</a> (49 seconds)</sub></p>
+<p align="center"><a href="docs/img/demo.mp4"><img src="docs/img/demo.gif" width="720" alt="Animated demo: Skyglide gives up its queen and wins a chess game against the computer, opens up a jet engine in 3D part by part, designs a poster and makes it darker, and adds the DNS records Claude Code asked for at Namecheap, then tells Claude Code to go on. Then ten features, a comparison with OpenAI Skydive, and three points: it runs on your Claude plan, or free with open models, and you stay in charge."></a><br><sub><b>Animation, not a screen recording.</b> It shows what Skyglide does, not how fast it is. <a href="docs/img/demo.mp4">Watch it with sound</a> (58 seconds)</sub></p>
 
 | Runs on your Claude plan | Or free, with open models | You stay in charge |
 |---|---|---|
 | It runs Claude Code with your own sign in. No API key. | A model on your own Mac, with Ollama. Free, and less capable than Claude. | Press Escape twice and everything stops. |
+| **Does what Claude Code asks you to do** | **Draws live charts** | **Works in English and French** |
+| Such as DNS records for your domain. One OK for all of them, then it tells Claude to go on. | On a page you can keep. | Speak or type in either one. |
 | **Plays chess and 2048** | **Compares prices in a table** | **Explains with 3D models** |
 | Chess against the computer, with its own engine on your Mac. | Flights, for example, in a table you can sort. | A page made for you, with charts and models you can turn. |
 | **Designs your posters** | **Follows your steps in order** | **Works in the background** |
