@@ -11,7 +11,7 @@
 |---|---|---|
 | It runs Claude Code with your own sign in. No API key. | A model on your own Mac, with Ollama. Free, and less capable than Claude. | Press Escape twice and everything stops. |
 | **Does what Claude Code asks you to do** | **Draws live charts** | **Works in English and French** |
-| Such as DNS records for your domain. One OK for all of them, then it tells Claude to go on. | On a page you can keep. | Speak or type in either one. |
+| Such as DNS records for your domain. One OK for all of them, then it tells Claude to go on. | On a page made for your question. | Speak or type in either one. |
 | **Plays chess and 2048** | **Compares prices in a table** | **Explains with 3D models** |
 | Chess against the computer, with its own engine on your Mac. | Flights, for example, in a table you can sort. | A page made for you, with charts and models you can turn. |
 | **Designs your posters** | **Follows your steps in order** | **Works in the background** |
