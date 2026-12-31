@@ -5,7 +5,7 @@
 
 ![Say it, and watch your Mac do it](docs/img/banner.png)
 
-<p align="center"><a href="docs/img/demo.mp4"><img src="docs/img/demo.gif" width="720" alt="Animated demo: Skyglide adds milk to a shopping list, finds the Eiffel Tower on Wikipedia and works out 48 times 17. Then ten features, a comparison with OpenAI Skydive, and three points: it runs on your Claude plan, or free with open models, and you stay in charge."></a><br><sub><b>Animation, not a screen recording.</b> It shows what Skyglide does, not how fast it is. <a href="docs/img/demo.mp4">Watch it with sound</a> (49 seconds)</sub></p>
+<p align="center"><a href="docs/img/demo.mp4"><img src="docs/img/demo.gif" width="720" alt="Animated demo: Skyglide gives up its queen and wins a chess game against the computer, opens up a jet engine in 3D part by part, and designs a poster and makes it darker. Then ten features, a comparison with OpenAI Skydive, and three points: it runs on your Claude plan, or free with open models, and you stay in charge."></a><br><sub><b>Animation, not a screen recording.</b> It shows what Skyglide does, not how fast it is. <a href="docs/img/demo.mp4">Watch it with sound</a> (49 seconds)</sub></p>
 
 | Runs on your Claude plan | Or free, with open models | You stay in charge |
 |---|---|---|

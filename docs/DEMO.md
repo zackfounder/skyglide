@@ -1,6 +1,6 @@
 # The demo
 
-The 49 second demo in the README is an **animation, not a screen recording**. Its windows are drawn, its timing follows the music, and it says so on screen. It shows the kind of task Skyglide does. The prices and tasks on screen are made up; the comparison with Skydive uses the checked numbers from the README. It is no proof of speed or of how often a task succeeds: for that, see the [results](../results/compare.json). The pictures are drawn with code. The music was written for this film and is built from recorded instruments of [VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE), with an electronic bass made for it. The sound effects are recordings from Freesound. All recordings are CC0.
+The 49 second demo in the README is an **animation, not a screen recording**. Its windows are drawn, its timing follows the music, and it says so on screen. It shows the kind of task Skyglide does. The prices and tasks on screen are made up, and the chess finish is a famous one, played by Paul Morphy in Paris in 1858, not a game Skyglide won; the comparison with Skydive uses the checked numbers from the README. It is no proof of speed or of how often a task succeeds: for that, see the [results](../results/compare.json). The pictures are drawn with code. The music was written for this film and is built from recorded instruments of [VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE), with an electronic bass made for it. The sound effects are recordings from Freesound. All recordings are CC0.
 
 ## Shot list for a real recording
 
