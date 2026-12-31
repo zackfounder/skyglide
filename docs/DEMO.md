@@ -1,6 +1,6 @@
 # The demo
 
-The 30 second demo in the README is an **animation, not a screen recording**. Its windows are drawn, its timing follows the music, and it says so on screen. It shows the kind of task Skyglide does. It is no proof of speed or of how often a task succeeds: for that, see the [results](../results/compare.json). The pictures, the music and the sounds were all made with code for this film.
+The 36 second demo in the README is an **animation, not a screen recording**. Its windows are drawn, its timing follows the music, and it says so on screen. It shows the kind of task Skyglide does. It is no proof of speed or of how often a task succeeds: for that, see the [results](../results/compare.json). The pictures are drawn with code. The music was written for this film and is played with real recorded instruments from [VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE), and the sound effects are recordings from Freesound. All of them are CC0.
 
 ## Shot list for a real recording
 

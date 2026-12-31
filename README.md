@@ -5,7 +5,11 @@
 
 ![Say it, and watch your Mac do it](docs/img/banner.png)
 
-<p align="center"><a href="docs/img/demo.mp4"><img src="docs/img/demo.gif" width="720" alt="Animated demo: Skyglide adds milk to a shopping list, finds the Eiffel Tower on Wikipedia and works out 48 times 17"></a><br><sub><b>Animation, not a screen recording.</b> It shows what Skyglide does, not how fast it is. <a href="docs/img/demo.mp4">Watch it with sound</a> (30 seconds)</sub></p>
+<p align="center"><a href="docs/img/demo.mp4"><img src="docs/img/demo.gif" width="720" alt="Animated demo: Skyglide adds milk to a shopping list, finds the Eiffel Tower on Wikipedia and works out 48 times 17. Then three points: it runs on your Claude plan, or free with open models, and you stay in charge."></a><br><sub><b>Animation, not a screen recording.</b> It shows what Skyglide does, not how fast it is. <a href="docs/img/demo.mp4">Watch it with sound</a> (36 seconds)</sub></p>
+
+| Runs on your Claude plan | Or free, with open models | You stay in charge |
+|---|---|---|
+| It runs Claude Code with your own sign in. No API key. | A model on your own Mac, with Ollama. Free, and less capable than Claude. | Press Escape twice and everything stops. |
 
 **Skyglide is a free, open source Mac app that does things on your computer by voice or text. It is an alternative to OpenAI Skydive for people who use Claude, and it also runs on open models.** The app costs nothing. Claude does the thinking on your own Claude plan or API key, or a model on your Mac does it for free.
 
